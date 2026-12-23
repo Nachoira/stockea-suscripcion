@@ -44,10 +44,10 @@ const GUIA: Seccion[] = [
         "Elegí la forma de pago (efectivo o transferencia). En efectivo podés cargar el \"Efectivo recibido\" y te calcula el vuelto.",
       ]},
       { q: "Cobrar y mandar el ticket por WhatsApp", pasos: [
-        "Tocá el botón verde \"Cobrar y enviar ticket por WhatsApp\" (o F2, o Ctrl + Enter).",
-        "Escribí el número del cliente o elegí uno de los recientes / de la lista de clientes.",
-        "Se abre WhatsApp con el ticket listo para mandar. Con el botón PDF mandás el comprobante como archivo.",
-        "Si no querés mandar nada, usá \"Cobrar sin enviar\". La casilla \"Imprimir\" imprime el ticket en la ticketera.",
+        "Tocá \"Cobrar y mandar ticket por WhatsApp\".",
+        "Se cobra y se abre la ventana para escribir el número del cliente (o elegir uno de los recientes / de la lista de clientes). No se imprime nada.",
+        "Tocá \"Enviar por WhatsApp\": se abre WhatsApp con el ticket listo. Con \"PDF\" mandás el comprobante como archivo, y con \"Imprimir\" también sale en papel.",
+        "Si no lo quiere por WhatsApp, usá el botón \"Cobrar\" (o F2, o Ctrl + Enter): cobra e imprime el ticket.",
       ], nota: "Los números que usás quedan guardados para la próxima vez." },
       { q: "Asignar un cliente a la venta", pasos: [
         "En \"Cliente\" buscá por nombre, DNI o teléfono.",

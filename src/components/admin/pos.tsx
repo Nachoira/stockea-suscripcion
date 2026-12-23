@@ -324,7 +324,7 @@ function ConfirmCharge(p: {
         {row("Forma de pago", pago)}
         {p.change !== null && p.change > 0 && row("Vuelto", fmt(p.change), "var(--k-059669)")}
         <p style={{ fontSize: 12, color: "var(--k-667085)", marginTop: 10 }}>
-          {p.sendWa ? "Se imprime el ticket y después se abre la ventana para mandarlo por WhatsApp." : "Se imprime el ticket."}
+          {p.sendWa ? "Al confirmar se abre la ventana para escribir el WhatsApp del cliente (sin imprimir)." : "Se imprime el ticket."}
         </p>
         <div style={{ display: "flex", gap: 8, marginTop: 16 }}>
           <button onClick={p.onCancel} style={{ ...btn("gray"), flex: "0 0 auto", padding: "11px 16px" }}>Volver <span style={{ fontSize: 11, opacity: .6 }}>Esc</span></button>
@@ -508,6 +508,7 @@ export function ShareTicket({ saleId, onClose, afterSale = false, onSent }: { sa
 
       <div style={{ display: "flex", gap: 8, marginTop: 16, justifyContent: "flex-end", flexWrap: "wrap" }}>
         <button onClick={onClose} style={btn("gray")}>{afterSale ? "No enviar" : "Cancelar"}</button>
+        {afterSale && <button onClick={() => printTicket(saleId)} style={btn("gray")} title="Imprimir el ticket en papel">🖨 Imprimir</button>}
         <button onClick={sendPdf} disabled={!data} title="Descarga el ticket en PDF y abre el chat para adjuntarlo"
           style={{ ...btn("gray"), fontWeight: 700, opacity: data ? 1 : 0.5 }}>
           📄 PDF
@@ -773,8 +774,10 @@ export function SaleScreen({ onSold }: {
       const vuelto = change && change > 0 ? ` · Vuelto: ${fmt(change)}` : "";
       const quien = customer ? ` a ${customer.name}` : "";
       setMsg({ ok: true, text: `Venta #${sale.id}${quien} registrada por ${fmt(sale.total)}${vuelto}`, saleId: sale.id });
-      if (autoTicket) printTicket(sale.id);
-      if (sendWa) setShareId(sale.id);   // se abre la ventana para mandar el ticket por WhatsApp
+      // Por WhatsApp: NO se imprime (el diálogo de impresión tapaba la ventana del número):
+      // se abre directo la ventana para escribir el WhatsApp. Si igual quieren papel, ahí hay "Imprimir".
+      if (sendWa) setShareId(sale.id);
+      else if (autoTicket) printTicket(sale.id);
       reset();
       onSold();
     } catch (e: any) {
@@ -1022,7 +1025,7 @@ export function SaleScreen({ onSold }: {
           {!busy && <span style={{ fontSize: 12, fontWeight: 600, opacity: .9 }}>e imprimir el ticket</span>}
         </button>
 
-        {/* Si el cliente quiere el ticket por WhatsApp: cobra, imprime y abre la ventana para mandarlo */}
+        {/* Si el cliente quiere el ticket por WhatsApp: cobra y abre la ventana para escribir su número */}
         <button onClick={() => askCharge(true)} disabled={!canCharge} className="pos-cobrar-wa"
           style={{ opacity: canCharge ? 1 : .5, cursor: canCharge ? "pointer" : "default" }}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>
@@ -1691,6 +1694,7 @@ export function CloseCash({ summary, onClose, onClosed }: { summary: Summary; on
 // ─── Estilos de Ventas y Caja ───────────────────────────────────────
 export const POS_CSS = `
   .caja{max-width:1280px;margin:0 auto}
+  .caja.mo{max-width:none;margin:0}   /* las ventanas tapan toda la pantalla */
   .page-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px}
 
   /* Estructura: columna izquierda (números) + área principal */

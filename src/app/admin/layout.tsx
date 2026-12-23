@@ -92,7 +92,7 @@ const BASE_CSS = `
   .adm.compact .adm-xmas .txt{display:none}
 
   /* ── Contenido ── */
-  .adm-body{margin-left:var(--side);min-width:0;position:relative;z-index:1}
+  .adm-body{margin-left:var(--side);min-width:0;position:relative}  /* sin z-index: así las ventanas (modales) quedan arriba del menú */
   .adm-top{position:sticky;top:0;z-index:60}
   .adm-mbar{display:none}
   .adm-subnav{background:rgba(11,14,18,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}

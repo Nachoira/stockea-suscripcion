@@ -49,7 +49,7 @@ export default function SuperPage() {
     <div className="sp">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       {navidad && <Nieve />}
-      <div style={{ position: "relative", zIndex: 1 }}>
+      <div style={{ position: "relative" }}>
       {!ses ? <p className="sp-center">Cargando…</p>
         : !ses.multi ? <Aviso titulo="Panel no disponible" texto="Este sistema no está conectado a una base central de suscripción." />
         : !ses.usuario ? <Ingreso primera={!ses.configurado} onOk={cargarSes} />
