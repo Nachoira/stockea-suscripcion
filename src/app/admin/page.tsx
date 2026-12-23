@@ -12,20 +12,20 @@ import { useAdminUser, SectionIcon } from "@/components/admin/session";
 
 const CSS = `
   .home{max-width:1040px;margin:0 auto;padding-top:8px}
-  .home-hi{font-size:14px;color:#6b7280;margin-bottom:16px}
-  .home-hi b{color:#1a1a1a}
+  .home-hi{font-size:14px;color:var(--k-6b7280);margin-bottom:16px}
+  .home-hi b{color:var(--k-1a1a1a)}
   .home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .tile{position:relative;display:flex;flex-direction:column;gap:14px;padding:18px;background:#fff;border:1px solid #e5e7eb;border-radius:16px;text-decoration:none;color:#1a1a1a;min-height:138px;
+  .tile{position:relative;display:flex;flex-direction:column;gap:14px;padding:18px;background:var(--k-ffffff);border:1px solid var(--k-e5e7eb);border-radius:16px;text-decoration:none;color:var(--k-1a1a1a);min-height:138px;
         transition:border-color .15s,box-shadow .15s,transform .15s}
   .tile:hover{border-color:var(--c);box-shadow:0 10px 24px -12px var(--c);transform:translateY(-2px)}
   .tile:focus-visible{outline:3px solid var(--c);outline-offset:2px}
-  .tile-ico{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--c);background:color-mix(in srgb, var(--c) 12%, white)}
+  .tile-ico{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:color-mix(in srgb, var(--c) 65%, white);background:color-mix(in srgb, var(--c) 16%, transparent)}
   .tile-t{font-size:17px;font-weight:800;letter-spacing:-.01em}
-  .tile-d{font-size:12px;color:#8a919c;margin-top:2px}
-  .tile-k{position:absolute;top:14px;right:14px;font:700 11px ui-monospace,SFMono-Regular,monospace;color:#9ca3af;border:1px solid #e5e7eb;border-bottom-width:2px;border-radius:6px;padding:1px 7px;background:#fff}
-  .tile.soon{background:#fafbfc;border-style:dashed}
-  .tile.soon .tile-t{color:#8a919c}
-  .tile-soon{font-size:10px;font-weight:700;color:#9ca3af;background:#f0f2f5;border-radius:6px;padding:2px 7px;align-self:flex-start;margin-top:4px}
+  .tile-d{font-size:12px;color:var(--k-8a919c);margin-top:2px}
+  .tile-k{position:absolute;top:14px;right:14px;font:700 11px ui-monospace,SFMono-Regular,monospace;color:var(--k-9ca3af);border:1px solid var(--k-e5e7eb);border-bottom-width:2px;border-radius:6px;padding:1px 7px;background:var(--k-ffffff)}
+  .tile.soon{background:var(--k-fafbfc);border-style:dashed}
+  .tile.soon .tile-t{color:var(--k-8a919c)}
+  .tile-soon{font-size:10px;font-weight:700;color:var(--k-9ca3af);background:var(--k-f0f2f5);border-radius:6px;padding:2px 7px;align-self:flex-start;margin-top:4px}
   @media(min-width:640px){ .home-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px} .tile{min-height:156px;padding:20px} }
   @media(min-width:1100px){ .home-grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
   @media(max-width:379px){ .home-grid{grid-template-columns:minmax(0,1fr)} .tile{min-height:0;flex-direction:row;align-items:center} .tile-k{top:50%;transform:translateY(-50%)} }

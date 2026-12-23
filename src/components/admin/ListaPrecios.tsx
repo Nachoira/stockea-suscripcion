@@ -82,33 +82,33 @@ function Picker({ row, onPick }: { row: Row; onPick: (p: Prod | null, score: num
 
   return (
     <div className="cp-pick" ref={box}>
-      <button className={`cp-pick-btn ${row.product ? "" : "empty"}`} onClick={() => setOpen(!open)} style={!row.product ? { borderColor: "#e5e7eb", background: "#fafbfc", color: "#667085", fontWeight: 500 } : undefined}>
+      <button className={`cp-pick-btn ${row.product ? "" : "empty"}`} onClick={() => setOpen(!open)} style={!row.product ? { borderColor: "var(--k-e5e7eb)", background: "var(--k-fafbfc)", color: "var(--k-667085)", fontWeight: 500 } : undefined}>
         {row.product ? row.product.name : "No está en el catálogo · elegir ▾"}
       </button>
       {row.product && row.score != null && (
-        <span className="cp-chip" style={row.score >= 0.75 ? { background: "rgba(16,185,129,.12)", color: "#047857" } : { background: "#fff4e5", color: "#b45309" }}>
+        <span className="cp-chip" style={row.score >= 0.75 ? { background: "rgba(16,185,129,.12)", color: "var(--k-047857)" } : { background: "var(--k-fff4e5)", color: "var(--k-b45309)" }}>
           {row.score >= 0.75 ? "Coincide" : "Revisar"} {Math.round(row.score * 100)}%
         </span>
       )}
       {open && (
         <div className="cp-dd">
-          <div style={{ padding: 8, borderBottom: "1px solid #f2f4f7" }}>
+          <div style={{ padding: 8, borderBottom: "1px solid var(--k-f2f4f7)" }}>
             <input className="cp-in" autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar artículo…" />
           </div>
           {!q && row.matches.length > 0 && <div className="cp-dd-sec">Sugeridos</div>}
           {!q && row.matches.map((m) => (
             <button key={m.id} className="cp-dd-opt" onClick={() => { setOpen(false); onPick(m, m.score); }}>
-              <span>{m.name}</span><span style={{ color: "#98a2b3", fontSize: 11 }}>{Math.round(m.score * 100)}%</span>
+              <span>{m.name}</span><span style={{ color: "var(--k-98a2b3)", fontSize: 11 }}>{Math.round(m.score * 100)}%</span>
             </button>
           ))}
           {q && res.map((p) => (
             <button key={p.id} className="cp-dd-opt" onClick={() => pickById(p.id)}>
-              <span>{p.name}</span><span style={{ color: "#98a2b3", fontSize: 11 }}>stock {p.stock_quantity}</span>
+              <span>{p.name}</span><span style={{ color: "var(--k-98a2b3)", fontSize: 11 }}>stock {p.stock_quantity}</span>
             </button>
           ))}
           {q && res.length === 0 && <div className="cp-dd-sec" style={{ textTransform: "none", fontWeight: 600 }}>Sin resultados</div>}
           {row.product && (
-            <button className="cp-dd-opt" style={{ color: "#b91c1c", fontWeight: 700, borderTop: "1px solid #f2f4f7" }} onClick={() => { setOpen(false); onPick(null, null); }}>
+            <button className="cp-dd-opt" style={{ color: "var(--k-b91c1c)", fontWeight: 700, borderTop: "1px solid var(--k-f2f4f7)" }} onClick={() => { setOpen(false); onPick(null, null); }}>
               ✕ No es ninguno de mis artículos
             </button>
           )}
@@ -281,10 +281,10 @@ export default function ListaPrecios({ suppliers }: { suppliers: Supplier[] }) {
   };
 
   const varChip = (v: number | null) => {
-    if (v == null) return <span className="lp-var" style={{ background: "#eef2ff", color: "#4338ca" }}>sin costo previo</span>;
-    if (Math.abs(v) < 0.005) return <span className="lp-var" style={{ background: "#f2f4f7", color: "#667085" }}>igual</span>;
+    if (v == null) return <span className="lp-var" style={{ background: "var(--k-eef2ff)", color: "var(--k-4338ca)" }}>sin costo previo</span>;
+    if (Math.abs(v) < 0.005) return <span className="lp-var" style={{ background: "var(--k-f2f4f7)", color: "var(--k-667085)" }}>igual</span>;
     const big = v >= 0.6 || v <= -0.4;
-    const st = big ? { background: "#fef2f2", color: "#b91c1c" } : v > 0 ? { background: "#fff4e5", color: "#b45309" } : { background: "rgba(16,185,129,.12)", color: "#047857" };
+    const st = big ? { background: "var(--k-fef2f2)", color: "var(--k-b91c1c)" } : v > 0 ? { background: "var(--k-fff4e5)", color: "var(--k-b45309)" } : { background: "rgba(16,185,129,.12)", color: "var(--k-047857)" };
     return <span className="lp-var" style={st} title={big ? "Cambio muy grande: revisá que sea el mismo artículo y la misma unidad" : undefined}>{big ? "⚠ " : ""}{v > 0 ? "+" : ""}{(v * 100).toFixed(1).replace(".", ",")}%</span>;
   };
 
@@ -297,7 +297,7 @@ export default function ListaPrecios({ suppliers }: { suppliers: Supplier[] }) {
       {step === "subir" && (
         <div className="cp-card" style={{ display: "grid", gap: 14 }}>
           <div style={{ maxWidth: 360 }}>
-            <label className="cp-lbl">PROVEEDOR <span style={{ fontWeight: 500, color: "#9ca3af" }}>(ayuda a encontrar sus artículos)</span></label>
+            <label className="cp-lbl">PROVEEDOR <span style={{ fontWeight: 500, color: "var(--k-9ca3af)" }}>(ayuda a encontrar sus artículos)</span></label>
             <select className="cp-in" value={supplierId} onChange={(e) => setSupplierId(e.target.value)}>
               <option value="">Detectar automáticamente</option>
               {suppliers.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
@@ -404,13 +404,13 @@ export default function ListaPrecios({ suppliers }: { suppliers: Supplier[] }) {
                     </span>
                     <span style={{ minWidth: 0 }}>
                       <Picker row={r} onPick={(p, score) => upd(r.key, { product: p, score, on: !!p && !/\[USD\]/.test(r.desc) })} />
-                      {dup && <span className="cp-chip" style={{ background: "#fef2f2", color: "#b91c1c" }}>REPETIDO en otro renglón</span>}
+                      {dup && <span className="cp-chip" style={{ background: "var(--k-fef2f2)", color: "var(--k-b91c1c)" }}>REPETIDO en otro renglón</span>}
                     </span>
                     {c ? (
                       <>
                         <span className="n lp-num"><s>{fmt(c.oc)}</s><b>{fmt(c.nc)}</b>{varChip(c.v)}</span>
                         <span className="n lp-num">
-                          {c.sale.retail !== r.product!.price_retail ? <><s>{fmt(r.product!.price_retail)}</s><b>{fmt(c.sale.retail)}</b></> : <b style={{ color: "#667085" }}>{fmt(r.product!.price_retail)}</b>}
+                          {c.sale.retail !== r.product!.price_retail ? <><s>{fmt(r.product!.price_retail)}</s><b>{fmt(c.sale.retail)}</b></> : <b style={{ color: "var(--k-667085)" }}>{fmt(r.product!.price_retail)}</b>}
                           {c.sale.skipped && <small>sin costo previo: no cambia</small>}
                           {c.sale.wholesale != null && c.sale.wholesale !== r.product!.price_wholesale && <small>May. {fmt(c.sale.wholesale)}</small>}
                         </span>
@@ -467,31 +467,31 @@ export default function ListaPrecios({ suppliers }: { suppliers: Supplier[] }) {
 }
 
 const CSS = `
-  .lp-warn{padding:10px 14px;border-radius:10px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;font-size:13px}
+  .lp-warn{padding:10px 14px;border-radius:10px;background:var(--k-fffbeb);border:1px solid var(--k-fde68a);color:var(--k-92400e);font-size:13px}
   .lp-opts{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}
-  .lp-check{display:flex;gap:8px;align-items:center;font-size:13px;color:#344054;padding-bottom:9px;cursor:pointer}
-  .lp-check input{flex-shrink:0;width:16px;height:16px;accent-color:#00B4D8}
+  .lp-check{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--k-344054);padding-bottom:9px;cursor:pointer}
+  .lp-check input{flex-shrink:0;width:16px;height:16px;accent-color:var(--k-00b4d8)}
   .lp-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-  .lp-mode{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid #e5e7eb;border-radius:10px;cursor:pointer;background:#fff}
-  .lp-mode.on{border-color:rgba(0,180,216,.55);background:rgba(0,180,216,.06)}
-  .lp-mode input{margin-top:3px;accent-color:#00B4D8}
+  .lp-mode{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--k-e5e7eb);border-radius:10px;cursor:pointer;background:var(--k-ffffff)}
+  .lp-mode.on{border-color:rgba(163,230,53,.55);background:rgba(163,230,53,.06)}
+  .lp-mode input{margin-top:3px;accent-color:var(--k-00b4d8)}
   .lp-mode b{display:block;font-size:13px}
-  .lp-mode small{display:block;font-size:11px;color:#667085;margin-top:1px}
+  .lp-mode small{display:block;font-size:11px;color:var(--k-667085);margin-top:1px}
   .lp-bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
   .lp-rows{display:flex;flex-direction:column}
-  .lp-row{display:grid;grid-template-columns:26px minmax(0,2fr) minmax(0,2fr) 170px 150px;gap:12px;align-items:start;padding:11px 6px;border-bottom:1px solid #f2f4f7;border-radius:8px}
-  .lp-row.on{background:rgba(0,180,216,.04)}
+  .lp-row{display:grid;grid-template-columns:26px minmax(0,2fr) minmax(0,2fr) 170px 150px;gap:12px;align-items:start;padding:11px 6px;border-bottom:1px solid var(--k-f2f4f7);border-radius:8px}
+  .lp-row.on{background:rgba(163,230,53,.04)}
   .lp-row.nomatch{grid-template-columns:26px minmax(0,2fr) minmax(0,2fr)}
-  .lp-row input[type=checkbox]{width:17px;height:17px;accent-color:#00B4D8;margin-top:2px;cursor:pointer}
-  .lp-head{font-size:11px;font-weight:700;color:#98a2b3;text-transform:uppercase;padding-bottom:6px;border-bottom:1px solid #eaecf0;border-radius:0}
+  .lp-row input[type=checkbox]{width:17px;height:17px;accent-color:var(--k-00b4d8);margin-top:2px;cursor:pointer}
+  .lp-head{font-size:11px;font-weight:700;color:var(--k-98a2b3);text-transform:uppercase;padding-bottom:6px;border-bottom:1px solid var(--k-eaecf0);border-radius:0}
   .lp-head .n,.lp-row .n{text-align:right}
   .lp-desc{font-size:13px;font-weight:600;word-break:break-word}
-  .lp-desc small{display:block;font-weight:500;color:#9ca3af;font-size:11px;margin-top:2px}
-  .lp-price{display:flex;width:fit-content;white-space:nowrap;align-items:center;gap:4px;font-size:11px;font-weight:500;color:#667085;margin-top:5px}
-  .lp-price input{width:96px;padding:3px 6px;border:1px solid #e5e7eb;border-radius:6px;font-size:12px;font-family:inherit}
+  .lp-desc small{display:block;font-weight:500;color:var(--k-9ca3af);font-size:11px;margin-top:2px}
+  .lp-price{display:flex;width:fit-content;white-space:nowrap;align-items:center;gap:4px;font-size:11px;font-weight:500;color:var(--k-667085);margin-top:5px}
+  .lp-price input{width:96px;padding:3px 6px;border:1px solid var(--k-e5e7eb);border-radius:6px;font-size:12px;font-family:inherit}
   .lp-num{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:13px;white-space:nowrap}
-  .lp-num s{color:#98a2b3;font-size:12px}
-  .lp-num small{font-size:11px;color:#667085}
+  .lp-num s{color:var(--k-98a2b3);font-size:12px}
+  .lp-num small{font-size:11px;color:var(--k-667085)}
   .lp-var{display:inline-block;font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px}
   .lp-sum{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;bottom:10px;box-shadow:0 8px 24px rgba(0,0,0,.08);z-index:5}
   @media(max-width:820px){

@@ -75,17 +75,17 @@ const api = async (url: string, opts: RequestInit = {}) => {
 };
 
 // ─── Estilos compartidos (mismo look que Caja) ──────────────────────
-const card = { background: "#ffffff", border: "1px solid #e5e7eb", borderRadius: 13 } as const;
-const inp = { width: "100%", padding: "10px 12px", background: "#ffffff", border: "1px solid #e5e7eb", borderRadius: 8, color: "#1a1a1a", fontSize: 14, fontFamily: "inherit", outline: "none" } as const;
-const label = { fontSize: 11, color: "#444", display: "block", marginBottom: 5, fontWeight: 600 } as const;
+const card = { background: "var(--k-ffffff)", border: "1px solid var(--k-e5e7eb)", borderRadius: 13 } as const;
+const inp = { width: "100%", padding: "10px 12px", background: "var(--k-ffffff)", border: "1px solid var(--k-e5e7eb)", borderRadius: 8, color: "var(--k-1a1a1a)", fontSize: 14, fontFamily: "inherit", outline: "none" } as const;
+const label = { fontSize: 11, color: "var(--k-444444)", display: "block", marginBottom: 5, fontWeight: 600 } as const;
 const btn = (v: "primary" | "cyan" | "red" | "green" | "gray" | "wa") => {
   const base = { padding: "8px 14px", borderRadius: 8, fontSize: 13, fontWeight: 600 as const, cursor: "pointer" as const, fontFamily: "inherit", display: "inline-flex", alignItems: "center", gap: 6, justifyContent: "center", textDecoration: "none", whiteSpace: "nowrap" as const };
-  if (v === "primary") return { ...base, background: "#00B4D8", color: "#fff", border: "1px solid #00B4D8" };
-  if (v === "cyan") return { ...base, background: "rgba(0,180,216,.1)", color: "#0891b2", border: "1px solid rgba(0,180,216,.3)" };
-  if (v === "red") return { ...base, background: "rgba(239,68,68,.08)", color: "#dc2626", border: "1px solid rgba(239,68,68,.3)" };
-  if (v === "green") return { ...base, background: "rgba(16,185,129,.1)", color: "#059669", border: "1px solid rgba(16,185,129,.3)" };
-  if (v === "wa") return { ...base, background: "#25D366", color: "#fff", border: "1px solid #25D366" };
-  return { ...base, background: "#f3f4f6", color: "#444", border: "1px solid #e5e7eb" };
+  if (v === "primary") return { ...base, background: "var(--k-00b4d8)", color: "var(--k-ffffff)", border: "1px solid var(--k-00b4d8)" };
+  if (v === "cyan") return { ...base, background: "rgba(163,230,53,.1)", color: "var(--k-0891b2)", border: "1px solid rgba(163,230,53,.3)" };
+  if (v === "red") return { ...base, background: "rgba(239,68,68,.08)", color: "var(--k-dc2626)", border: "1px solid rgba(239,68,68,.3)" };
+  if (v === "green") return { ...base, background: "rgba(16,185,129,.1)", color: "var(--k-059669)", border: "1px solid rgba(16,185,129,.3)" };
+  if (v === "wa") return { ...base, background: "var(--k-25d366)", color: "var(--k-ffffff)", border: "1px solid var(--k-25d366)" };
+  return { ...base, background: "var(--k-f3f4f6)", color: "var(--k-444444)", border: "1px solid var(--k-e5e7eb)" };
 };
 
 function Modal({ children, onClose, wide }: { children: React.ReactNode; onClose: () => void; wide?: boolean }) {
@@ -110,7 +110,7 @@ const WaIcon = () => (
 );
 
 function Avatar({ name, tone }: { name: string; tone: "cyan" | "violet" }) {
-  const c = tone === "cyan" ? { bg: "rgba(0,180,216,.12)", fg: "#0891b2" } : { bg: "rgba(99,102,241,.12)", fg: "#4f46e5" };
+  const c = tone === "cyan" ? { bg: "rgba(163,230,53,.12)", fg: "var(--k-0891b2)" } : { bg: "rgba(99,102,241,.12)", fg: "var(--k-4f46e5)" };
   return (
     <div style={{ width: 38, height: 38, borderRadius: 10, background: c.bg, color: c.fg, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13, fontWeight: 700, flexShrink: 0 }}>
       {initials(name)}
@@ -120,13 +120,13 @@ function Avatar({ name, tone }: { name: string; tone: "cyan" | "violet" }) {
 
 function Thumb({ src }: { src: string | null }) {
   return src
-    ? <img src={src} alt="" style={{ width: 34, height: 34, borderRadius: 7, objectFit: "cover", background: "#f3f4f6", flexShrink: 0 }} />
-    : <div style={{ width: 34, height: 34, borderRadius: 7, background: "#f3f4f6", flexShrink: 0 }} />;
+    ? <img src={src} alt="" style={{ width: 34, height: 34, borderRadius: 7, objectFit: "cover", background: "var(--k-f3f4f6)", flexShrink: 0 }} />
+    : <div style={{ width: 34, height: 34, borderRadius: 7, background: "var(--k-f3f4f6)", flexShrink: 0 }} />;
 }
 
 function Info({ k, v, href, always }: { k: string; v: string | null | undefined; href?: string; always?: boolean }) {
   if (!v && always) return (
-    <div className="info-row"><span className="info-k">{k}</span><span className="info-v" style={{ color: "#98a2b3", fontWeight: 500 }}>Sin cargar · tocá Editar</span></div>
+    <div className="info-row"><span className="info-k">{k}</span><span className="info-v" style={{ color: "var(--k-98a2b3)", fontWeight: 500 }}>Sin cargar · tocá Editar</span></div>
   );
   if (!v) return null;
   return (
@@ -348,12 +348,12 @@ function CustomerPanel({ id, onChanged, onClose }: { id: number; onChanged: () =
   };
 
   if (err) return <div className="panel-pad"><div className="err">{err}</div></div>;
-  if (!d) return <div className="panel-pad" style={{ color: "#888", fontSize: 13 }}>Cargando…</div>;
+  if (!d) return <div className="panel-pad" style={{ color: "var(--k-888888)", fontSize: 13 }}>Cargando…</div>;
 
   const c = d.customer, s = d.stats;
   const sales = showAll ? d.sales : d.sales.slice(0, 8);
   const STATUS: Record<string, [string, string]> = {
-    pending: ["Pendiente", "#d97706"], confirmed: ["Confirmado", "#0891b2"], completed: ["Entregado", "#059669"], cancelled: ["Cancelado", "#9ca3af"],
+    pending: ["Pendiente", "var(--k-d97706)"], confirmed: ["Confirmado", "var(--k-0891b2)"], completed: ["Entregado", "var(--k-059669)"], cancelled: ["Cancelado", "var(--k-9ca3af)"],
   };
 
   return (
@@ -365,7 +365,7 @@ function CustomerPanel({ id, onChanged, onClose }: { id: number; onChanged: () =
           <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 3 }}>
             <span className={`pill ${c.customer_type === "wholesale" ? "pill-violet" : "pill-gray"}`}>{c.customer_type === "wholesale" ? "Mayorista" : "Minorista"}</span>
             {!c.active && <span className="pill pill-red">Desactivado</span>}
-            <span style={{ fontSize: 11, color: "#9ca3af" }}>Cliente desde {fmtDate(c.created_at)}</span>
+            <span style={{ fontSize: 11, color: "var(--k-9ca3af)" }}>Cliente desde {fmtDate(c.created_at)}</span>
           </div>
         </div>
         <button className="x-btn" onClick={onClose} aria-label="Cerrar">×</button>
@@ -423,7 +423,7 @@ function CustomerPanel({ id, onChanged, onClose }: { id: number; onChanged: () =
                   <span className="line-date">{fmtDateTime(v.created_at)}</span>
                   <span className="line-name">
                     {first ? `${first.quantity > 1 ? first.quantity + "× " : ""}${first.name}` : "—"}
-                    {more > 0 && <span style={{ color: "#9ca3af" }}> +{more} más</span>}
+                    {more > 0 && <span style={{ color: "var(--k-9ca3af)" }}> +{more} más</span>}
                   </span>
                   {v.status === "voided" ? <span className="pill pill-red">Anulada</span>
                     : <span className="line-meta">{v.methods.map((m) => metodoLabel(m, true)).join(" + ")}</span>}
@@ -431,14 +431,14 @@ function CustomerPanel({ id, onChanged, onClose }: { id: number; onChanged: () =
                 </button>
                 {open && (
                   <div className="sale-detail">
-                    <div style={{ fontSize: 11, color: "#9ca3af", marginBottom: 4 }}>Ticket #{v.id}</div>
+                    <div style={{ fontSize: 11, color: "var(--k-9ca3af)", marginBottom: 4 }}>Ticket #{v.id}</div>
                     {v.items.map((it, i) => (
                       <div key={i} style={{ display: "flex", justifyContent: "space-between", gap: 10, fontSize: 12, padding: "2px 0" }}>
                         <span>{it.quantity} × {it.name}</span><span>{fmt(it.subtotal)}</span>
                       </div>
                     ))}
                     {v.discount > 0 && (
-                      <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, color: "#059669", paddingTop: 2 }}>
+                      <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, color: "var(--k-059669)", paddingTop: 2 }}>
                         <span>Descuento</span><span>−{fmt(v.discount)}</span>
                       </div>
                     )}
@@ -508,7 +508,7 @@ function AddProducts({ supplier, onDone, onClose }: { supplier: Supplier; onDone
   return (
     <Modal onClose={onClose} wide>
       <h2 style={{ fontSize: 18, fontWeight: 700, marginBottom: 4 }}>Agregar productos</h2>
-      <p style={{ fontSize: 13, color: "#666", marginBottom: 14 }}>Elegí qué productos le comprás a <b>{supplier.name}</b>.</p>
+      <p style={{ fontSize: 13, color: "var(--k-666666)", marginBottom: 14 }}>Elegí qué productos le comprás a <b>{supplier.name}</b>.</p>
       <div style={{ display: "grid", gap: 8, marginBottom: 10 }}>
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar por nombre o código…" autoFocus style={inp} />
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
@@ -516,7 +516,7 @@ function AddProducts({ supplier, onDone, onClose }: { supplier: Supplier; onDone
             <option value="">Todas las categorías</option>
             {cats.map((c, i) => <option key={c.id} value={c.id}>{catLabel(i, c.name)}</option>)}
           </select>
-          <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13, color: "#444", cursor: "pointer" }}>
+          <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13, color: "var(--k-444444)", cursor: "pointer" }}>
             <input type="checkbox" checked={onlyFree} onChange={(e) => setOnlyFree(e.target.checked)} />
             Solo los que no tienen proveedor
           </label>
@@ -536,11 +536,11 @@ function AddProducts({ supplier, onDone, onClose }: { supplier: Supplier; onDone
             <Thumb src={p.image_url} />
             <span style={{ flex: 1, minWidth: 0 }}>
               <span style={{ display: "block", fontSize: 13, fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.name}</span>
-              <span style={{ display: "block", fontSize: 11, color: "#9ca3af" }}>
-                {p.category_name}{p.supplier_name && <span style={{ color: "#d97706" }}> · ahora de {p.supplier_name}</span>}
+              <span style={{ display: "block", fontSize: 11, color: "var(--k-9ca3af)" }}>
+                {p.category_name}{p.supplier_name && <span style={{ color: "var(--k-d97706)" }}> · ahora de {p.supplier_name}</span>}
               </span>
             </span>
-            <span style={{ fontSize: 12, color: p.stock_quantity > 0 ? "#666" : "#dc2626", flexShrink: 0 }}>Stock {p.stock_quantity}</span>
+            <span style={{ fontSize: 12, color: p.stock_quantity > 0 ? "var(--k-666666)" : "var(--k-dc2626)", flexShrink: 0 }}>Stock {p.stock_quantity}</span>
           </label>
         ))}
         {!loading && res.items.length === 0 && (
@@ -550,7 +550,7 @@ function AddProducts({ supplier, onDone, onClose }: { supplier: Supplier; onDone
       </div>
 
       {reassigning > 0 && (
-        <div style={{ fontSize: 12, color: "#d97706", marginTop: 8 }}>
+        <div style={{ fontSize: 12, color: "var(--k-d97706)", marginTop: 8 }}>
           {reassigning} {reassigning === 1 ? "producto ya tiene" : "productos ya tienen"} otro proveedor: {reassigning === 1 ? "pasa" : "pasan"} a {supplier.name}.
         </div>
       )}
@@ -601,7 +601,7 @@ function SupplierPanel({ id, onChanged, onClose }: { id: number; onChanged: () =
   };
 
   if (err) return <div className="panel-pad"><div className="err">{err}</div></div>;
-  if (!d) return <div className="panel-pad" style={{ color: "#888", fontSize: 13 }}>Cargando…</div>;
+  if (!d) return <div className="panel-pad" style={{ color: "var(--k-888888)", fontSize: 13 }}>Cargando…</div>;
 
   const s = d.supplier;
   const low = d.products.filter((p) => p.stock_quantity <= REORDER_AT).length;
@@ -616,7 +616,7 @@ function SupplierPanel({ id, onChanged, onClose }: { id: number; onChanged: () =
         <div style={{ minWidth: 0, flex: 1 }}>
           <div className="panel-title">{s.name}</div>
           <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 3 }}>
-            {s.contact_name && <span style={{ fontSize: 12, color: "#666" }}>{s.contact_name}</span>}
+            {s.contact_name && <span style={{ fontSize: 12, color: "var(--k-666666)" }}>{s.contact_name}</span>}
             {!s.active && <span className="pill pill-red">Desactivado</span>}
           </div>
         </div>
@@ -665,17 +665,17 @@ function SupplierPanel({ id, onChanged, onClose }: { id: number; onChanged: () =
           {d.products.length === 0 && <Empty text="Todavía no tiene productos. Asignale los que le comprás para armar los pedidos de reposición." />}
           {shown.map((p) => {
             const isLow = p.stock_quantity <= REORDER_AT;
-            const col = p.stock_quantity <= 0 ? "#dc2626" : isLow ? "#d97706" : "#059669";
+            const col = p.stock_quantity <= 0 ? "var(--k-dc2626)" : isLow ? "var(--k-d97706)" : "var(--k-059669)";
             return (
               <div key={p.id} className="line">
                 <Thumb src={p.image_url} />
                 <span className="line-name">
                   {p.name}
-                  <span style={{ display: "block", fontSize: 11, color: "#9ca3af" }}>
+                  <span style={{ display: "block", fontSize: 11, color: "var(--k-9ca3af)" }}>
                     {p.cost_price != null ? `Costo ${fmt(p.cost_price)} · ` : ""}Venta {fmt(p.price_retail)}
                   </span>
                 </span>
-                <span className="stock-chip" style={{ color: col, background: col + "14" }} title={p.min_stock ? `Mínimo: ${p.min_stock}` : "Sin mínimo cargado"}>
+                <span className="stock-chip" style={{ color: col, background: `color-mix(in srgb, ${col} 8%, transparent)` }} title={p.min_stock ? `Mínimo: ${p.min_stock}` : "Sin mínimo cargado"}>
                   {p.stock_quantity}{p.min_stock ? <span style={{ opacity: .65, fontWeight: 500 }}> / mín {p.min_stock}</span> : null}
                 </span>
                 <button className="x-btn small" onClick={() => unlink(p)} title="Quitar de este proveedor" aria-label="Quitar">×</button>
@@ -794,8 +794,8 @@ function Crm({ tab }: { tab: Tab }) {
     <div>
       <div className="crm-top">
         <div>
-          <h1 style={{ fontSize: 22, fontWeight: 700, letterSpacing: "-.01em" }}>{tab === "clientes" ? "Clientes" : "Proveedores"}{rows ? <span style={{ fontSize: 14, color: "#9ca3af", fontWeight: 600, marginLeft: 8 }}>{rows.length}{rows.length === 300 ? "+" : ""}</span> : null}</h1>
-          <p style={{ fontSize: 13, color: "#888", marginTop: 2 }}>
+          <h1 style={{ fontSize: 22, fontWeight: 700, letterSpacing: "-.01em" }}>{tab === "clientes" ? "Clientes" : "Proveedores"}{rows ? <span style={{ fontSize: 14, color: "var(--k-9ca3af)", fontWeight: 600, marginLeft: 8 }}>{rows.length}{rows.length === 300 ? "+" : ""}</span> : null}</h1>
+          <p style={{ fontSize: 13, color: "var(--k-888888)", marginTop: 2 }}>
             {tab === "clientes" ? "Quién te compra, cuánto y qué." : "A quién le comprás y qué productos te trae cada uno."}
           </p>
         </div>
@@ -808,7 +808,7 @@ function Crm({ tab }: { tab: Tab }) {
         <div style={{ minWidth: 0 }}>
           <div className="filters">
             <div style={{ position: "relative", flex: "1 1 240px" }}>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" strokeWidth="2" style={{ position: "absolute", left: 11, top: "50%", transform: "translateY(-50%)" }}><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--k-9ca3af)" strokeWidth="2" style={{ position: "absolute", left: 11, top: "50%", transform: "translateY(-50%)" }}><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
               <input ref={searchRef} value={q} onChange={(e) => setQ(e.target.value)}
                 placeholder={tab === "clientes" ? "Buscar por nombre, teléfono o DNI…  ( / )" : "Buscar proveedor…  ( / )"}
                 style={{ ...inp, paddingLeft: 32 }} />
@@ -860,7 +860,7 @@ function Crm({ tab }: { tab: Tab }) {
                 <span className="row-main">
                   <span className="row-name">{s.name}</span>
                   <span className="row-sub">
-                    {[s.contact_name, fmtPhone(s.whatsapp)].filter(Boolean).join(" · ") || <span style={{ color: "#d97706" }}>Sin WhatsApp</span>}
+                    {[s.contact_name, fmtPhone(s.whatsapp)].filter(Boolean).join(" · ") || <span style={{ color: "var(--k-d97706)" }}>Sin WhatsApp</span>}
                   </span>
                 </span>
                 <span className="row-right">
@@ -874,11 +874,11 @@ function Crm({ tab }: { tab: Tab }) {
           </div>
           {tab === "clientes" && customers && custMore && (
             <button onClick={moreCustomers} disabled={custLoading}
-              style={{ display: "block", margin: "10px auto 0", padding: "9px 18px", borderRadius: 10, border: "1px solid #d0d5dd", background: "#fff", fontSize: 13.5, fontWeight: 600, fontFamily: "inherit", cursor: "pointer" }}>
+              style={{ display: "block", margin: "10px auto 0", padding: "9px 18px", borderRadius: 10, border: "1px solid var(--k-d0d5dd)", background: "var(--k-ffffff)", fontSize: 13.5, fontWeight: 600, fontFamily: "inherit", cursor: "pointer" }}>
               {custLoading ? "Cargando…" : `Ver más clientes (se muestran ${customers.length})`}
             </button>
           )}
-          {tab === "proveedores" && rows && rows.length === 300 && <div style={{ fontSize: 12, color: "#888", marginTop: 8 }}>Se muestran los primeros 300. Usá el buscador para encontrar el resto.</div>}
+          {tab === "proveedores" && rows && rows.length === 300 && <div style={{ fontSize: 12, color: "var(--k-888888)", marginTop: 8 }}>Se muestran los primeros 300. Usá el buscador para encontrar el resto.</div>}
         </div>
 
         {/* Ficha: al costado en computadora, en ventana en celular */}
@@ -913,41 +913,41 @@ function Crm({ tab }: { tab: Tab }) {
 }
 
 const CRM_CSS = `
-  .crm{color:#1a1a1a}
+  .crm{color:var(--k-1a1a1a)}
   .crm button{font-family:inherit}
   .crm-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px;flex-wrap:wrap}
-  .tabs{display:flex;gap:4px;border-bottom:1px solid #e5e7eb;margin-bottom:14px}
-  .tab{padding:9px 14px;border:none;background:none;font-size:14px;font-weight:600;color:#6b7280;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;display:flex;align-items:center;gap:7px}
-  .tab.on{color:#0891b2;border-bottom-color:#00B4D8}
-  .tab-n{font-size:11px;font-weight:700;background:#f3f4f6;color:#6b7280;border-radius:10px;padding:1px 7px}
-  .tab.on .tab-n{background:rgba(0,180,216,.12);color:#0891b2}
+  .tabs{display:flex;gap:4px;border-bottom:1px solid var(--k-e5e7eb);margin-bottom:14px}
+  .tab{padding:9px 14px;border:none;background:none;font-size:14px;font-weight:600;color:var(--k-6b7280);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;display:flex;align-items:center;gap:7px}
+  .tab.on{color:var(--k-0891b2);border-bottom-color:var(--k-00b4d8)}
+  .tab-n{font-size:11px;font-weight:700;background:var(--k-f3f4f6);color:var(--k-6b7280);border-radius:10px;padding:1px 7px}
+  .tab.on .tab-n{background:rgba(163,230,53,.12);color:var(--k-0891b2)}
   .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
   .chips{display:flex;gap:4px}
-  .chip{padding:7px 11px;border-radius:8px;border:1px solid #e5e7eb;background:#fff;font-size:12px;font-weight:600;color:#666;cursor:pointer;white-space:nowrap}
-  .chip.on{border-color:rgba(0,180,216,.5);background:rgba(0,180,216,.1);color:#0891b2}
-  .seg{flex:1;padding:9px 8px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:1px solid #e5e7eb;background:#fff;color:#666}
-  .seg.on{border-color:rgba(0,180,216,.5);background:rgba(0,180,216,.12);color:#0891b2}
+  .chip{padding:7px 11px;border-radius:8px;border:1px solid var(--k-e5e7eb);background:var(--k-ffffff);font-size:12px;font-weight:600;color:var(--k-666666);cursor:pointer;white-space:nowrap}
+  .chip.on{border-color:rgba(163,230,53,.5);background:rgba(163,230,53,.1);color:var(--k-0891b2)}
+  .seg{flex:1;padding:9px 8px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:1px solid var(--k-e5e7eb);background:var(--k-ffffff);color:var(--k-666666)}
+  .seg.on{border-color:rgba(163,230,53,.5);background:rgba(163,230,53,.12);color:var(--k-0891b2)}
 
   .crm-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
-  .row{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;border:none;border-bottom:1px solid #f3f4f6;background:#fff;text-align:left;cursor:pointer;color:inherit}
+  .row{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;border:none;border-bottom:1px solid var(--k-f3f4f6);background:var(--k-ffffff);text-align:left;cursor:pointer;color:inherit}
   .row:last-child{border-bottom:none}
-  .row:hover{background:#fafbfc}
-  .row.sel{background:rgba(0,180,216,.07);box-shadow:inset 3px 0 0 #00B4D8}
+  .row:hover{background:var(--k-fafbfc)}
+  .row.sel{background:rgba(163,230,53,.07);box-shadow:inset 3px 0 0 var(--k-00b4d8)}
   .row-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
   .row-name{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .row-sub{font-size:12px;color:#888;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .row-sub{font-size:12px;color:var(--k-888888);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .row-right{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex-shrink:0;max-width:45%}
   .row-amt{font-size:14px;font-weight:700}
 
   .pill{display:inline-block;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:600;white-space:nowrap;vertical-align:1px}
-  .pill-gray{background:#f3f4f6;color:#666}
-  .pill-violet{background:rgba(99,102,241,.1);color:#4f46e5}
-  .pill-red{background:rgba(239,68,68,.1);color:#dc2626}
-  .pill-amber{background:rgba(245,158,11,.12);color:#b45309}
+  .pill-gray{background:var(--k-f3f4f6);color:var(--k-666666)}
+  .pill-violet{background:rgba(99,102,241,.1);color:var(--k-4f46e5)}
+  .pill-red{background:rgba(239,68,68,.1);color:var(--k-dc2626)}
+  .pill-amber{background:rgba(245,158,11,.12);color:var(--k-b45309)}
 
-  .side-panel{background:#fff;border:1px solid #e5e7eb;border-radius:13px;overflow:hidden}
-  .side-empty{display:flex;align-items:center;justify-content:center;text-align:center;color:#9ca3af;font-size:13px;min-height:260px;padding:20px}
-  .panel-head{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid #f3f4f6}
+  .side-panel{background:var(--k-ffffff);border:1px solid var(--k-e5e7eb);border-radius:13px;overflow:hidden}
+  .side-empty{display:flex;align-items:center;justify-content:center;text-align:center;color:var(--k-9ca3af);font-size:13px;min-height:260px;padding:20px}
+  .panel-head{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--k-f3f4f6)}
   .panel-title{font-size:17px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .panel-pad{padding:16px 18px}
   .panel-body{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
@@ -955,55 +955,55 @@ const CRM_CSS = `
   .panel-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
   .panel-actions > *{min-width:0;padding-left:8px !important;padding-right:8px !important}
   .panel-cta{width:100%;box-sizing:border-box;font-size:14px !important}
-  .x-btn{width:30px;height:30px;border-radius:8px;border:1px solid #e5e7eb;background:#fff;color:#888;font-size:18px;line-height:1;cursor:pointer;flex-shrink:0}
-  .x-btn:hover{color:#dc2626;border-color:rgba(239,68,68,.4)}
+  .x-btn{width:30px;height:30px;border-radius:8px;border:1px solid var(--k-e5e7eb);background:var(--k-ffffff);color:var(--k-888888);font-size:18px;line-height:1;cursor:pointer;flex-shrink:0}
+  .x-btn:hover{color:var(--k-dc2626);border-color:rgba(239,68,68,.4)}
   .x-btn.small{width:26px;height:26px;font-size:15px}
 
   .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-  .kpi{background:#f8fafc;border:1px solid #eef0f3;border-radius:10px;padding:10px 12px;min-width:0}
-  .kpi-k{font-size:11px;color:#888;font-weight:600}
+  .kpi{background:var(--k-f8fafc);border:1px solid var(--k-eef0f3);border-radius:10px;padding:10px 12px;min-width:0}
+  .kpi-k{font-size:11px;color:var(--k-888888);font-weight:600}
   .kpi-v{font-size:17px;font-weight:700;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .kpi-s{font-size:11px;color:#9ca3af;margin-top:1px;line-height:1.3}
+  .kpi-s{font-size:11px;color:var(--k-9ca3af);margin-top:1px;line-height:1.3}
 
-  .sec-h{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.03em;margin-bottom:6px}
+  .sec-h{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:var(--k-6b7280);text-transform:uppercase;letter-spacing:.03em;margin-bottom:6px}
   .info{display:grid;gap:0}
-  .info-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #f3f4f6;font-size:13px}
+  .info-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--k-f3f4f6);font-size:13px}
   .info-row:last-child{border-bottom:none}
-  .info-k{color:#888;flex-shrink:0}
+  .info-k{color:var(--k-888888);flex-shrink:0}
   .info-v{text-align:right;word-break:break-word}
-  .info-v.link{color:#0891b2;text-decoration:none}
-  .notes{margin-top:8px;padding:10px 12px;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;font-size:13px;color:#78350f;white-space:pre-wrap}
-  .warn{padding:9px 12px;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;font-size:12px;color:#92400e}
-  .err{padding:9px 12px;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.25);border-radius:8px;font-size:13px;color:#dc2626}
-  .empty{padding:18px 12px;text-align:center;font-size:13px;color:#9ca3af}
+  .info-v.link{color:var(--k-0891b2);text-decoration:none}
+  .notes{margin-top:8px;padding:10px 12px;background:var(--k-fffbeb);border:1px solid var(--k-fde68a);border-radius:8px;font-size:13px;color:var(--k-78350f);white-space:pre-wrap}
+  .warn{padding:9px 12px;background:var(--k-fffbeb);border:1px solid var(--k-fde68a);border-radius:8px;font-size:12px;color:var(--k-92400e)}
+  .err{padding:9px 12px;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.25);border-radius:8px;font-size:13px;color:var(--k-dc2626)}
+  .empty{padding:18px 12px;text-align:center;font-size:13px;color:var(--k-9ca3af)}
 
-  .line{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f3f4f6;font-size:13px;width:100%;background:none;border-left:none;border-right:none;border-top:none;text-align:left;color:inherit}
+  .line{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--k-f3f4f6);font-size:13px;width:100%;background:none;border-left:none;border-right:none;border-top:none;text-align:left;color:inherit}
   .line-btn{cursor:pointer}
-  .line-btn:hover{background:#fafbfc}
-  .line.voided .line-name,.line.voided .line-amt{text-decoration:line-through;color:#9ca3af}
-  .line-date{font-size:12px;color:#888;flex-shrink:0;width:82px}
+  .line-btn:hover{background:var(--k-fafbfc)}
+  .line.voided .line-name,.line.voided .line-amt{text-decoration:line-through;color:var(--k-9ca3af)}
+  .line-date{font-size:12px;color:var(--k-888888);flex-shrink:0;width:82px}
   .line-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .line-meta{font-size:12px;color:#888;flex-shrink:0}
+  .line-meta{font-size:12px;color:var(--k-888888);flex-shrink:0}
   .line-amt{font-weight:700;flex-shrink:0;min-width:70px;text-align:right}
-  .sale-detail{background:#f8fafc;border-radius:8px;padding:8px 10px;margin:4px 0 6px}
-  .more-btn{width:100%;padding:8px;margin-top:4px;border:1px dashed #d1d5db;border-radius:8px;background:#fff;color:#0891b2;font-size:12px;font-weight:600;cursor:pointer}
+  .sale-detail{background:var(--k-f8fafc);border-radius:8px;padding:8px 10px;margin:4px 0 6px}
+  .more-btn{width:100%;padding:8px;margin-top:4px;border:1px dashed var(--k-d1d5db);border-radius:8px;background:var(--k-ffffff);color:var(--k-0891b2);font-size:12px;font-weight:600;cursor:pointer}
   .stock-chip{font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;flex-shrink:0;white-space:nowrap}
 
-  .pick-list{border:1px solid #e5e7eb;border-radius:10px;max-height:min(46vh,420px);overflow-y:auto}
-  .pick-row{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid #f3f4f6;cursor:pointer}
+  .pick-list{border:1px solid var(--k-e5e7eb);border-radius:10px;max-height:min(46vh,420px);overflow-y:auto}
+  .pick-row{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--k-f3f4f6);cursor:pointer}
   .pick-row:last-child{border-bottom:none}
-  .pick-row:hover{background:#fafbfc}
-  .pick-all{position:sticky;top:0;background:#f8fafc;font-size:12px;font-weight:600;color:#444;z-index:1}
-  .pick-row input{width:16px;height:16px;accent-color:#00B4D8;flex-shrink:0}
+  .pick-row:hover{background:var(--k-fafbfc)}
+  .pick-all{position:sticky;top:0;background:var(--k-f8fafc);font-size:12px;font-weight:600;color:var(--k-444444);z-index:1}
+  .pick-row input{width:16px;height:16px;accent-color:var(--k-00b4d8);flex-shrink:0}
 
   .form-2{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
   .mo{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center}
-  .mb{background:#fff;border:1px solid #e5e7eb;border-radius:20px 20px 0 0;padding:24px;width:100%;max-width:480px;max-height:92vh;overflow-y:auto}
+  .mb{background:var(--k-ffffff);border:1px solid var(--k-e5e7eb);border-radius:20px 20px 0 0;padding:24px;width:100%;max-width:480px;max-height:92vh;overflow-y:auto}
   .mb-wide{max-width:640px}
   .mb.mb-panel{padding:0;max-width:560px}
   .crm button{transition:background .15s,border-color .15s,opacity .15s}
   .crm button:disabled{cursor:not-allowed}
-  .crm input:focus,.crm textarea:focus,.crm select:focus{border-color:#00B4D8 !important;box-shadow:0 0 0 3px rgba(0,180,216,.12)}
+  .crm input:focus,.crm textarea:focus,.crm select:focus{border-color:var(--k-00b4d8) !important;box-shadow:0 0 0 3px rgba(163,230,53,.12)}
 
   @media(min-width:520px){ .form-2{grid-template-columns:repeat(2,minmax(0,1fr))} }
   @media(min-width:640px){ .mo{align-items:center;padding:16px} .mb{border-radius:18px} }

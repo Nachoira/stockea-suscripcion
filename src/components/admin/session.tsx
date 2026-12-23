@@ -68,41 +68,41 @@ export function AdminUnlock({ section, onCancel, ownerOnly }: { section: string;
     }
   };
 
-  const field = { width: "100%", padding: "11px 13px", background: "#fff", border: "1px solid #e5e7eb", borderRadius: 9, color: "#1a1a1a", fontSize: 14, fontFamily: "inherit", outline: "none" } as const;
+  const field = { width: "100%", padding: "11px 13px", background: "var(--k-ffffff)", border: "1px solid var(--k-e5e7eb)", borderRadius: 9, color: "var(--k-1a1a1a)", fontSize: 14, fontFamily: "inherit", outline: "none" } as const;
 
   return (
-    <div style={{ maxWidth: 380, margin: "36px auto", background: "#fff", border: "1px solid #e5e7eb", borderRadius: 18, padding: 26, boxShadow: "0 6px 24px -12px rgba(0,0,0,.15)" }}>
-      <div style={{ width: 48, height: 48, borderRadius: 14, background: "rgba(0,180,216,.1)", color: "#0891b2", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 12px" }}>
+    <div style={{ maxWidth: 380, margin: "36px auto", background: "var(--k-ffffff)", border: "1px solid var(--k-e5e7eb)", borderRadius: 18, padding: 26, boxShadow: "0 6px 24px -12px rgba(0,0,0,.15)" }}>
+      <div style={{ width: 48, height: 48, borderRadius: 14, background: "rgba(163,230,53,.1)", color: "var(--k-0891b2)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 12px" }}>
         <SectionIcon name="lock" size={22} />
       </div>
       <h2 style={{ fontSize: 18, fontWeight: 800, textAlign: "center" }}>{ownerOnly ? "Acceso del dueño" : "Acceso de administrador"}</h2>
-      <p style={{ fontSize: 13, color: "#666", textAlign: "center", marginTop: 4, marginBottom: 18 }}>
+      <p style={{ fontSize: 13, color: "var(--k-666666)", textAlign: "center", marginTop: 4, marginBottom: 18 }}>
         {ownerOnly
           ? <><b>{section}</b> es solo para el dueño. Ingresá tu usuario y contraseña.</>
           : <>Para entrar a <b>{section}</b> ingresá un usuario administrador.</>}
       </p>
       <div style={{ display: "grid", gap: 10 }}>
         <div>
-          <label style={{ fontSize: 11, color: "#444", display: "block", marginBottom: 5, fontWeight: 600 }}>USUARIO</label>
+          <label style={{ fontSize: 11, color: "var(--k-444444)", display: "block", marginBottom: 5, fontWeight: 600 }}>USUARIO</label>
           <input value={username} onChange={(e) => setUsername(e.target.value)} onKeyDown={(e) => e.key === "Enter" && go()}
             autoFocus={!prefill} autoCapitalize="none" autoComplete="off" style={field} />
         </div>
         <div>
-          <label style={{ fontSize: 11, color: "#444", display: "block", marginBottom: 5, fontWeight: 600 }}>CONTRASEÑA</label>
+          <label style={{ fontSize: 11, color: "var(--k-444444)", display: "block", marginBottom: 5, fontWeight: 600 }}>CONTRASEÑA</label>
           <PasswordInput value={password} onChange={(e) => setPassword(e.target.value)} onKeyDown={(e) => e.key === "Enter" && go()}
             autoFocus={!!prefill} autoComplete="off" style={field} />
         </div>
-        {err && <p style={{ color: "#ef4444", fontSize: 12 }}>{err}</p>}
+        {err && <p style={{ color: "var(--k-ef4444)", fontSize: 12 }}>{err}</p>}
         <button onClick={go} disabled={busy || !username || !password}
-          style={{ padding: 12, background: "#00B4D8", border: "none", borderRadius: 9, color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", opacity: busy || !username || !password ? .6 : 1 }}>
+          style={{ padding: 12, background: "var(--k-00b4d8)", border: "none", borderRadius: 9, color: "var(--k-ffffff)", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", opacity: busy || !username || !password ? .6 : 1 }}>
           {busy ? "Verificando…" : "Entrar"}
         </button>
         {onCancel && (
-          <button onClick={onCancel} style={{ padding: 10, background: "#fff", border: "1px solid #e5e7eb", borderRadius: 9, color: "#444", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+          <button onClick={onCancel} style={{ padding: 10, background: "var(--k-ffffff)", border: "1px solid var(--k-e5e7eb)", borderRadius: 9, color: "var(--k-444444)", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
             Cancelar
           </button>
         )}
-        <p style={{ fontSize: 11, color: "#9ca3af", textAlign: "center" }}>Queda abierto en todas las secciones hasta tocar “Bloquear” arriba.</p>
+        <p style={{ fontSize: 11, color: "var(--k-9ca3af)", textAlign: "center" }}>Queda abierto en todas las secciones hasta tocar “Bloquear” arriba.</p>
       </div>
     </div>
   );

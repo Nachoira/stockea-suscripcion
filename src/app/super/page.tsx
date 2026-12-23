@@ -22,8 +22,8 @@ type Pago = { id: number; fecha: string; concepto: string; meses: number; monto:
 const $ = (n: number) => "$ " + Math.round(n).toLocaleString("es-AR");
 const f = (iso: string | null) => (iso ? iso.slice(0, 10).split("-").reverse().join("/") : "—");
 const ESTADO: Record<string, [string, string, string]> = {
-  al_dia: ["Al día", "#dcfce7", "#166534"], por_vencer: ["Por vencer", "#e0f2fe", "#075985"],
-  vencido: ["Vencido", "#fef3c7", "#92400e"], suspendido: ["Suspendido", "#fee2e2", "#991b1b"], baja: ["De baja", "#e5e7eb", "#374151"],
+  al_dia: ["Al día", "var(--k-dcfce7)", "var(--k-166534)"], por_vencer: ["Por vencer", "var(--k-e0f2fe)", "var(--k-075985)"],
+  vencido: ["Vencido", "var(--k-fef3c7)", "var(--k-92400e)"], suspendido: ["Suspendido", "var(--k-fee2e2)", "var(--k-991b1b)"], baja: ["De baja", "var(--k-e5e7eb)", "var(--k-374151)"],
 };
 const Chip = ({ e }: { e: string }) => { const [t, bg, fg] = ESTADO[e] || ESTADO.baja; return <span className="sp-chip" style={{ background: bg, color: fg }}>{t}</span>; };
 const diasTxt = (c: Com) => c.estado === "baja" ? "" : c.dias >= 0 ? (c.dias === 0 ? "vence hoy" : `faltan ${c.dias} d`) : `vencido hace ${-c.dias} d`;
@@ -59,7 +59,7 @@ function Logo() {
   return (
     <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
       <div className="sp-logo">{MARCA_SIGLA}</div>
-      <div><b style={{ fontSize: 16 }}><span style={{ color: "#7fdcf0" }}>{MARCA_A}</span>{MARCA_B}</b><div style={{ fontSize: 12, opacity: .8 }}>Panel de suscripciones</div></div>
+      <div><b style={{ fontSize: 16 }}><span style={{ color: "var(--k-7fdcf0)" }}>{MARCA_A}</span>{MARCA_B}</b><div style={{ fontSize: 12, opacity: .8 }}>Panel de suscripciones</div></div>
     </div>
   );
 }
@@ -79,7 +79,7 @@ function Ingreso({ primera, onOk }: { primera: boolean; onOk: () => void }) {
       <div className="sp-box" style={{ maxWidth: 380 }}>
         <div style={{ textAlign: "center", marginBottom: 16 }}>
           <div className="sp-logo big">{MARCA_SIGLA}</div>
-          <h1><span style={{ color: "#00B4D8" }}>{MARCA_A}</span>{MARCA_B} · Panel</h1>
+          <h1><span style={{ color: "var(--k-00b4d8)" }}>{MARCA_A}</span>{MARCA_B} · Panel</h1>
           <p className="sp-hint">{primera ? "Primera vez: creá tu usuario del panel." : "Solo para el administrador de Stockea."}</p>
         </div>
         <div className="sp-grid1">
@@ -126,11 +126,11 @@ function Panel({ usuario, onSalir }: { usuario: string; onSalir: () => void }) {
         {d && (
           <div className="sp-cards">
             <Card t="Comercios activos" v={String(d.resumen.activos)} />
-            <Card t="Al día" v={String(d.resumen.al_dia)} c="#166534" />
-            <Card t="Vencidos (en gracia)" v={String(d.resumen.vencidos)} c="#92400e" />
-            <Card t="Suspendidos" v={String(d.resumen.suspendidos)} c="#991b1b" />
+            <Card t="Al día" v={String(d.resumen.al_dia)} c="var(--k-166534)" />
+            <Card t="Vencidos (en gracia)" v={String(d.resumen.vencidos)} c="var(--k-92400e)" />
+            <Card t="Suspendidos" v={String(d.resumen.suspendidos)} c="var(--k-991b1b)" />
             <Card t="Cuotas por mes" v={$(d.resumen.cuota_total)} />
-            <Card t="Cobrado este mes" v={$(d.resumen.cobrado_mes)} c="#166534" />
+            <Card t="Cobrado este mes" v={$(d.resumen.cobrado_mes)} c="var(--k-166534)" />
           </div>
         )}
 
@@ -382,7 +382,7 @@ function Ajustes({ onClose }: { onClose: () => void }) {
   const Sec = ({ k, t, h }: { k: string; t: string; h: React.ReactNode }) => (
     <L t={t} h={h}>
       <div className="sp-row" style={{ gap: 8 }}>
-        <span style={{ fontSize: 12.5, fontWeight: 700, whiteSpace: "nowrap", color: d[k] ? "#047857" : "#b45309" }}>{d[k] ? `Cargada (${d[k]})` : "Sin cargar"}</span>
+        <span style={{ fontSize: 12.5, fontWeight: 700, whiteSpace: "nowrap", color: d[k] ? "var(--k-047857)" : "var(--k-b45309)" }}>{d[k] ? `Cargada (${d[k]})` : "Sin cargar"}</span>
         <input className="sp-in" value={n[k] || ""} placeholder="Pegá la clave nueva" onChange={(e) => setN({ ...n, [k]: e.target.value })} />
         <button className="sp-btn" disabled={!n[k]} onClick={() => guardar({ [k]: n[k] })}>Guardar</button>
       </div>
@@ -416,44 +416,44 @@ function Ajustes({ onClose }: { onClose: () => void }) {
 
 const CSS = `
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
-.sp{min-height:100vh;background:#d6e4f3;color:#1a1a1a;font-family:'DM Sans',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.sp{min-height:100vh;background:var(--k-d6e4f3);color:var(--k-1a1a1a);font-family:'DM Sans',system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .sp *{box-sizing:border-box}
 .sp h1{font-size:20px;font-weight:800;margin:6px 0 2px}.sp h2{font-size:18px;font-weight:800;margin:0}
-.sp h3{font-size:14px;font-weight:800;margin:18px 0 8px;color:#1f2937}
+.sp h3{font-size:14px;font-weight:800;margin:18px 0 8px;color:var(--k-1f2937)}
 .sp-wrap{max-width:1180px;margin:0 auto;padding-left:18px;padding-right:18px}
 .sp-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.sp-head{background:linear-gradient(90deg,#0f3a6b,#1c5799);color:#fff}.sp-head .sp-wrap{height:62px}
-.sp-logo{width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-weight:800}
-.sp-logo.big{width:54px;height:54px;font-size:22px;margin:0 auto;background:rgba(0,180,216,.1);border-color:rgba(0,180,216,.3);color:#00B4D8;border-radius:14px}
+.sp-head{background:#0f1318;border-bottom:1px solid #232831;color:#e6e9ee}.sp-head .sp-wrap{height:62px}
+.sp-logo{width:34px;height:34px;border-radius:10px;background:#a3e635;color:#0b0e12;display:flex;align-items:center;justify-content:center;font-weight:800}
+.sp-logo.big{width:54px;height:54px;font-size:22px;margin:0 auto;background:rgba(163,230,53,.1);border-color:rgba(163,230,53,.3);color:var(--k-00b4d8);border-radius:14px}
 .sp-center{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-.sp-box{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:24px;width:100%;box-shadow:0 6px 24px -12px rgba(0,0,0,.15)}
-.sp-hint{font-size:12.5px;color:#667085}
-.sp-err{color:#b42318;font-weight:700;font-size:13.5px;margin:8px 0}.sp-ok{color:#047857;font-weight:700;font-size:13.5px;margin:8px 0}
+.sp-box{background:var(--k-ffffff);border:1px solid var(--k-e5e7eb);border-radius:16px;padding:24px;width:100%;box-shadow:0 6px 24px -12px rgba(0,0,0,.15)}
+.sp-hint{font-size:12.5px;color:var(--k-667085)}
+.sp-err{color:var(--k-b42318);font-weight:700;font-size:13.5px;margin:8px 0}.sp-ok{color:var(--k-047857);font-weight:700;font-size:13.5px;margin:8px 0}
 .sp-grid1{display:grid;gap:10px}.sp-grid2{display:grid;gap:10px;grid-template-columns:1fr 1fr}.sp-grid3{display:grid;gap:10px;grid-template-columns:repeat(3,1fr)}
 @media(max-width:640px){.sp-grid2,.sp-grid3{grid-template-columns:1fr}}
-.sp-f{display:grid;gap:4px;align-content:start}.sp-f>span{font-size:11.5px;font-weight:800;color:#344054;text-transform:uppercase;letter-spacing:.03em}.sp-f small{font-size:11.5px;color:#667085}
-.sp-in{width:100%;padding:9px 11px;border:1px solid #d0d5dd;border-radius:9px;font-size:14px;font-family:inherit;background:#fff}
-.sp-in:focus{outline:2px solid #bcd2ea;border-color:#1c5799}
-.sp-btn{display:inline-flex;align-items:center;justify-content:center;padding:9px 14px;border-radius:9px;border:1px solid #d0d5dd;background:#fff;font-weight:700;font-size:13.5px;cursor:pointer;font-family:inherit;color:#344054;text-decoration:none;white-space:nowrap}
+.sp-f{display:grid;gap:4px;align-content:start}.sp-f>span{font-size:11.5px;font-weight:800;color:var(--k-344054);text-transform:uppercase;letter-spacing:.03em}.sp-f small{font-size:11.5px;color:var(--k-667085)}
+.sp-in{width:100%;padding:9px 11px;border:1px solid #2c333d;border-radius:9px;font-size:14px;font-family:inherit;background:#0f1216;color:#e6e9ee;color-scheme:dark}
+.sp-in:focus{outline:2px solid var(--k-bcd2ea);border-color:var(--k-1c5799)}
+.sp-btn{display:inline-flex;align-items:center;justify-content:center;padding:9px 14px;border-radius:9px;border:1px solid var(--k-d0d5dd);background:var(--k-ffffff);font-weight:700;font-size:13.5px;cursor:pointer;font-family:inherit;color:var(--k-344054);text-decoration:none;white-space:nowrap}
 .sp-btn:disabled{opacity:.55;cursor:default}
-.sp-btn.pri{background:#1c5799;border-color:#1c5799;color:#fff}.sp-btn.ok{background:#16a34a;border-color:#16a34a;color:#fff}
-.sp-btn.warn{background:#fff;border-color:#fca5a5;color:#b42318}.sp-btn.sm{padding:6px 10px;font-size:12.5px}
-.sp-btn.ghost{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff}.sp-btn.light{background:#fff;color:#0f3a6b;border-color:#fff}
+.sp-btn.pri{background:var(--k-1c5799);border-color:var(--k-1c5799);color:var(--k-ffffff)}.sp-btn.ok{background:var(--k-16a34a);border-color:var(--k-16a34a);color:var(--k-ffffff)}
+.sp-btn.warn{background:var(--k-ffffff);border-color:var(--k-fca5a5);color:var(--k-b42318)}.sp-btn.sm{padding:6px 10px;font-size:12.5px}
+.sp-btn.ghost{background:#141920;border-color:#2c333d;color:#e6e9ee}.sp-btn.light{background:#141920;color:#e6e9ee;border-color:#2c333d}
 .sp-cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-bottom:16px}
-.sp-card{background:#fff;border:1px solid #dbe4ef;border-radius:12px;padding:12px 14px;display:grid;gap:2px}
-.sp-card small{font-size:11.5px;color:#667085;font-weight:700;text-transform:uppercase;letter-spacing:.03em}.sp-card b{font-size:21px}
+.sp-card{background:var(--k-ffffff);border:1px solid var(--k-dbe4ef);border-radius:12px;padding:12px 14px;display:grid;gap:2px}
+.sp-card small{font-size:11.5px;color:var(--k-667085);font-weight:700;text-transform:uppercase;letter-spacing:.03em}.sp-card b{font-size:21px}
 .sp-tools{margin-bottom:12px;flex-wrap:wrap;justify-content:flex-start}
-.sp-table{background:#fff;border:1px solid #dbe4ef;border-radius:12px;overflow-x:auto}
+.sp-table{background:var(--k-ffffff);border:1px solid var(--k-dbe4ef);border-radius:12px;overflow-x:auto}
 .sp-table table{width:100%;border-collapse:collapse;font-size:14px}
-.sp-table th{text-align:left;font-size:11.5px;color:#667085;text-transform:uppercase;letter-spacing:.03em;padding:10px 12px;border-bottom:1px solid #e3ebf5;white-space:nowrap}
-.sp-table td{padding:10px 12px;border-bottom:1px solid #f0f3f7;vertical-align:middle}
+.sp-table th{text-align:left;font-size:11.5px;color:var(--k-667085);text-transform:uppercase;letter-spacing:.03em;padding:10px 12px;border-bottom:1px solid var(--k-e3ebf5);white-space:nowrap}
+.sp-table td{padding:10px 12px;border-bottom:1px solid var(--k-f0f3f7);vertical-align:middle}
 .sp-table tr:last-child td{border-bottom:0}
 .sp-chip{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:800;white-space:nowrap}
 .sp-ov{position:fixed;inset:0;background:rgba(15,23,42,.45);display:flex;align-items:flex-start;justify-content:center;padding:30px 14px;overflow-y:auto;z-index:50}
-.sp-modal{background:#fff;border-radius:16px;padding:20px 22px;width:100%;box-shadow:0 20px 50px -20px rgba(0,0,0,.4)}
-.sp-x{border:0;background:#f3f4f6;width:32px;height:32px;border-radius:8px;font-size:20px;cursor:pointer}
+.sp-modal{background:var(--k-ffffff);border-radius:16px;padding:20px 22px;width:100%;box-shadow:0 20px 50px -20px rgba(0,0,0,.4)}
+.sp-x{border:0;background:var(--k-f3f4f6);width:32px;height:32px;border-radius:8px;font-size:20px;cursor:pointer}
 .sp-check{display:flex;gap:8px;align-items:center;font-size:13.5px;margin-top:10px;cursor:pointer}
-.sp-link{font-family:Consolas,monospace;background:#f2f4f7;border:1px solid #e3ebf5;border-radius:9px;padding:10px 12px;font-size:14px;word-break:break-all}
-.sp-danger{margin-top:16px;border:1px solid #fecaca;background:#fef2f2;border-radius:12px;padding:12px 14px}
+.sp-link{font-family:Consolas,monospace;background:var(--k-f2f4f7);border:1px solid var(--k-e3ebf5);border-radius:9px;padding:10px 12px;font-size:14px;word-break:break-all}
+.sp-danger{margin-top:16px;border:1px solid var(--k-fecaca);background:var(--k-fef2f2);border-radius:12px;padding:12px 14px}
 .sp code{font-size:12px}
 `;

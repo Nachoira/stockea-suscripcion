@@ -94,7 +94,7 @@ function QuickItem({ onAdd, onClose }: { onAdd: (name: string, price: number, qt
     <Modal onClose={onClose}>
       <form onSubmit={submit} style={{ maxWidth: 420 }}>
         <h3 style={{ fontSize: 18, fontWeight: 800 }}>Artículo rápido</h3>
-        <p style={{ fontSize: 13, color: "#667085", margin: "3px 0 14px" }}>Para vender algo que no está cargado en el sistema. Queda en la venta y en el ticket, pero no descuenta stock.</p>
+        <p style={{ fontSize: 13, color: "var(--k-667085)", margin: "3px 0 14px" }}>Para vender algo que no está cargado en el sistema. Queda en la venta y en el ticket, pero no descuenta stock.</p>
         <label style={label}>DESCRIPCIÓN</label>
         <input autoFocus value={name} onChange={(e) => setName(e.target.value)} maxLength={120} placeholder="Ej: Cable USB genérico" style={{ ...inp, marginBottom: 10 }} />
         <div style={{ display: "grid", gridTemplateColumns: "1fr 110px", gap: 10 }}>
@@ -103,7 +103,7 @@ function QuickItem({ onAdd, onClose }: { onAdd: (name: string, price: number, qt
           <div><label style={label}>CANTIDAD</label>
             <input value={qty} onChange={(e) => setQty(e.target.value.replace(/\D/g, ""))} inputMode="numeric" style={inp} /></div>
         </div>
-        {err && <p style={{ color: "#b91c1c", fontSize: 13, fontWeight: 600, marginTop: 8 }}>{err}</p>}
+        {err && <p style={{ color: "var(--k-b91c1c)", fontSize: 13, fontWeight: 600, marginTop: 8 }}>{err}</p>}
         <div style={{ display: "flex", gap: 8, marginTop: 16 }}>
           <button type="button" onClick={onClose} style={{ ...btn("gray"), padding: "11px 16px" }}>Cancelar</button>
           <button type="submit" style={{ ...btn("primary"), flex: 1, padding: "11px 16px", fontWeight: 800 }}>Agregar a la venta <span style={{ fontSize: 11, opacity: .8 }}>Enter</span></button>
@@ -193,21 +193,21 @@ async function searchProducts(term: string): Promise<Product[]> {
 }
 
 // ─── Estilos compartidos (mismo look que el panel admin) ────────────
-export const card = { background: "#ffffff", border: "1px solid #e5e7eb", borderRadius: 13, padding: "16px 18px" };
-export const inp = { width: "100%", padding: "10px 12px", background: "#ffffff", border: "1px solid #e5e7eb", borderRadius: 8, color: "#1a1a1a", fontSize: 14, fontFamily: "inherit", outline: "none" } as const;
-export const label = { fontSize: 11, color: "#444", display: "block", marginBottom: 5, fontWeight: 600 } as const;
+export const card = { background: "var(--k-ffffff)", border: "1px solid var(--k-e5e7eb)", borderRadius: 13, padding: "16px 18px" };
+export const inp = { width: "100%", padding: "10px 12px", background: "var(--k-ffffff)", border: "1px solid var(--k-e5e7eb)", borderRadius: 8, color: "var(--k-1a1a1a)", fontSize: 14, fontFamily: "inherit", outline: "none" } as const;
+export const label = { fontSize: 11, color: "var(--k-444444)", display: "block", marginBottom: 5, fontWeight: 600 } as const;
 export const btn = (v: "cyan" | "red" | "green" | "amber" | "gray" | "primary") => {
   const base = { padding: "8px 14px", borderRadius: 8, fontSize: 13, fontWeight: 600 as const, cursor: "pointer" as const, fontFamily: "inherit" };
-  if (v === "primary") return { ...base, background: "#00B4D8", color: "#fff", border: "1px solid #00B4D8" };
-  if (v === "cyan") return { ...base, background: "rgba(0,180,216,.1)", color: "#0891b2", border: "1px solid rgba(0,180,216,.3)" };
-  if (v === "red") return { ...base, background: "rgba(239,68,68,.1)", color: "#ef4444", border: "1px solid rgba(239,68,68,.3)" };
-  if (v === "green") return { ...base, background: "rgba(16,185,129,.1)", color: "#059669", border: "1px solid rgba(16,185,129,.3)" };
-  if (v === "amber") return { ...base, background: "rgba(245,158,11,.1)", color: "#d97706", border: "1px solid rgba(245,158,11,.3)" };
-  return { ...base, background: "#f3f4f6", color: "#444", border: "1px solid #e5e7eb" };
+  if (v === "primary") return { ...base, background: "var(--k-00b4d8)", color: "var(--k-ffffff)", border: "1px solid var(--k-00b4d8)" };
+  if (v === "cyan") return { ...base, background: "rgba(163,230,53,.1)", color: "var(--k-0891b2)", border: "1px solid rgba(163,230,53,.3)" };
+  if (v === "red") return { ...base, background: "rgba(239,68,68,.1)", color: "var(--k-ef4444)", border: "1px solid rgba(239,68,68,.3)" };
+  if (v === "green") return { ...base, background: "rgba(16,185,129,.1)", color: "var(--k-059669)", border: "1px solid rgba(16,185,129,.3)" };
+  if (v === "amber") return { ...base, background: "rgba(245,158,11,.1)", color: "var(--k-d97706)", border: "1px solid rgba(245,158,11,.3)" };
+  return { ...base, background: "var(--k-f3f4f6)", color: "var(--k-444444)", border: "1px solid var(--k-e5e7eb)" };
 };
 export const seg = (active: boolean) => ({
   flex: 1, padding: "9px 8px", borderRadius: 8, fontSize: 13, fontWeight: 600 as const, cursor: "pointer" as const, fontFamily: "inherit",
-  border: `1px solid ${active ? "rgba(0,180,216,.5)" : "#e5e7eb"}`, background: active ? "rgba(0,180,216,.12)" : "#fff", color: active ? "#0891b2" : "#666",
+  border: `1px solid ${active ? "rgba(163,230,53,.5)" : "var(--k-e5e7eb)"}`, background: active ? "rgba(163,230,53,.12)" : "var(--k-ffffff)", color: active ? "var(--k-0891b2)" : "var(--k-666666)",
 });
 
 export function Modal({ children, onClose }: { children: React.ReactNode; onClose: () => void }) {
@@ -307,29 +307,29 @@ function ConfirmCharge(p: {
   const pago = p.cash > 0 && p.transfer > 0 ? `Mixto: efectivo ${fmt(p.cash)} + transferencia ${fmt(p.transfer)}`
     : p.transfer > 0 ? "Transferencia" : "Efectivo";
   const row = (k: string, v: React.ReactNode, color?: string) => (
-    <div style={{ display: "flex", justifyContent: "space-between", gap: 12, padding: "6px 0", borderBottom: "1px solid #f2f4f7", fontSize: 14 }}>
-      <span style={{ color: "#667085" }}>{k}</span><b style={{ textAlign: "right", color }}>{v}</b>
+    <div style={{ display: "flex", justifyContent: "space-between", gap: 12, padding: "6px 0", borderBottom: "1px solid var(--k-f2f4f7)", fontSize: 14 }}>
+      <span style={{ color: "var(--k-667085)" }}>{k}</span><b style={{ textAlign: "right", color }}>{v}</b>
     </div>
   );
   return createPortal(
     <div className="caja mo" onClick={p.onCancel} role="dialog" aria-modal="true" aria-label="Confirmar cobro">
       <div className="mb" style={{ maxWidth: 420 }} onClick={(e) => e.stopPropagation()}>
-        <p style={{ fontSize: 13, fontWeight: 700, color: "#667085", textTransform: "uppercase", letterSpacing: ".04em" }}>Confirmar cobro</p>
-        <p style={{ fontSize: 34, fontWeight: 800, margin: "4px 0 12px", color: "#16a34a" }}>{fmt(p.total)}</p>
+        <p style={{ fontSize: 13, fontWeight: 700, color: "var(--k-667085)", textTransform: "uppercase", letterSpacing: ".04em" }}>Confirmar cobro</p>
+        <p style={{ fontSize: 34, fontWeight: 800, margin: "4px 0 12px", color: "var(--k-16a34a)" }}>{fmt(p.total)}</p>
         {row("Productos", `${p.lines} ${p.lines === 1 ? "artículo" : "artículos"} · ${p.units} u.`)}
         {row("Cliente", p.customer)}
         {row("Precios", p.priceList)}
         {p.discount > 0 && row("Subtotal", fmt(p.subtotal))}
-        {p.discount > 0 && row(p.discLabel, `− ${fmt(p.discount)}`, "#d97706")}
+        {p.discount > 0 && row(p.discLabel, `− ${fmt(p.discount)}`, "var(--k-d97706)")}
         {row("Forma de pago", pago)}
-        {p.change !== null && p.change > 0 && row("Vuelto", fmt(p.change), "#059669")}
-        <p style={{ fontSize: 12, color: "#667085", marginTop: 10 }}>
+        {p.change !== null && p.change > 0 && row("Vuelto", fmt(p.change), "var(--k-059669)")}
+        <p style={{ fontSize: 12, color: "var(--k-667085)", marginTop: 10 }}>
           {p.sendWa ? "Se imprime el ticket y después se abre la ventana para mandarlo por WhatsApp." : "Se imprime el ticket."}
         </p>
         <div style={{ display: "flex", gap: 8, marginTop: 16 }}>
           <button onClick={p.onCancel} style={{ ...btn("gray"), flex: "0 0 auto", padding: "11px 16px" }}>Volver <span style={{ fontSize: 11, opacity: .6 }}>Esc</span></button>
           <button ref={okRef} onClick={p.onConfirm}
-            style={{ ...btn("primary"), flex: 1, padding: "11px 16px", fontSize: 15, fontWeight: 800, background: "#16a34a", borderColor: "#16a34a" }}>
+            style={{ ...btn("primary"), flex: 1, padding: "11px 16px", fontSize: 15, fontWeight: 800, background: "var(--k-16a34a)", borderColor: "var(--k-16a34a)" }}>
             Confirmar cobro <span style={{ fontSize: 11, opacity: .8 }}>Enter</span>
           </button>
         </div>
@@ -462,10 +462,10 @@ export function ShareTicket({ saleId, onClose, afterSale = false, onSent }: { sa
 
   return (
     <Modal onClose={onClose}>
-      {afterSale && <div style={{ fontSize: 13, fontWeight: 700, color: "#059669", background: "rgba(16,185,129,.1)", border: "1px solid rgba(16,185,129,.3)", borderRadius: 8, padding: "7px 10px", marginBottom: 10 }}>✓ Venta #{saleId} cobrada{data ? ` · ${fmt(data.sale.total)}` : ""}</div>}
+      {afterSale && <div style={{ fontSize: 13, fontWeight: 700, color: "var(--k-059669)", background: "rgba(16,185,129,.1)", border: "1px solid rgba(16,185,129,.3)", borderRadius: 8, padding: "7px 10px", marginBottom: 10 }}>✓ Venta #{saleId} cobrada{data ? ` · ${fmt(data.sale.total)}` : ""}</div>}
       <h3 style={{ fontSize: 17, fontWeight: 700 }}>Enviar ticket por WhatsApp</h3>
-      <p style={{ fontSize: 13, color: "#666", marginTop: 4 }}>{afterSale ? "" : `Venta #${saleId}${data ? ` · ${fmt(data.sale.total)}` : ""}. `}Buscá el cliente o escribí su número.</p>
-      {err && <p style={{ color: "#ef4444", fontSize: 13, marginTop: 8 }}>{err}</p>}
+      <p style={{ fontSize: 13, color: "var(--k-666666)", marginTop: 4 }}>{afterSale ? "" : `Venta #${saleId}${data ? ` · ${fmt(data.sale.total)}` : ""}. `}Buscá el cliente o escribí su número.</p>
+      {err && <p style={{ color: "var(--k-ef4444)", fontSize: 13, marginTop: 8 }}>{err}</p>}
 
       <label style={{ ...label, marginTop: 14 }}>WHATSAPP O NOMBRE DEL CLIENTE</label>
       <div style={{ position: "relative" }}>
@@ -474,37 +474,37 @@ export function ShareTicket({ saleId, onClose, afterSale = false, onSent }: { sa
           onKeyDown={(e) => { if (e.key === "Enter") { if (valid) send(); else if (suggestions[0]) choose(suggestions[0]); } }}
           placeholder="Ej: 3865 575938 o Juan" />
         {picked && <button onClick={() => { setPicked(null); setPhone(""); setName(""); }} aria-label="Borrar"
-          style={{ position: "absolute", right: 8, top: "50%", transform: "translateY(-50%)", border: 0, background: "none", fontSize: 18, color: "#999", cursor: "pointer" }}>×</button>}
+          style={{ position: "absolute", right: 8, top: "50%", transform: "translateY(-50%)", border: 0, background: "none", fontSize: 18, color: "var(--k-999999)", cursor: "pointer" }}>×</button>}
       </div>
-      {picked?.name && <p style={{ fontSize: 13, marginTop: 6, color: "#059669", fontWeight: 600 }}>✓ {picked.name}</p>}
+      {picked?.name && <p style={{ fontSize: 13, marginTop: 6, color: "var(--k-059669)", fontWeight: 600 }}>✓ {picked.name}</p>}
 
       {suggestions.length > 0 && (
-        <div style={{ marginTop: 8, border: "1px solid #e5e7eb", borderRadius: 10, overflow: "hidden" }}>
-          <div style={{ fontSize: 11, fontWeight: 700, color: "#98a2b3", padding: "6px 12px", background: "#fafbfc" }}>{q ? "COINCIDEN" : "ÚLTIMOS ENVIADOS"}</div>
+        <div style={{ marginTop: 8, border: "1px solid var(--k-e5e7eb)", borderRadius: 10, overflow: "hidden" }}>
+          <div style={{ fontSize: 11, fontWeight: 700, color: "var(--k-98a2b3)", padding: "6px 12px", background: "var(--k-fafbfc)" }}>{q ? "COINCIDEN" : "ÚLTIMOS ENVIADOS"}</div>
           {suggestions.map((c) => (
             <button key={c.phone} onClick={() => choose(c)}
-              style={{ display: "flex", justifyContent: "space-between", gap: 10, width: "100%", padding: "9px 12px", border: 0, borderTop: "1px solid #f2f4f7", background: "#fff", cursor: "pointer", fontFamily: "inherit", fontSize: 14, textAlign: "left" }}>
+              style={{ display: "flex", justifyContent: "space-between", gap: 10, width: "100%", padding: "9px 12px", border: 0, borderTop: "1px solid var(--k-f2f4f7)", background: "var(--k-ffffff)", cursor: "pointer", fontFamily: "inherit", fontSize: 14, textAlign: "left" }}>
               <span style={{ fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{c.name || "Sin nombre"}</span>
-              <span style={{ color: "#667085", whiteSpace: "nowrap" }}>{fmtPhone(c.phone)}</span>
+              <span style={{ color: "var(--k-667085)", whiteSpace: "nowrap" }}>{fmtPhone(c.phone)}</span>
             </button>
           ))}
         </div>
       )}
 
       {!picked && (
-        <p style={{ fontSize: 12, marginTop: 6, color: phone && !valid && /\d{3}/.test(phone) ? "#ef4444" : "#888" }}>
+        <p style={{ fontSize: 12, marginTop: 6, color: phone && !valid && /\d{3}/.test(phone) ? "var(--k-ef4444)" : "var(--k-888888)" }}>
           {phone && !valid && /\d{3}/.test(phone) ? "Número incompleto: va con característica (ej. 3865 575938)" : num ? `Se envía a +${num}` : "Con característica; acepta 0 y 15"}
         </p>
       )}
 
       {valid && !known && (
         <>
-          <label style={{ ...label, marginTop: 12 }}>NOMBRE <span style={{ fontWeight: 500, color: "#999" }}>(opcional · lo guarda como cliente)</span></label>
+          <label style={{ ...label, marginTop: 12 }}>NOMBRE <span style={{ fontWeight: 500, color: "var(--k-999999)" }}>(opcional · lo guarda como cliente)</span></label>
           <input style={inp} value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") send(); }} placeholder="Ej: Juan Pérez" />
         </>
       )}
 
-      {pdfNote && <p style={{ fontSize: 12, marginTop: 10, padding: "8px 10px", borderRadius: 8, background: "#eff6ff", color: "#1d4ed8" }}>{pdfNote}</p>}
+      {pdfNote && <p style={{ fontSize: 12, marginTop: 10, padding: "8px 10px", borderRadius: 8, background: "var(--k-eff6ff)", color: "var(--k-1d4ed8)" }}>{pdfNote}</p>}
 
       <div style={{ display: "flex", gap: 8, marginTop: 16, justifyContent: "flex-end", flexWrap: "wrap" }}>
         <button onClick={onClose} style={btn("gray")}>{afterSale ? "No enviar" : "Cancelar"}</button>
@@ -513,7 +513,7 @@ export function ShareTicket({ saleId, onClose, afterSale = false, onSent }: { sa
           📄 PDF
         </button>
         <button onClick={send} disabled={!data || !valid}
-          style={{ ...btn("primary"), background: "#25D366", borderColor: "#25D366", opacity: !data || !valid ? 0.5 : 1 }}>
+          style={{ ...btn("primary"), background: "var(--k-25d366)", borderColor: "var(--k-25d366)", opacity: !data || !valid ? 0.5 : 1 }}>
           Enviar por WhatsApp
         </button>
       </div>
@@ -526,8 +526,8 @@ export function ShareTicket({ saleId, onClose, afterSale = false, onSent }: { sa
 
 export function Row({ k, v, strong, color }: { k: string; v: string; strong?: boolean; color?: string }) {
   return (
-    <div style={{ display: "flex", justifyContent: "space-between", padding: "6px 0", fontSize: strong ? 15 : 13, fontWeight: strong ? 700 : 500, color: color || "#1a1a1a" }}>
-      <span style={{ color: strong ? "#1a1a1a" : "#666" }}>{k}</span><span>{v}</span>
+    <div style={{ display: "flex", justifyContent: "space-between", padding: "6px 0", fontSize: strong ? 15 : 13, fontWeight: strong ? 700 : 500, color: color || "var(--k-1a1a1a)" }}>
+      <span style={{ color: strong ? "var(--k-1a1a1a)" : "var(--k-666666)" }}>{k}</span><span>{v}</span>
     </div>
   );
 }
@@ -559,11 +559,11 @@ export function OpenCash({ onOpened }: { onOpened: () => void }) {
     <div style={{ display: "grid", gap: 16 }}>
       <div style={{ ...card, maxWidth: 440 }}>
         <h2 style={{ fontSize: 18, fontWeight: 700, marginBottom: 4 }}>La caja está cerrada</h2>
-        <p style={{ fontSize: 13, color: "#666", marginBottom: 16 }}>Ingresá el efectivo con el que arranca el turno.</p>
+        <p style={{ fontSize: 13, color: "var(--k-666666)", marginBottom: 16 }}>Ingresá el efectivo con el que arranca el turno.</p>
         <label style={label}>EFECTIVO INICIAL</label>
         <input value={amount} onChange={(e) => setAmount(e.target.value)} onKeyDown={(e) => e.key === "Enter" && open()}
           inputMode="decimal" placeholder="0" autoFocus style={{ ...inp, fontSize: 18, fontWeight: 700 }} />
-        {err && <p style={{ color: "#ef4444", fontSize: 12, marginTop: 8 }}>{err}</p>}
+        {err && <p style={{ color: "var(--k-ef4444)", fontSize: 12, marginTop: 8 }}>{err}</p>}
         <button onClick={open} disabled={busy} style={{ ...btn("primary"), width: "100%", marginTop: 14, padding: 12, fontSize: 14, opacity: busy ? .6 : 1 }}>
           {busy ? "Abriendo..." : "Abrir caja"}
         </button>
@@ -571,7 +571,7 @@ export function OpenCash({ onOpened }: { onOpened: () => void }) {
 
       <div style={card}>
         <h3 style={{ fontSize: 15, fontWeight: 700, marginBottom: 12 }}>Últimos cierres de caja</h3>
-        {history.length === 0 ? <p style={{ fontSize: 13, color: "#999" }}>Todavía no hay cierres.</p> : (
+        {history.length === 0 ? <p style={{ fontSize: 13, color: "var(--k-999999)" }}>Todavía no hay cierres.</p> : (
           <div style={{ overflowX: "auto" }}>
             <table className="tbl">
               <thead><tr><th>Apertura</th><th>Cierre</th><th>Ventas</th><th>Total vendido</th><th>Efectivo esperado</th><th>Contado</th><th>Diferencia</th></tr></thead>
@@ -584,7 +584,7 @@ export function OpenCash({ onOpened }: { onOpened: () => void }) {
                     <td>{fmt(h.sales_total)}</td>
                     <td>{fmt(h.expected_cash)}</td>
                     <td>{fmt(h.counted_cash)}</td>
-                    <td style={{ fontWeight: 700, color: h.difference === 0 ? "#059669" : h.difference > 0 ? "#d97706" : "#ef4444" }}>
+                    <td style={{ fontWeight: 700, color: h.difference === 0 ? "var(--k-059669)" : h.difference > 0 ? "var(--k-d97706)" : "var(--k-ef4444)" }}>
                       {h.difference > 0 ? "+" : ""}{fmt(h.difference)}
                     </td>
                   </tr>
@@ -867,15 +867,15 @@ export function SaleScreen({ onSold }: {
             style={{ ...inp, fontSize: 15, padding: "13px 14px" }} />
           {q.trim() && showRes && (
             <div className="results">
-              {searching && results.length === 0 && <div style={{ padding: 12, fontSize: 13, color: "#999" }}>Buscando…</div>}
+              {searching && results.length === 0 && <div style={{ padding: 12, fontSize: 13, color: "var(--k-999999)" }}>Buscando…</div>}
               {!searching && searchErr && (
-                <div style={{ padding: "10px 12px", fontSize: 13, color: "#b91c1c", display: "flex", alignItems: "center", gap: 10 }}>
+                <div style={{ padding: "10px 12px", fontSize: 13, color: "var(--k-b91c1c)", display: "flex", alignItems: "center", gap: 10 }}>
                   No se pudo buscar (falló la conexión).
                   <button type="button" onMouseDown={(e) => { e.preventDefault(); setRetryN((n) => n + 1); }}
-                    style={{ border: "1px solid #fecaca", background: "#fff", color: "#b91c1c", borderRadius: 7, padding: "4px 10px", fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>Reintentar</button>
+                    style={{ border: "1px solid var(--k-fecaca)", background: "var(--k-ffffff)", color: "var(--k-b91c1c)", borderRadius: 7, padding: "4px 10px", fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>Reintentar</button>
                 </div>
               )}
-              {!searching && !searchErr && results.length === 0 && <div style={{ padding: 12, fontSize: 13.5, color: "#667085" }}>No encontramos este producto: <b>«{q.trim()}»</b></div>}
+              {!searching && !searchErr && results.length === 0 && <div style={{ padding: 12, fontSize: 13.5, color: "var(--k-667085)" }}>No encontramos este producto: <b>«{q.trim()}»</b></div>}
               {results.map((p, i) => {
                 const left = p.stock_quantity - inCart(p.id);
                 return (
@@ -888,7 +888,7 @@ export function SaleScreen({ onSold }: {
                       <p className="res-name">{p.name}</p>
                       <p className="res-meta">#{p.id}{p.sku ? ` · ${p.sku}` : ""} · {p.category_name}</p>
                     </div>
-                    <span className="res-stock" style={{ color: left <= 0 ? "#ef4444" : left <= config.stock_low_max ? "#d97706" : "#059669" }}>
+                    <span className="res-stock" style={{ color: left <= 0 ? "var(--k-ef4444)" : left <= config.stock_low_max ? "var(--k-d97706)" : "var(--k-059669)" }}>
                       {left <= 0 ? "Sin stock" : `${left} en stock`}
                     </span>
                     <span className="res-price">{fmt(unitPrice(p))}</span>
@@ -904,8 +904,8 @@ export function SaleScreen({ onSold }: {
             <div className="st-info">
               <span><b>{cart.reduce((s, l) => s + l.quantity, 0)}</b> {cart.reduce((s, l) => s + l.quantity, 0) === 1 ? "artículo" : "artículos"}</span>
               <span>Subtotal <b>{fmt(subtotal)}</b></span>
-              {discount > 0 && <span style={{ color: "#d97706" }}>Descuento{discMode === "%" && discRaw > 0 ? ` ${String(discRaw).replace(".", ",")}%` : ""} <b>− {fmt(discount)}</b></span>}
-              <span style={{ color: priceList === "wholesale" ? "#7c3aed" : "#0369a1", fontWeight: 700 }}>Precios {priceList === "wholesale" ? "mayoristas" : "minoristas"}</span>
+              {discount > 0 && <span style={{ color: "var(--k-d97706)" }}>Descuento{discMode === "%" && discRaw > 0 ? ` ${String(discRaw).replace(".", ",")}%` : ""} <b>− {fmt(discount)}</b></span>}
+              <span style={{ color: priceList === "wholesale" ? "var(--k-7c3aed)" : "var(--k-0369a1)", fontWeight: 700 }}>Precios {priceList === "wholesale" ? "mayoristas" : "minoristas"}</span>
             </div>
             <div className="st-total">
               <span>TOTAL</span>
@@ -918,16 +918,16 @@ export function SaleScreen({ onSold }: {
         <div style={{ ...card, padding: 0 }} className="pos-cart">
           <div className="cart-head">
             <h3 style={{ fontSize: 15, fontWeight: 700 }}>
-              Venta actual {cart.length > 0 && <span style={{ color: "#999", fontWeight: 500 }}>· {cart.length} {cart.length === 1 ? "producto" : "productos"} · {cart.reduce((s, l) => s + l.quantity, 0)} u.</span>}
+              Venta actual {cart.length > 0 && <span style={{ color: "var(--k-999999)", fontWeight: 500 }}>· {cart.length} {cart.length === 1 ? "producto" : "productos"} · {cart.reduce((s, l) => s + l.quantity, 0)} u.</span>}
             </h3>
             <div style={{ display: "flex", gap: 6 }}>
               <button onClick={() => setQuickOpen(true)} title="Vender algo que no está cargado (F10)"
-                style={{ ...btn("gray"), padding: "6px 12px", background: "#e8f1fb", borderColor: "#bcd2ea", color: "#0f4c8a", fontWeight: 700 }}>+ Artículo rápido <span style={{ fontSize: 11, opacity: .7 }}>F10</span></button>
+                style={{ ...btn("gray"), padding: "6px 12px", background: "var(--k-e8f1fb)", borderColor: "var(--k-bcd2ea)", color: "var(--k-0f4c8a)", fontWeight: 700 }}>+ Artículo rápido <span style={{ fontSize: 11, opacity: .7 }}>F10</span></button>
               {cart.length > 0 && <button onClick={reset} style={{ ...btn("gray"), padding: "6px 12px" }}>Vaciar</button>}
             </div>
           </div>
           {cart.length === 0 ? (
-            <p style={{ fontSize: 13, color: "#999", padding: "28px 0", textAlign: "center" }}>Buscá un producto para empezar la venta.</p>
+            <p style={{ fontSize: 13, color: "var(--k-999999)", padding: "28px 0", textAlign: "center" }}>Buscá un producto para empezar la venta.</p>
           ) : (
             <div className="cart-table" ref={cartRef}>
               <div className="cart-row cart-th">
@@ -937,7 +937,7 @@ export function SaleScreen({ onSold }: {
                 <div key={l.product.id} data-pid={l.product.id} className={`cart-row ${lastAdded === l.product.id ? "flash" : ""}`}>
                   <span className="cart-name" title={l.product.name}>
                     <b>{i + 1}.</b> {l.product.name}
-                    {l.product.quick ? <small style={{ color: "#1c5799", fontWeight: 700 }}>artículo rápido</small> : <small>stock {l.product.stock_quantity}</small>}
+                    {l.product.quick ? <small style={{ color: "var(--k-1c5799)", fontWeight: 700 }}>artículo rápido</small> : <small>stock {l.product.stock_quantity}</small>}
                   </span>
                   <span className="cart-qty">
                     <button onClick={() => setQty(l.product.id, l.quantity - 1)} disabled={l.quantity <= 1} aria-label="Menos">−</button>
@@ -969,7 +969,7 @@ export function SaleScreen({ onSold }: {
 
       {/* ── DERECHA: cobro ── */}
       <div style={card} className="pos-pay">
-        <label style={label}>CLIENTE <span style={{ fontWeight: 500, color: "#9ca3af" }}>(opcional)</span></label>
+        <label style={label}>CLIENTE <span style={{ fontWeight: 500, color: "var(--k-9ca3af)" }}>(opcional)</span></label>
         <div style={{ marginBottom: 14 }}>
           <CustomerPicker value={customer} onChange={pickCustomer} />
         </div>
@@ -998,16 +998,16 @@ export function SaleScreen({ onSold }: {
           <div style={{ marginBottom: 10 }}>
             <label style={label}>MONTO POR TRANSFERENCIA</label>
             <input value={transferPart} onChange={(e) => setTransferPart(e.target.value)} inputMode="decimal" placeholder="0" style={inp} />
-            <p style={{ fontSize: 12, color: "#666", marginTop: 5 }}>Resto en efectivo: <b>{fmt(cashAmt)}</b></p>
+            <p style={{ fontSize: 12, color: "var(--k-666666)", marginTop: 5 }}>Resto en efectivo: <b>{fmt(cashAmt)}</b></p>
           </div>
         )}
 
         {cashAmt > 0 && (
           <div style={{ marginBottom: 12 }}>
-            <label style={label}>EFECTIVO RECIBIDO <span style={{ fontWeight: 400, color: "#999" }}>(opcional, para el vuelto)</span></label>
+            <label style={label}>EFECTIVO RECIBIDO <span style={{ fontWeight: 400, color: "var(--k-999999)" }}>(opcional, para el vuelto)</span></label>
             <input value={received} onChange={(e) => setReceived(e.target.value)} inputMode="decimal" placeholder={String(cashAmt)} style={inp} />
             {change !== null && (
-              <p style={{ fontSize: 14, fontWeight: 700, marginTop: 6, color: change < 0 ? "#ef4444" : "#059669" }}>
+              <p style={{ fontSize: 14, fontWeight: 700, marginTop: 6, color: change < 0 ? "var(--k-ef4444)" : "var(--k-059669)" }}>
                 {change < 0 ? `Faltan ${fmt(-change)}` : `Vuelto: ${fmt(change)}`}
               </p>
             )}
@@ -1017,7 +1017,7 @@ export function SaleScreen({ onSold }: {
         {/* Un solo botón para cobrar: cobra e imprime el ticket (F2) */}
         <button onClick={() => askCharge(false)} disabled={!canCharge}
           style={{ ...btn("primary"), width: "100%", padding: "13px 14px", fontSize: 17, fontWeight: 800, opacity: canCharge ? 1 : .5,
-                   background: "#16a34a", borderColor: "#16a34a", display: "flex", flexDirection: "column", alignItems: "center", gap: 2 }}>
+                   background: "var(--k-16a34a)", borderColor: "var(--k-16a34a)", display: "flex", flexDirection: "column", alignItems: "center", gap: 2 }}>
           <span>{busy ? "Registrando…" : `Cobrar ${fmt(total)}`}</span>
           {!busy && <span style={{ fontSize: 12, fontWeight: 600, opacity: .9 }}>e imprimir el ticket</span>}
         </button>
@@ -1042,7 +1042,7 @@ export function SaleScreen({ onSold }: {
 
         {msg && (
           <div style={{ marginTop: 12, padding: "10px 12px", borderRadius: 8, fontSize: 13, fontWeight: 600,
-                        background: msg.ok ? "rgba(16,185,129,.1)" : "rgba(239,68,68,.1)", color: msg.ok ? "#059669" : "#ef4444",
+                        background: msg.ok ? "rgba(16,185,129,.1)" : "rgba(239,68,68,.1)", color: msg.ok ? "var(--k-059669)" : "var(--k-ef4444)",
                         border: `1px solid ${msg.ok ? "rgba(16,185,129,.3)" : "rgba(239,68,68,.3)"}` }}>
             {msg.text}
             {msg.saleId && (
@@ -1051,7 +1051,7 @@ export function SaleScreen({ onSold }: {
                   🖨 Imprimir de nuevo
                 </button>
                 {sentIds.has(msg.saleId!) ? (
-                  <button disabled title="El ticket ya se mandó por WhatsApp" style={{ ...btn("gray"), padding: "5px 10px", fontSize: 12, color: "#15803d", cursor: "default" }}>
+                  <button disabled title="El ticket ya se mandó por WhatsApp" style={{ ...btn("gray"), padding: "5px 10px", fontSize: 12, color: "var(--k-15803d)", cursor: "default" }}>
                     ✓ Enviado por WhatsApp
                   </button>
                 ) : (
@@ -1293,7 +1293,7 @@ export function SalesList({ refreshKey, onChange, canVoid, todas = false }: { re
           </span>
         </div>
       )}
-      {todas && loadErr && <p style={{ color: "#ef4444", fontSize: 13, marginBottom: 8 }}>{loadErr}</p>}
+      {todas && loadErr && <p style={{ color: "var(--k-ef4444)", fontSize: 13, marginBottom: 8 }}>{loadErr}</p>}
 
       {(todas || (!loading && sales.length > 0)) && (
         <>
@@ -1315,12 +1315,12 @@ export function SalesList({ refreshKey, onChange, canVoid, todas = false }: { re
         </>
       )}
 
-      {loading && !(todas && sales.length) ? <p style={{ fontSize: 13, color: "#999" }}>Cargando…</p> : sales.length === 0 ? (
-        <p style={{ fontSize: 13, color: "#999" }}>{todas ? (q || filter !== "all" ? "Ninguna venta coincide." : "No hay ventas en esas fechas.") : "Todavía no hay ventas en este turno."}</p>
+      {loading && !(todas && sales.length) ? <p style={{ fontSize: 13, color: "var(--k-999999)" }}>Cargando…</p> : sales.length === 0 ? (
+        <p style={{ fontSize: 13, color: "var(--k-999999)" }}>{todas ? (q || filter !== "all" ? "Ninguna venta coincide." : "No hay ventas en esas fechas.") : "Todavía no hay ventas en este turno."}</p>
       ) : (
         <div className="sl-table">
           <div className="sl-row sl-th"><span>N°</span><span>Hora</span><span>Cliente</span><span>Productos</span><span>Pago</span><span className="r">Total</span><span /></div>
-          {shown.length === 0 && <p style={{ fontSize: 13, color: "#999", padding: 16, textAlign: "center" }}>Ninguna venta coincide.</p>}
+          {shown.length === 0 && <p style={{ fontSize: 13, color: "var(--k-999999)", padding: 16, textAlign: "center" }}>Ninguna venta coincide.</p>}
           {shown.map((x) => {
             const units = x.items.reduce((a, i) => a + i.quantity, 0);
             const isOpen = open === x.id;
@@ -1366,8 +1366,8 @@ export function SalesList({ refreshKey, onChange, canVoid, todas = false }: { re
                         ) : <span />}
                       </div>
                     ))}
-                    {x.discount > 0 && <div className="sl-line"><span>{discountLabel(x.subtotal, x.discount)}</span><span /><b style={{ color: "#d97706" }}>− {fmt(x.discount)}</b></div>}
-                    <div className="sl-line" style={{ borderTop: "1px dashed #e5e7eb", paddingTop: 6 }}>
+                    {x.discount > 0 && <div className="sl-line"><span>{discountLabel(x.subtotal, x.discount)}</span><span /><b style={{ color: "var(--k-d97706)" }}>− {fmt(x.discount)}</b></div>}
+                    <div className="sl-line" style={{ borderTop: "1px dashed var(--k-e5e7eb)", paddingTop: 6 }}>
                       <span className="sl-muted">{payLabel(x)}{x.seller_name ? ` · vendió ${x.seller_name}` : ""}{x.void_reason ? ` · Motivo: ${x.void_reason}` : ""}{x.notes ? ` · ${x.notes}` : ""}</span>
                       <span /><b>{fmt(x.total)}</b>
                     </div>
@@ -1408,7 +1408,7 @@ export function SalesList({ refreshKey, onChange, canVoid, todas = false }: { re
         return (
           <Modal onClose={() => setEditing(null)}>
             <h3 style={{ fontSize: 17, fontWeight: 700, marginBottom: 4 }}>Editar venta #{editing.id}</h3>
-            <p style={{ fontSize: 13, color: "#666", marginBottom: 14 }}>{fmtWhen(editing.created_at)} · Total {fmt(editing.total)}</p>
+            <p style={{ fontSize: 13, color: "var(--k-666666)", marginBottom: 14 }}>{fmtWhen(editing.created_at)} · Total {fmt(editing.total)}</p>
 
             <label style={label}>PRODUCTOS</label>
             <div className="ed-items">
@@ -1425,7 +1425,7 @@ export function SalesList({ refreshKey, onChange, canVoid, todas = false }: { re
                 </div>
               ))}
             </div>
-            <p style={{ fontSize: 12, color: "#888", margin: "6px 0 14px" }}>Al quitar un producto vuelve al stock y se descuenta del total. Si es el único, se anula la venta.</p>
+            <p style={{ fontSize: 12, color: "var(--k-888888)", margin: "6px 0 14px" }}>Al quitar un producto vuelve al stock y se descuenta del total. Si es el único, se anula la venta.</p>
 
             <label style={label}>FORMA DE PAGO</label>
             <div style={{ display: "flex", gap: 6, marginBottom: 8, flexWrap: "wrap" }}>
@@ -1442,14 +1442,14 @@ export function SalesList({ refreshKey, onChange, canVoid, todas = false }: { re
                 {edPays.length > 1 && <button onClick={() => setEdPays((ps) => ps.filter((_, k) => k !== i))} style={{ ...btn("gray"), padding: "0 10px" }} aria-label="Quitar">×</button>}
               </div>
             ))}
-            <p style={{ fontSize: 12.5, marginBottom: 14, color: okSum ? "#059669" : "#b45309" }}>
+            <p style={{ fontSize: 12.5, marginBottom: 14, color: okSum ? "var(--k-059669)" : "var(--k-b45309)" }}>
               {okSum ? "✓ Los pagos suman el total" : `Los pagos suman ${fmt(suma)}: tienen que sumar ${fmt(editing.total)}`}
             </p>
 
             <label style={label}>CLIENTE</label>
             <CustomerPicker value={edCli} onChange={setEdCli} />
 
-            {err && <p style={{ color: "#ef4444", fontSize: 12, marginTop: 8 }}>{err}</p>}
+            {err && <p style={{ color: "var(--k-ef4444)", fontSize: 12, marginTop: 8 }}>{err}</p>}
             <div style={{ display: "flex", gap: 8, marginTop: 16 }}>
               <button onClick={() => setEditing(null)} style={{ ...btn("gray"), flex: 1 }}>Cancelar</button>
               <button onClick={doEdit} disabled={busy || !okSum} style={{ ...btn("primary"), flex: 1, opacity: busy || !okSum ? .5 : 1 }}>
@@ -1479,43 +1479,43 @@ export function SalesList({ refreshKey, onChange, canVoid, todas = false }: { re
             <h3 style={{ fontSize: 17, fontWeight: 700, marginBottom: 6 }}>Anular venta #{voiding.id}</h3>
             {eligible ? (
               <>
-                <p style={{ fontSize: 13, color: "#666", marginBottom: 10 }}>
+                <p style={{ fontSize: 13, color: "var(--k-666666)", marginBottom: 10 }}>
                   Elegí cuántas unidades de cada producto se devuelven. Si no tocás nada, se anula toda la venta.
                   Podés poner más unidades de las vendidas (por ejemplo de un stock viejo): las de más solo suman al stock.
                 </p>
                 <div style={{ marginBottom: 12, maxHeight: "38vh", overflowY: "auto" }}>
                   {rows.map(({ i, q, ok, extra }) => (
-                    <div key={i.id} style={{ display: "flex", alignItems: "center", gap: 8, padding: "7px 0", borderBottom: "1px solid #f1f1f1" }}>
+                    <div key={i.id} style={{ display: "flex", alignItems: "center", gap: 8, padding: "7px 0", borderBottom: "1px solid var(--k-f1f1f1)" }}>
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{ fontSize: 13, fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{i.name}</div>
-                        <div style={{ fontSize: 11, color: "#888" }}>En la venta: {i.quantity} × {fmt(i.unit_price)}</div>
-                        {ok && extra > 0 && <div style={{ fontSize: 11, color: "#b45309", fontWeight: 600 }}>+{extra} de más: solo suman al stock</div>}
+                        <div style={{ fontSize: 11, color: "var(--k-888888)" }}>En la venta: {i.quantity} × {fmt(i.unit_price)}</div>
+                        {ok && extra > 0 && <div style={{ fontSize: 11, color: "var(--k-b45309)", fontWeight: 600 }}>+{extra} de más: solo suman al stock</div>}
                       </div>
                       <input value={voidQty[i.id as number] ?? ""} inputMode="numeric" aria-label={`Unidades a devolver de ${i.name}`}
                         onChange={(e) => setVoidQty((m) => ({ ...m, [i.id as number]: e.target.value.replace(/\D/g, "") }))}
                         onFocus={(e) => e.target.select()}
-                        style={{ ...inp, width: 58, textAlign: "center", padding: "8px 4px", borderColor: ok ? undefined : "#ef4444" }} />
-                      <span style={{ fontSize: 11, color: "#888", whiteSpace: "nowrap" }}>de {i.quantity}</span>
+                        style={{ ...inp, width: 58, textAlign: "center", padding: "8px 4px", borderColor: ok ? undefined : "var(--k-ef4444)" }} />
+                      <span style={{ fontSize: 11, color: "var(--k-888888)", whiteSpace: "nowrap" }}>de {i.quantity}</span>
                     </div>
                   ))}
                 </div>
               </>
             ) : (
-              <p style={{ fontSize: 13, color: "#666", marginBottom: 14 }}>
+              <p style={{ fontSize: 13, color: "var(--k-666666)", marginBottom: 14 }}>
                 Se devuelve el stock de {voiding.items.reduce((t, i) => t + i.quantity, 0)} unidades y {fmt(voiding.total)} deja de contar en la caja.
               </p>
             )}
             <label style={label}>MOTIVO</label>
             <input value={reason} onChange={(e) => setReason(e.target.value)} autoFocus placeholder="Ej: el cliente lo devolvió / error de carga" style={inp} />
             {eligible && units > 0 && !anyBad && (
-              <p style={{ fontSize: 13, marginTop: 12, padding: "10px 12px", borderRadius: 10, background: "#fef2f2", color: "#991b1b" }}>
+              <p style={{ fontSize: 13, marginTop: 12, padding: "10px 12px", borderRadius: 10, background: "var(--k-fef2f2)", color: "var(--k-991b1b)" }}>
                 {allFull
                   ? <>Se anula <b>la venta entera</b>: vuelven {units} {units === 1 ? "unidad" : "unidades"} al stock y {fmt(voiding.total)} deja de contar en la caja.{extras > 0 && <> De esas, <b>{extras}</b> son de más y no devuelven plata.</>}</>
                   : <>Vuelven <b>{units}</b> {units === 1 ? "unidad" : "unidades"} al stock y se devuelven <b>{fmt(refund)}</b>. La venta queda en <b>{fmt(Math.max(0, voiding.total - refund))}</b>.{extras > 0 && <> De esas, <b>{extras}</b> son de más y no devuelven plata.</>}</>}
               </p>
             )}
-            {anyBad && <p style={{ color: "#ef4444", fontSize: 12, marginTop: 8 }}>Revisá las cantidades: tienen que ser números enteros.</p>}
-            {err && <p style={{ color: "#ef4444", fontSize: 12, marginTop: 8 }}>{err}</p>}
+            {anyBad && <p style={{ color: "var(--k-ef4444)", fontSize: 12, marginTop: 8 }}>Revisá las cantidades: tienen que ser números enteros.</p>}
+            {err && <p style={{ color: "var(--k-ef4444)", fontSize: 12, marginTop: 8 }}>{err}</p>}
             <div style={{ display: "flex", gap: 8, marginTop: 16 }}>
               <button onClick={() => setVoiding(null)} style={{ ...btn("gray"), flex: 1 }}>Cancelar</button>
               <button onClick={doVoid} disabled={!canGo} style={{ ...btn("red"), flex: 1, opacity: canGo ? 1 : .5 }}>
@@ -1535,19 +1535,19 @@ export function SalesList({ refreshKey, onChange, canVoid, todas = false }: { re
           <Modal onClose={() => setItemVoid(null)}>
             <h3 style={{ fontSize: 17, fontWeight: 700, marginBottom: 6 }}>Anular producto de la venta #{sale.id}</h3>
             <p style={{ fontSize: 14, fontWeight: 600, marginBottom: 4 }}>{item.name}</p>
-            <p style={{ fontSize: 13, color: "#666", marginBottom: 14 }}>En la venta: {item.quantity} × {fmt(item.unit_price)}</p>
+            <p style={{ fontSize: 13, color: "var(--k-666666)", marginBottom: 14 }}>En la venta: {item.quantity} × {fmt(item.unit_price)}</p>
             <label style={label}>¿CUÁNTAS UNIDADES SE DEVUELVEN?</label>
             <div style={{ display: "flex", gap: 6, marginBottom: 4 }}>
               <input value={itemQty} onChange={(e) => setItemQty(e.target.value.replace(/\D/g, ""))} inputMode="numeric" autoFocus
                 onFocus={(e) => e.target.select()} placeholder="Cantidad" style={{ ...inp, flex: 1 }} />
               {item.quantity > 1 && <button onClick={() => setItemQty(String(item.quantity))} style={{ ...btn("gray"), whiteSpace: "nowrap" }}>Todas ({item.quantity})</button>}
             </div>
-            <p style={{ fontSize: 11, color: "#888", marginBottom: 12 }}>Podés poner más que las vendidas (stock viejo): las de más solo suman al stock.</p>
+            <p style={{ fontSize: 11, color: "var(--k-888888)", marginBottom: 12 }}>Podés poner más que las vendidas (stock viejo): las de más solo suman al stock.</p>
             <label style={label}>MOTIVO</label>
             <input value={reason} onChange={(e) => setReason(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && qOk && reason.trim() && !busy) doItemVoid(); }}
               placeholder="Ej: lo devolvió / se cargó de más" style={inp} />
             {qOk && (
-              <p style={{ fontSize: 13, marginTop: 12, padding: "10px 12px", borderRadius: 10, background: "#fef2f2", color: "#991b1b" }}>
+              <p style={{ fontSize: 13, marginTop: 12, padding: "10px 12px", borderRadius: 10, background: "var(--k-fef2f2)", color: "var(--k-991b1b)" }}>
                 {all
                   ? <>Es el único producto de la venta: <b>se anula la venta entera</b> ({fmt(sale.total)}).</>
                   : <>Vuelven <b>{q}</b> {q === 1 ? "unidad" : "unidades"} al stock y se devuelven <b>{fmt(itemRefund(sale, item.unit_price, qSale))}</b>.
@@ -1555,7 +1555,7 @@ export function SalesList({ refreshKey, onChange, canVoid, todas = false }: { re
                 {extraQ > 0 && <> {all ? "Vuelven" : "De esas,"} <b>{extraQ}</b> {all ? "unidades de más al stock" : "son de más"} y no devuelven plata.</>}
               </p>
             )}
-            {err && <p style={{ color: "#ef4444", fontSize: 12, marginTop: 8 }}>{err}</p>}
+            {err && <p style={{ color: "var(--k-ef4444)", fontSize: 12, marginTop: 8 }}>{err}</p>}
             <div style={{ display: "flex", gap: 8, marginTop: 16 }}>
               <button onClick={() => setItemVoid(null)} style={{ ...btn("gray"), flex: 1 }}>Cancelar</button>
               <button onClick={doItemVoid} disabled={busy || !qOk || !reason.trim()}
@@ -1611,7 +1611,7 @@ export function Movements({ refreshKey, onChange }: { refreshKey: number; onChan
         <label style={label}>MOTIVO</label>
         <input value={reason} onChange={(e) => setReason(e.target.value)} onKeyDown={(e) => e.key === "Enter" && save()}
           placeholder={type === "expense" ? "Ej: pago de flete, retiro del dueño" : "Ej: cambio agregado a la caja"} style={inp} />
-        {err && <p style={{ color: "#ef4444", fontSize: 12, marginTop: 8 }}>{err}</p>}
+        {err && <p style={{ color: "var(--k-ef4444)", fontSize: 12, marginTop: 8 }}>{err}</p>}
         <button onClick={save} disabled={busy || !amount || !reason.trim()}
           style={{ ...btn(type === "expense" ? "amber" : "green"), width: "100%", marginTop: 12, padding: 11, opacity: busy || !amount || !reason.trim() ? .5 : 1 }}>
           {busy ? "Guardando…" : type === "expense" ? "Registrar retiro" : "Registrar ingreso"}
@@ -1620,13 +1620,13 @@ export function Movements({ refreshKey, onChange }: { refreshKey: number; onChan
 
       <div style={card}>
         <h3 style={{ fontSize: 15, fontWeight: 700, marginBottom: 12 }}>Movimientos del turno</h3>
-        {list.length === 0 ? <p style={{ fontSize: 13, color: "#999" }}>Sin movimientos.</p> : list.map((m) => (
-          <div key={m.id} style={{ display: "flex", justifyContent: "space-between", gap: 10, padding: "9px 0", borderBottom: "1px solid #f3f4f6" }}>
+        {list.length === 0 ? <p style={{ fontSize: 13, color: "var(--k-999999)" }}>Sin movimientos.</p> : list.map((m) => (
+          <div key={m.id} style={{ display: "flex", justifyContent: "space-between", gap: 10, padding: "9px 0", borderBottom: "1px solid var(--k-f3f4f6)" }}>
             <div>
               <p style={{ fontSize: 13, fontWeight: 600 }}>{m.reason}</p>
-              <p style={{ fontSize: 11, color: "#888" }}>{fmtWhen(m.created_at)} · {m.method === "cash" ? "Efectivo" : "Transferencia"}</p>
+              <p style={{ fontSize: 11, color: "var(--k-888888)" }}>{fmtWhen(m.created_at)} · {m.method === "cash" ? "Efectivo" : "Transferencia"}</p>
             </div>
-            <span style={{ fontWeight: 700, color: m.type === "income" ? "#059669" : "#d97706" }}>
+            <span style={{ fontWeight: 700, color: m.type === "income" ? "var(--k-059669)" : "var(--k-d97706)" }}>
               {m.type === "income" ? "+" : "−"} {fmt(m.amount)}
             </span>
           </div>
@@ -1657,12 +1657,12 @@ export function CloseCash({ summary, onClose, onClosed }: { summary: Summary; on
   return (
     <Modal onClose={onClose}>
       <h3 style={{ fontSize: 18, fontWeight: 700, marginBottom: 12 }}>Cerrar caja</h3>
-      <div style={{ background: "#f9fafb", borderRadius: 10, padding: "8px 14px", marginBottom: 14 }}>
+      <div style={{ background: "var(--k-f9fafb)", borderRadius: 10, padding: "8px 14px", marginBottom: 14 }}>
         <Row k="Efectivo inicial" v={fmt(summary.session.opening_amount)} />
         <Row k="Ventas en efectivo" v={`+ ${fmt(summary.cash_sales)}`} />
         {summary.cash_in > 0 && <Row k="Ingresos en efectivo" v={`+ ${fmt(summary.cash_in)}`} />}
         {summary.cash_out > 0 && <Row k="Retiros en efectivo" v={`− ${fmt(summary.cash_out)}`} />}
-        <div style={{ borderTop: "1px solid #e5e7eb", marginTop: 4 }}><Row k="Efectivo esperado" v={fmt(summary.expected_cash)} strong /></div>
+        <div style={{ borderTop: "1px solid var(--k-e5e7eb)", marginTop: 4 }}><Row k="Efectivo esperado" v={fmt(summary.expected_cash)} strong /></div>
         <Row k="Transferencias (no se cuentan)" v={fmt(summary.expected_transfer)} />
         <Row k={`Total vendido (${summary.sales_count} ventas)`} v={fmt(summary.sales_total)} />
       </div>
@@ -1670,13 +1670,13 @@ export function CloseCash({ summary, onClose, onClosed }: { summary: Summary; on
       <label style={label}>EFECTIVO CONTADO EN CAJA</label>
       <input value={counted} onChange={(e) => setCounted(e.target.value)} inputMode="decimal" autoFocus placeholder="0" style={{ ...inp, fontSize: 18, fontWeight: 700 }} />
       {diff !== null && (
-        <p style={{ fontSize: 14, fontWeight: 700, marginTop: 6, color: diff === 0 ? "#059669" : diff > 0 ? "#d97706" : "#ef4444" }}>
+        <p style={{ fontSize: 14, fontWeight: 700, marginTop: 6, color: diff === 0 ? "var(--k-059669)" : diff > 0 ? "var(--k-d97706)" : "var(--k-ef4444)" }}>
           {diff === 0 ? "✓ La caja cierra justa" : diff > 0 ? `Sobran ${fmt(diff)}` : `Faltan ${fmt(-diff)}`}
         </p>
       )}
-      <label style={{ ...label, marginTop: 12 }}>OBSERVACIONES <span style={{ fontWeight: 400, color: "#999" }}>(opcional)</span></label>
+      <label style={{ ...label, marginTop: 12 }}>OBSERVACIONES <span style={{ fontWeight: 400, color: "var(--k-999999)" }}>(opcional)</span></label>
       <input value={notes} onChange={(e) => setNotes(e.target.value)} style={inp} />
-      {err && <p style={{ color: "#ef4444", fontSize: 12, marginTop: 8 }}>{err}</p>}
+      {err && <p style={{ color: "var(--k-ef4444)", fontSize: 12, marginTop: 8 }}>{err}</p>}
       <div style={{ display: "flex", gap: 8, marginTop: 16 }}>
         <button onClick={onClose} style={{ ...btn("gray"), flex: 1 }}>Cancelar</button>
         <button onClick={close} disabled={busy || counted === ""} style={{ ...btn("primary"), flex: 1, opacity: busy || counted === "" ? .5 : 1 }}>
@@ -1704,43 +1704,43 @@ export const POS_CSS = `
   .pos-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
   .pos-left{display:grid;gap:12px;align-content:start;min-width:0}
   .mov-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
-  .sale-total{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;padding:12px 16px;border-radius:11px;background:linear-gradient(135deg,rgba(0,180,216,.08),rgba(0,180,216,.14));border:1px solid rgba(0,180,216,.25)}
-  .st-info{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:#555}
-  .st-info b{color:#1a1a1a}
+  .sale-total{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;padding:12px 16px;border-radius:11px;background:linear-gradient(135deg,rgba(163,230,53,.08),rgba(163,230,53,.14));border:1px solid rgba(163,230,53,.25)}
+  .st-info{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--k-555555)}
+  .st-info b{color:var(--k-1a1a1a)}
   .st-total{display:flex;align-items:baseline;gap:10px;margin-left:auto}
-  .st-total span{font-size:13px;font-weight:800;color:#0e7490;letter-spacing:.06em}
-  .st-total strong{font-size:32px;font-weight:800;color:#0891b2;line-height:1;white-space:nowrap}
+  .st-total span{font-size:13px;font-weight:800;color:var(--k-0e7490);letter-spacing:.06em}
+  .st-total strong{font-size:32px;font-weight:800;color:var(--k-0891b2);line-height:1;white-space:nowrap}
   @media(max-width:520px){ .st-total strong{font-size:26px} }
   .pos-search{position:relative;min-width:0}
-  .results{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid #e5e7eb;border-radius:10px;z-index:40;max-height:min(70vh,560px);overflow-y:auto;box-shadow:0 12px 28px rgba(0,0,0,.14)}
+  .results{position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--k-ffffff);border:1px solid var(--k-e5e7eb);border-radius:10px;z-index:40;max-height:min(70vh,560px);overflow-y:auto;box-shadow:0 12px 28px rgba(0,0,0,.14)}
   /* Resultados: nombre completo (sin cortar), filas compactas para que entren más */
-  .res-row{display:grid;grid-template-columns:30px minmax(0,1fr) auto auto;align-items:center;gap:4px 10px;padding:5px 12px;border-bottom:1px solid #f3f4f6;cursor:pointer;background:#fff}
-  .res-row.on{background:rgba(0,180,216,.1)}
+  .res-row{display:grid;grid-template-columns:30px minmax(0,1fr) auto auto;align-items:center;gap:4px 10px;padding:5px 12px;border-bottom:1px solid var(--k-f3f4f6);cursor:pointer;background:var(--k-ffffff)}
+  .res-row.on{background:rgba(163,230,53,.1)}
   .res-row.off{opacity:.5;cursor:not-allowed}
-  .res-img{width:30px;height:30px;border-radius:6px;background:#f3f4f6;overflow:hidden}
+  .res-img{width:30px;height:30px;border-radius:6px;background:var(--k-f3f4f6);overflow:hidden}
   .res-img img{width:100%;height:100%;object-fit:cover;display:block}
   .res-txt{min-width:0}
   .res-name{font-size:13px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
-  .res-meta{font-size:11px;color:#9ca3af;line-height:1.3}
+  .res-meta{font-size:11px;color:var(--k-9ca3af);line-height:1.3}
   .res-stock{font-size:11.5px;font-weight:600;white-space:nowrap;text-align:right}
-  .res-price{font-size:14px;font-weight:700;color:#0891b2;white-space:nowrap;text-align:right;min-width:84px}
+  .res-price{font-size:14px;font-weight:700;color:var(--k-0891b2);white-space:nowrap;text-align:right;min-width:84px}
   @media(max-width:640px){
     .res-row{grid-template-columns:30px minmax(0,1fr) auto;padding:6px 10px}
     .res-stock{grid-column:2;grid-row:2;text-align:left;margin-top:-2px}
     .res-price{grid-row:1/3;grid-column:3;min-width:0}
     .res-img{grid-row:1/3}
   }
-  .cart-line{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f3f4f6;flex-wrap:wrap}
+  .cart-line{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--k-f3f4f6);flex-wrap:wrap}
   .pill{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:600}
   .tbl{width:100%;border-collapse:collapse;font-size:13px}
-  .tbl th{text-align:left;font-size:11px;color:#888;font-weight:600;text-transform:uppercase;padding:8px 10px;border-bottom:1px solid #e5e7eb;white-space:nowrap}
-  .tbl td{padding:9px 10px;border-bottom:1px solid #f3f4f6;white-space:nowrap}
+  .tbl th{text-align:left;font-size:11px;color:var(--k-888888);font-weight:600;text-transform:uppercase;padding:8px 10px;border-bottom:1px solid var(--k-e5e7eb);white-space:nowrap}
+  .tbl td{padding:9px 10px;border-bottom:1px solid var(--k-f3f4f6);white-space:nowrap}
   .mo{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center}
-  .mb{color:#1a1a1a;background:#fff;border:1px solid #e5e7eb;border-radius:20px 20px 0 0;padding:24px;width:100%;max-width:480px;max-height:92vh;overflow-y:auto}
+  .mb{color:var(--k-1a1a1a);background:var(--k-ffffff);border:1px solid var(--k-e5e7eb);border-radius:20px 20px 0 0;padding:24px;width:100%;max-width:480px;max-height:92vh;overflow-y:auto}
   .caja button{transition:background .15s,border-color .15s,opacity .15s}
   .caja button:hover:not(:disabled){filter:brightness(.97)}
   .caja button:disabled{cursor:not-allowed}
-  .caja input:focus{border-color:#00B4D8 !important;box-shadow:0 0 0 3px rgba(0,180,216,.12)}
+  .caja input:focus{border-color:var(--k-00b4d8) !important;box-shadow:0 0 0 3px rgba(163,230,53,.12)}
   @media(min-width:640px){.mo{align-items:center;padding:16px}.mb{border-radius:18px}}
   @media(min-width:640px) and (max-width:1023px){ .kpi-stack{grid-template-columns:repeat(4,minmax(0,1fr))} }
   @media(min-width:768px){ .mov-grid{grid-template-columns:minmax(0,360px) minmax(0,1fr)} }
@@ -1752,7 +1752,7 @@ export const POS_CSS = `
     .caja-side{position:sticky;top:calc(var(--adm-top-h, 0px) + 16px)}
     .caja-main .lc{margin:0}
     .kpi-stack{grid-template-columns:minmax(0,1fr);gap:0;padding:4px 16px !important}
-    .kpi-row{padding:9px 0;border-bottom:1px solid #f3f4f6}
+    .kpi-row{padding:9px 0;border-bottom:1px solid var(--k-f3f4f6)}
     .caja-side{gap:10px}
     .view-btn{padding:9px 14px !important}
     .kpi-row:last-child{border-bottom:none}
@@ -1784,70 +1784,70 @@ export const POS_CSS = `
     .caja-layout{grid-template-columns:180px minmax(0,1fr)}
     .pos-grid{grid-template-columns:minmax(0,1fr) 300px}
   }
-  .side-note{font-size:12px;color:#666;line-height:1.4}
+  .side-note{font-size:12px;color:var(--k-666666);line-height:1.4}
   /* Ventas del turno */
   .sl-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:12px}
-  .sl-sum > div{background:#f8fafc;border:1px solid #eef2f6;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
-  .sl-sum > div.main{background:rgba(0,180,216,.08);border-color:rgba(0,180,216,.25)}
-  .sl-sum > div.void{background:#fef2f2;border-color:#fecaca}
-  .sl-sum span{font-size:11px;font-weight:700;color:#667085;text-transform:uppercase;letter-spacing:.03em}
+  .sl-sum > div{background:var(--k-f8fafc);border:1px solid var(--k-eef2f6);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+  .sl-sum > div.main{background:rgba(163,230,53,.08);border-color:rgba(163,230,53,.25)}
+  .sl-sum > div.void{background:var(--k-fef2f2);border-color:var(--k-fecaca)}
+  .sl-sum span{font-size:11px;font-weight:700;color:var(--k-667085);text-transform:uppercase;letter-spacing:.03em}
   .sl-sum b{font-size:19px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .sl-sum small{font-size:11px;color:#98a2b3}
+  .sl-sum small{font-size:11px;color:var(--k-98a2b3)}
   .sl-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
-  .sl-table{border:1px solid #eef0f3;border-radius:10px;overflow:hidden}
+  .sl-table{border:1px solid var(--k-eef0f3);border-radius:10px;overflow:hidden}
   .sl-row{display:grid;grid-template-columns:56px 96px minmax(0,1.4fr) minmax(0,1.4fr) 100px 120px 222px;gap:10px;align-items:center;padding:9px 12px;font-size:13px;cursor:pointer}
-  .sl-th{background:#fafbfc;font-size:11px;font-weight:700;color:#98a2b3;text-transform:uppercase;letter-spacing:.03em;cursor:default;border-bottom:1px solid #eef0f3}
-  .sl-item{border-bottom:1px solid #f3f4f6}
+  .sl-th{background:var(--k-fafbfc);font-size:11px;font-weight:700;color:var(--k-98a2b3);text-transform:uppercase;letter-spacing:.03em;cursor:default;border-bottom:1px solid var(--k-eef0f3)}
+  .sl-item{border-bottom:1px solid var(--k-f3f4f6)}
   .sl-item:last-child{border-bottom:0}
-  .sl-item:hover .sl-row:not(.sl-th){background:#fafcff}
-  .sl-item.open{background:#f8fbff}
+  .sl-item:hover .sl-row:not(.sl-th){background:var(--k-fafcff)}
+  .sl-item.open{background:var(--k-f8fbff)}
   .sl-item.voided .sl-row{opacity:.55}
   .sl-item.voided .sl-total{text-decoration:line-through}
   .sl-row .r{text-align:right}
   .sl-id{font-weight:800}
-  .sl-muted{color:#888;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .sl-cli{font-weight:600;color:#0e7490;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .sl-cli i{color:#98a2b3;font-weight:500}
-  .sl-cli em{font-style:normal;font-size:10px;font-weight:800;margin-left:6px;padding:1px 6px;border-radius:5px;background:rgba(139,92,246,.12);color:#7c3aed}
-  .sl-cli em.v{background:rgba(239,68,68,.12);color:#ef4444}
-  .sl-prods{color:#444;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sl-muted{color:var(--k-888888);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sl-cli{font-weight:600;color:var(--k-0e7490);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sl-cli i{color:var(--k-98a2b3);font-weight:500}
+  .sl-cli em{font-style:normal;font-size:10px;font-weight:800;margin-left:6px;padding:1px 6px;border-radius:5px;background:rgba(139,92,246,.12);color:var(--k-7c3aed)}
+  .sl-cli em.v{background:rgba(239,68,68,.12);color:var(--k-ef4444)}
+  .sl-prods{color:var(--k-444444);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .sl-total{font-weight:800;font-size:14px;white-space:nowrap}
   .sl-acts{display:flex;gap:5px;justify-content:flex-end;align-items:center}
-  .sl-acts button{border-radius:7px;padding:5px 9px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;border:1px solid #e5e7eb;background:#fff;color:#344054;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;line-height:1.2}
-  .sl-acts .sl-print{padding:5px 8px;color:#475467}
-  .sl-acts .sl-print:hover{background:#f2f4f7}
-  .sl-acts .sl-wa{background:#dcfce7;border-color:#86efac;color:#15803d}
+  .sl-acts button{border-radius:7px;padding:5px 9px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;border:1px solid var(--k-e5e7eb);background:var(--k-ffffff);color:var(--k-344054);white-space:nowrap;display:inline-flex;align-items:center;gap:5px;line-height:1.2}
+  .sl-acts .sl-print{padding:5px 8px;color:var(--k-475467)}
+  .sl-acts .sl-print:hover{background:var(--k-f2f4f7)}
+  .sl-acts .sl-wa{background:var(--k-dcfce7);border-color:var(--k-86efac);color:var(--k-15803d)}
   .sl-print2{display:flex;gap:8px;flex-wrap:wrap;padding-top:8px}
-  .ed-items{border:1px solid #e5e7eb;border-radius:10px;max-height:34vh;overflow-y:auto}
-  .ed-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:7px 10px;border-bottom:1px solid #f1f5f9;font-size:13px}
+  .ed-items{border:1px solid var(--k-e5e7eb);border-radius:10px;max-height:34vh;overflow-y:auto}
+  .ed-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:7px 10px;border-bottom:1px solid var(--k-f1f5f9);font-size:13px}
   .ed-item:last-child{border-bottom:0}
-  .ed-item .q{color:#667085;font-weight:600}
+  .ed-item .q{color:var(--k-667085);font-weight:600}
   .ed-item .p{font-weight:700;white-space:nowrap}
-  .ed-item button{padding:4px 9px;border-radius:7px;border:1px solid #fecaca;background:#fff;color:#b91c1c;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
-  .ed-item button:hover{background:#fef2f2}
-  .pos-cobrar-wa{width:100%;margin-top:10px;padding:13px 14px;border-radius:10px;border:2px solid #22c55e;background:#f0fdf4;color:#15803d;
+  .ed-item button{padding:4px 9px;border-radius:7px;border:1px solid var(--k-fecaca);background:var(--k-ffffff);color:var(--k-b91c1c);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+  .ed-item button:hover{background:var(--k-fef2f2)}
+  .pos-cobrar-wa{width:100%;margin-top:10px;padding:13px 14px;border-radius:10px;border:2px solid var(--k-22c55e);background:var(--k-f0fdf4);color:var(--k-15803d);
     font-size:15px;font-weight:800;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px}
-  .pos-cobrar-wa:not(:disabled):hover{background:#dcfce7}
-  .ped-banner{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:12px 14px;border-radius:12px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;font-size:13.5px;margin-bottom:10px}
-  .ped-banner.err{background:#fef2f2;border-color:#fecaca;color:#b91c1c}
-  .ped-sub{font-size:12.5px;color:#334155;margin-top:3px}
-  .ped-warn{font-size:12.5px;color:#92400e;margin-top:4px}
-  .ped-x{flex:none;padding:6px 10px;border-radius:8px;border:1px solid #bfdbfe;background:#fff;color:#1e3a8a;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit}
+  .pos-cobrar-wa:not(:disabled):hover{background:var(--k-dcfce7)}
+  .ped-banner{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:12px 14px;border-radius:12px;background:var(--k-eff6ff);border:1px solid var(--k-bfdbfe);color:var(--k-1e3a8a);font-size:13.5px;margin-bottom:10px}
+  .ped-banner.err{background:var(--k-fef2f2);border-color:var(--k-fecaca);color:var(--k-b91c1c)}
+  .ped-sub{font-size:12.5px;color:var(--k-334155);margin-top:3px}
+  .ped-warn{font-size:12.5px;color:var(--k-92400e);margin-top:4px}
+  .ped-x{flex:none;padding:6px 10px;border-radius:8px;border:1px solid var(--k-bfdbfe);background:var(--k-ffffff);color:var(--k-1e3a8a);font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit}
   .sl-range{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
-  .sl-dates{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#667085;margin-left:auto}
+  .sl-dates{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--k-667085);margin-left:auto}
   .sl-dates input{width:142px}
-  .sl-more{display:block;margin:12px auto 4px;padding:9px 18px;border-radius:10px;border:1px solid #d0d5dd;background:#fff;font-size:13.5px;font-weight:600;font-family:inherit;cursor:pointer}
+  .sl-more{display:block;margin:12px auto 4px;padding:9px 18px;border-radius:10px;border:1px solid var(--k-d0d5dd);background:var(--k-ffffff);font-size:13.5px;font-weight:600;font-family:inherit;cursor:pointer}
   @media(max-width:640px){.sl-dates{margin-left:0;width:100%}.sl-dates input{flex:1;width:auto;min-width:0}}
-  .sl-print2 button{padding:7px 12px;border-radius:8px;border:1px solid #d0d5dd;background:#fff;font-weight:700;font-size:12.5px;cursor:pointer;font-family:inherit;color:#344054}
-  .sl-print2 button:hover{border-color:#1c5799;color:#0f4c8a}
-  .sl-print2 button.red{color:#b91c1c;border-color:#fecaca;background:#fef2f2}
-  .sl-print2 button.red:hover{border-color:#ef4444;color:#991b1b}
-  .sl-xitem{padding:2px 8px;border-radius:6px;border:1px solid #fecaca;background:#fff;color:#b91c1c;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit;justify-self:end}
-  .sl-xitem:hover{background:#fef2f2;border-color:#ef4444}
-  .sl-hint{font-size:11.5px;color:#98a2b3;margin-top:2px}
-  .sl-acts .sl-wa.sent{background:#f2f4f7;border-color:#d0d5dd;color:#16a34a;cursor:default;opacity:1}
-  .sl-acts .red{background:#fef2f2;border-color:#fecaca;color:#dc2626}
-  .sl-chev{color:#98a2b3;font-size:12px;width:12px;text-align:center}
+  .sl-print2 button{padding:7px 12px;border-radius:8px;border:1px solid var(--k-d0d5dd);background:var(--k-ffffff);font-weight:700;font-size:12.5px;cursor:pointer;font-family:inherit;color:var(--k-344054)}
+  .sl-print2 button:hover{border-color:var(--k-1c5799);color:var(--k-0f4c8a)}
+  .sl-print2 button.red{color:var(--k-b91c1c);border-color:var(--k-fecaca);background:var(--k-fef2f2)}
+  .sl-print2 button.red:hover{border-color:var(--k-ef4444);color:var(--k-991b1b)}
+  .sl-xitem{padding:2px 8px;border-radius:6px;border:1px solid var(--k-fecaca);background:var(--k-ffffff);color:var(--k-b91c1c);font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit;justify-self:end}
+  .sl-xitem:hover{background:var(--k-fef2f2);border-color:var(--k-ef4444)}
+  .sl-hint{font-size:11.5px;color:var(--k-98a2b3);margin-top:2px}
+  .sl-acts .sl-wa.sent{background:var(--k-f2f4f7);border-color:var(--k-d0d5dd);color:var(--k-16a34a);cursor:default;opacity:1}
+  .sl-acts .red{background:var(--k-fef2f2);border-color:var(--k-fecaca);color:var(--k-dc2626)}
+  .sl-chev{color:var(--k-98a2b3);font-size:12px;width:12px;text-align:center}
   .sl-detail{padding:4px 12px 12px 170px;display:grid;gap:4px}
   .sl-line{display:grid;grid-template-columns:minmax(0,1fr) 140px 104px 78px;gap:10px;font-size:13px;align-items:center}
   .sl-line b{text-align:right;white-space:nowrap}
@@ -1861,28 +1861,28 @@ export const POS_CSS = `
     .sl-line{grid-template-columns:minmax(0,1fr) auto auto auto}
   }
   /* Tabla de la venta actual: compacta, para ver muchos productos */
-  .cart-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #eef0f3}
+  .cart-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--k-eef0f3)}
   .cart-table{overflow-y:auto;min-height:0;flex:1}
-  .cart-row{display:grid;grid-template-columns:minmax(0,1fr) 112px 140px 104px 30px;gap:8px;align-items:center;padding:6px 16px;border-bottom:1px solid #f3f4f6;font-size:13px}
-  .cart-row.flash{background:#ecfeff}
-  .cart-th{position:sticky;top:0;z-index:1;background:#fafbfc;font-size:11px;font-weight:700;color:#98a2b3;text-transform:uppercase;letter-spacing:.03em;padding-top:7px;padding-bottom:7px}
+  .cart-row{display:grid;grid-template-columns:minmax(0,1fr) 112px 140px 104px 30px;gap:8px;align-items:center;padding:6px 16px;border-bottom:1px solid var(--k-f3f4f6);font-size:13px}
+  .cart-row.flash{background:var(--k-ecfeff)}
+  .cart-th{position:sticky;top:0;z-index:1;background:var(--k-fafbfc);font-size:11px;font-weight:700;color:var(--k-98a2b3);text-transform:uppercase;letter-spacing:.03em;padding-top:7px;padding-bottom:7px}
   .cart-row .r{text-align:right}
   .cart-row .c{text-align:center}
-  .cart-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;color:#1a1a1a}
-  .cart-name b{color:#98a2b3;font-weight:600;margin-right:2px}
-  .cart-name small{margin-left:8px;font-size:11px;font-weight:500;color:#aaa}
-  .cart-qty{display:flex;align-items:center;justify-content:center;border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;height:30px}
-  .cart-qty button{width:30px;height:100%;border:0;background:#f8f9fb;font-size:15px;cursor:pointer;color:#344054}
-  .cart-qty button:disabled{color:#d0d5dd;cursor:default}
-  .cart-qty input{width:42px;height:100%;border:0;border-left:1px solid #e5e7eb;border-right:1px solid #e5e7eb;text-align:center;font-weight:700;font-size:14px;font-family:inherit}
-  .cart-unit{color:#667085;white-space:nowrap}
+  .cart-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;color:var(--k-1a1a1a)}
+  .cart-name b{color:var(--k-98a2b3);font-weight:600;margin-right:2px}
+  .cart-name small{margin-left:8px;font-size:11px;font-weight:500;color:var(--k-aaaaaa)}
+  .cart-qty{display:flex;align-items:center;justify-content:center;border:1px solid var(--k-e5e7eb);border-radius:8px;overflow:hidden;height:30px}
+  .cart-qty button{width:30px;height:100%;border:0;background:var(--k-f8f9fb);font-size:15px;cursor:pointer;color:var(--k-344054)}
+  .cart-qty button:disabled{color:var(--k-d0d5dd);cursor:default}
+  .cart-qty input{width:42px;height:100%;border:0;border-left:1px solid var(--k-e5e7eb);border-right:1px solid var(--k-e5e7eb);text-align:center;font-weight:700;font-size:14px;font-family:inherit}
+  .cart-unit{color:var(--k-667085);white-space:nowrap}
   .cart-price{display:flex;align-items:center;justify-content:flex-end;gap:4px;min-width:0}
-  .cart-list{flex:0 0 auto;height:28px;min-width:38px;padding:0 6px;border-radius:7px;border:1px solid #bcd2ea;background:#e8f1fb;color:#0f4c8a;font-size:11px;font-weight:800;cursor:pointer;font-family:inherit}
-  .cart-list.may{background:#f3e8ff;border-color:#d8b4fe;color:#7c3aed}
-  .cart-pin{width:84px;min-width:0;height:28px;border:1px solid #e5e7eb;border-radius:7px;text-align:right;padding:0 7px;font-size:13px;font-weight:600;color:#344054;font-family:inherit}
-  .cart-pin.edited{border-color:#f59e0b;background:#fffbeb;color:#92400e}
+  .cart-list{flex:0 0 auto;height:28px;min-width:38px;padding:0 6px;border-radius:7px;border:1px solid var(--k-bcd2ea);background:var(--k-e8f1fb);color:var(--k-0f4c8a);font-size:11px;font-weight:800;cursor:pointer;font-family:inherit}
+  .cart-list.may{background:var(--k-f3e8ff);border-color:var(--k-d8b4fe);color:var(--k-7c3aed)}
+  .cart-pin{width:84px;min-width:0;height:28px;border:1px solid var(--k-e5e7eb);border-radius:7px;text-align:right;padding:0 7px;font-size:13px;font-weight:600;color:var(--k-344054);font-family:inherit}
+  .cart-pin.edited{border-color:var(--k-f59e0b);background:var(--k-fffbeb);color:var(--k-92400e)}
   .cart-sub{font-weight:800;white-space:nowrap}
-  .cart-x{width:28px;height:28px;border:0;border-radius:7px;background:#fef2f2;color:#ef4444;cursor:pointer;font-size:12px}
+  .cart-x{width:28px;height:28px;border:0;border-radius:7px;background:var(--k-fef2f2);color:var(--k-ef4444);cursor:pointer;font-size:12px}
   @media(max-width:640px){
     .cart-row{grid-template-columns:auto minmax(0,1fr) auto 30px;row-gap:5px;padding:8px 12px}
     .cart-th{display:none}
@@ -1890,27 +1890,27 @@ export const POS_CSS = `
     .cart-unit::after{content:" c/u"}
   }
   .state{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
-  .state.on{background:rgba(16,185,129,.12);color:#047857}
-  .state.off{background:#f2f4f7;color:#667085}
+  .state.on{background:rgba(16,185,129,.12);color:var(--k-047857)}
+  .state.off{background:var(--k-f2f4f7);color:var(--k-667085)}
   .state .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
-  .keys{font-size:11px;color:#9ca3af;line-height:1.7}
+  .keys{font-size:11px;color:var(--k-9ca3af);line-height:1.7}
   /* Últimas ventas: solo en la compu (columna izquierda) */
   .ult{display:none}
   @media(min-width:1024px){
-    .ult{display:block;background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:8px 10px}
+    .ult{display:block;background:var(--k-ffffff);border:1px solid var(--k-e5e7eb);border-radius:12px;padding:8px 10px}
     .ult-h{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;margin-bottom:4px}
-    .ult-h button{border:0;background:none;color:#0f4c8a;font-weight:700;font-size:11.5px;cursor:pointer;font-family:inherit;padding:0}
-    .ult-empty{font-size:12px;color:#98a2b3;padding:4px 0}
-    .ult-r{padding:6px 0;border-top:1px solid #f0f2f5}
-    .ult-r.v .ult-t b{text-decoration:line-through;color:#98a2b3}
-    .ult-t{display:flex;justify-content:space-between;gap:6px;font-size:12px;color:#667085}
-    .ult-t b{color:#101828;font-size:13px}
+    .ult-h button{border:0;background:none;color:var(--k-0f4c8a);font-weight:700;font-size:11.5px;cursor:pointer;font-family:inherit;padding:0}
+    .ult-empty{font-size:12px;color:var(--k-98a2b3);padding:4px 0}
+    .ult-r{padding:6px 0;border-top:1px solid var(--k-f0f2f5)}
+    .ult-r.v .ult-t b{text-decoration:line-through;color:var(--k-98a2b3)}
+    .ult-t{display:flex;justify-content:space-between;gap:6px;font-size:12px;color:var(--k-667085)}
+    .ult-t b{color:var(--k-101828);font-size:13px}
     .ult-b{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:2px}
-    .ult-c{font-size:11.5px;color:#475467;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+    .ult-c{font-size:11.5px;color:var(--k-475467);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
     .ult-a{display:flex;gap:4px;flex:0 0 auto;align-items:center}
-    .ult-a button{border:1px solid #d0d5dd;background:#fff;border-radius:6px;height:22px;min-width:24px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:#475467;font-weight:700;font-size:10.5px;font-family:inherit;padding:0 6px}
-    .ult-a button.wa{background:#dcfce7;border-color:#86efac;color:#15803d}
-    .ult-ok{font-size:10.5px;font-weight:700;color:#16a34a}
+    .ult-a button{border:1px solid var(--k-d0d5dd);background:var(--k-ffffff);border-radius:6px;height:22px;min-width:24px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--k-475467);font-weight:700;font-size:10.5px;font-family:inherit;padding:0 6px}
+    .ult-a button.wa{background:var(--k-dcfce7);border-color:var(--k-86efac);color:var(--k-15803d)}
+    .ult-ok{font-size:10.5px;font-weight:700;color:var(--k-16a34a)}
   }
-  .keys kbd{font:700 10px ui-monospace,monospace;border:1px solid #e5e7eb;border-bottom-width:2px;border-radius:5px;padding:0 5px;color:#666;background:#fff}
+  .keys kbd{font:700 10px ui-monospace,monospace;border:1px solid var(--k-e5e7eb);border-bottom-width:2px;border-radius:5px;padding:0 5px;color:var(--k-666666);background:var(--k-ffffff)}
 `;

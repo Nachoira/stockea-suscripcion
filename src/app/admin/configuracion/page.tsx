@@ -212,10 +212,10 @@ export default function ConfiguracionPage() {
           {tab === "apariencia" && (
             <div className="cf-card">
               <h2>Apariencia</h2>
-              <Field label="Tamaño de letra del sistema" hint="Agranda todas las pantallas (la barra de arriba queda igual).">
+              <Field label="Tamaño de letra del sistema" hint="Agranda todas las pantallas (el menú de la izquierda queda igual).">
                 <Seg value={f.ui_font} onChange={(v) => set("ui_font", v)} options={[[100, "Normal"], [110, "Grande"], [120, "Muy grande"]]} />
               </Field>
-              <Toggle label="Renglones alternados en los listados" hint="Blanco y celeste, para no confundirse de renglón."
+              <Toggle label="Renglones alternados en los listados" hint="Un renglón más claro y otro más oscuro, para no confundirse de renglón."
                       value={f.ui_zebra} onChange={(v) => set("ui_zebra", v)} />
             </div>
           )}
@@ -263,11 +263,11 @@ function pick(f: Config, tab: Tab): Partial<Config> {
 // ─── Plan y pagos (solo lectura: los pagos se registran por SQL) ──────
 const pesos = (n: number | null) => n == null ? "—" : "$ " + Math.round(n).toLocaleString("es-AR");
 const ESTADO: Record<string, [string, string, string]> = {   // texto, fondo, color
-  al_dia: ["Al día", "#dcfce7", "#166534"],
-  por_vencer: ["Por vencer", "#e0f2fe", "#075985"],
-  vencido: ["Vencido", "#fef3c7", "#92400e"],
-  suspendido: ["Suspendido", "#fee2e2", "#991b1b"],
-  sin_licencia: ["—", "#f3f4f6", "#374151"],
+  al_dia: ["Al día", "var(--k-dcfce7)", "var(--k-166534)"],
+  por_vencer: ["Por vencer", "var(--k-e0f2fe)", "var(--k-075985)"],
+  vencido: ["Vencido", "var(--k-fef3c7)", "var(--k-92400e)"],
+  suspendido: ["Suspendido", "var(--k-fee2e2)", "var(--k-991b1b)"],
+  sin_licencia: ["—", "var(--k-f3f4f6)", "var(--k-374151)"],
 };
 function PlanPagos({ p }: { p: LicenciaDetalle }) {
   const sus = p.modalidad === "suscripcion";
@@ -286,7 +286,7 @@ function PlanPagos({ p }: { p: LicenciaDetalle }) {
             ? "Pagás una cuota por mes que incluye el uso del sistema, el alojamiento, las copias de seguridad, el soporte y las actualizaciones."
             : "El sistema es tuyo. La cuota mensual cubre el soporte, las actualizaciones y el control de las copias de seguridad. Si no se renueva, el sistema sigue funcionando igual."}
         </p>
-        {aviso && <p style={{ marginTop: 10, fontSize: 13.5, fontWeight: 700, color: aviso.tono === "alerta" ? "#92400e" : "#075985" }}>{aviso.texto}</p>}
+        {aviso && <p style={{ marginTop: 10, fontSize: 13.5, fontWeight: 700, color: aviso.tono === "alerta" ? "var(--k-92400e)" : "var(--k-075985)" }}>{aviso.texto}</p>}
         <div className="cf-plan">
           <div><small>{sus ? "Cuota mensual" : "Mantenimiento mensual"}</small><b>{pesos(p.monto_mensual)}</b></div>
           <div><small>Pagado hasta</small><b>{fechaAR(p.vence)}</b></div>
@@ -371,10 +371,10 @@ function Num({ value, min, max, suffix, onChange }: { value: number; min: number
 // Vista previa de la hoja A4 (achicada; la hoja real se ve en "Imprimir ticket de prueba")
 function A4Preview({ f }: { f: Config }) {
   const W = 794, scale = 0.36;   // 210 mm ≈ 794 px
-  const cell = { border: "1px solid #000" } as const;
+  const cell = { border: "1px solid var(--k-000000)" } as const;
   return (
-    <div style={{ width: W * scale, height: 1123 * scale, overflow: "hidden", margin: "0 auto", background: "#fff", boxShadow: "0 6px 20px rgba(15,58,107,.15)", borderRadius: 2 }}>
-      <div style={{ width: W, transform: `scale(${scale})`, transformOrigin: "top left", padding: 45, fontFamily: "Arial, Helvetica, sans-serif", fontSize: 14, color: "#000", lineHeight: 1.35 }}>
+    <div className="stk-claro" style={{ width: W * scale, height: 1123 * scale, overflow: "hidden", margin: "0 auto", background: "var(--k-ffffff)", boxShadow: "0 6px 20px rgba(0,0,0,.15)", borderRadius: 2 }}>
+      <div style={{ width: W, transform: `scale(${scale})`, transformOrigin: "top left", padding: 45, fontFamily: "Arial, Helvetica, sans-serif", fontSize: 14, color: "var(--k-000000)", lineHeight: 1.35 }}>
         {f.ticket_copies > 1 && <div style={{ ...cell, borderBottom: 0, textAlign: "center", fontWeight: 700, letterSpacing: ".1em", padding: 3 }}>ORIGINAL</div>}
         <div style={{ ...cell, display: "grid", gridTemplateColumns: "1fr 84px 1fr" }}>
           <div style={{ padding: "12px 14px" }}>
@@ -383,8 +383,8 @@ function A4Preview({ f }: { f: Config }) {
             {f.ticket_phone && <div><b>Teléfono:</b> {f.ticket_phone}</div>}
             {f.ticket_iva && <div><b>Condición frente al IVA:</b> {f.ticket_iva}</div>}
           </div>
-          <div style={{ borderLeft: "1px solid #000", borderRight: "1px solid #000", textAlign: "center", paddingTop: 8 }}>
-            <div style={{ fontSize: 40, fontWeight: 800, border: "2px solid #000", width: 52, margin: "0 auto 4px", lineHeight: 1.15 }}>X</div>
+          <div style={{ borderLeft: "1px solid var(--k-000000)", borderRight: "1px solid var(--k-000000)", textAlign: "center", paddingTop: 8 }}>
+            <div style={{ fontSize: 40, fontWeight: 800, border: "2px solid var(--k-000000)", width: 52, margin: "0 auto 4px", lineHeight: 1.15 }}>X</div>
             <div style={{ fontSize: 9, fontWeight: 700 }}>NO VÁLIDO<br />COMO FACTURA</div>
           </div>
           <div style={{ padding: "12px 14px" }}>
@@ -402,10 +402,10 @@ function A4Preview({ f }: { f: Config }) {
         </div>
         <table style={{ width: "100%", borderCollapse: "collapse", marginTop: 12 }}>
           <thead><tr>{["Código", "Producto / Servicio", "Cant.", "Precio unit.", "Subtotal"].map((h, i) => (
-            <th key={h} style={{ background: "#e5e7eb", border: "1px solid #000", padding: "5px 8px", textAlign: i >= 2 ? "right" : "left", fontSize: 13 }}>{h}</th>))}</tr></thead>
+            <th key={h} style={{ background: "var(--k-e5e7eb)", border: "1px solid var(--k-000000)", padding: "5px 8px", textAlign: i >= 2 ? "right" : "left", fontSize: 13 }}>{h}</th>))}</tr></thead>
           <tbody>
             {[["CR20", "Cargador rápido 20W USB-C", 1, "$ 9.000", "$ 9.000"], ["FS54", "Funda silicona Samsung A54", 2, "$ 3.500", "$ 7.000"]].map((r) => (
-              <tr key={String(r[0])}>{r.map((c, i) => <td key={i} style={{ borderBottom: "1px solid #bbb", padding: "5px 8px", textAlign: i >= 2 ? "right" : "left" }}>{c}</td>)}</tr>
+              <tr key={String(r[0])}>{r.map((c, i) => <td key={i} style={{ borderBottom: "1px solid var(--k-bbbbbb)", padding: "5px 8px", textAlign: i >= 2 ? "right" : "left" }}>{c}</td>)}</tr>
             ))}
           </tbody>
         </table>
@@ -413,10 +413,10 @@ function A4Preview({ f }: { f: Config }) {
           <div style={{ fontSize: 13, whiteSpace: "pre-line" }}>{f.ticket_footer}</div>
           <div style={{ ...cell, padding: "8px 14px" }}>
             <div style={{ display: "flex", justifyContent: "space-between" }}><span>Subtotal:</span><b>$ 16.000</b></div>
-            <div style={{ display: "flex", justifyContent: "space-between", borderTop: "1px solid #000", marginTop: 4, paddingTop: 6, fontSize: 18 }}><span>Importe total:</span><b>$ 16.000</b></div>
+            <div style={{ display: "flex", justifyContent: "space-between", borderTop: "1px solid var(--k-000000)", marginTop: 4, paddingTop: 6, fontSize: 18 }}><span>Importe total:</span><b>$ 16.000</b></div>
           </div>
         </div>
-        <div style={{ marginTop: 22, textAlign: "center", fontWeight: 800, borderTop: "1px solid #000", paddingTop: 8 }}>DOCUMENTO NO VÁLIDO COMO FACTURA</div>
+        <div style={{ marginTop: 22, textAlign: "center", fontWeight: 800, borderTop: "1px solid var(--k-000000)", paddingTop: 8 }}>DOCUMENTO NO VÁLIDO COMO FACTURA</div>
       </div>
     </div>
   );
@@ -439,7 +439,7 @@ function TicketPreview({ f }: { f: Config }) {
   );
   const gap = <div style={{ height: 8 }} />;
   return (
-    <div className="cf-paper" style={{ width: w, fontSize: fs, fontWeight: fw, fontFamily: "Tahoma, Verdana, sans-serif", lineHeight: 1.25 }}>
+    <div className="cf-paper stk-claro" style={{ width: w, fontSize: fs, fontWeight: fw, fontFamily: "Tahoma, Verdana, sans-serif", lineHeight: 1.25 }}>
       <div style={{ fontWeight: 700, fontSize: fs + 3, textTransform: "uppercase", wordBreak: "break-word" }}>{f.business_name || "—"}</div>
       {f.ticket_header && <div style={{ whiteSpace: "pre-line" }}>{f.ticket_header}</div>}
       {f.ticket_address && <div>{f.ticket_address}</div>}
@@ -471,56 +471,56 @@ function TicketPreview({ f }: { f: Config }) {
 }
 
 const CSS = `
-.cf{max-width:1180px;margin:0 auto;padding:4px 0 90px;color:#1a1a1a}
-.cf h1{font-size:24px;font-weight:800}.cf-sub{font-size:13px;color:#667085;margin-top:3px}
+.cf{max-width:1180px;margin:0 auto;padding:4px 0 90px;color:var(--k-1a1a1a)}
+.cf h1{font-size:24px;font-weight:800}.cf-sub{font-size:13px;color:var(--k-667085);margin-top:3px}
 .cf-head{margin-bottom:14px}
 .cf-layout{display:grid;gap:14px;grid-template-columns:1fr}
 @media(min-width:900px){.cf-layout{grid-template-columns:250px minmax(0,1fr)}}
 .cf-nav{display:flex;gap:6px;overflow-x:auto}
 @media(min-width:900px){.cf-nav{flex-direction:column;position:sticky;top:calc(var(--adm-top-h,0px) + 12px);align-self:start}}
-.cf-nav button{text-align:left;background:#fff;border:1px solid #dbe4ef;border-radius:12px;padding:10px 12px;cursor:pointer;font-family:inherit;display:grid;gap:2px;min-width:170px}
-.cf-nav button b{font-size:14px;color:#1f2937}.cf-nav button small{font-size:11.5px;color:#667085;line-height:1.3}
-.cf-nav button.on{border-color:#1c5799;background:#e8f1fb;box-shadow:inset 3px 0 0 #1c5799}
+.cf-nav button{text-align:left;background:var(--k-ffffff);border:1px solid var(--k-dbe4ef);border-radius:12px;padding:10px 12px;cursor:pointer;font-family:inherit;display:grid;gap:2px;min-width:170px}
+.cf-nav button b{font-size:14px;color:var(--k-1f2937)}.cf-nav button small{font-size:11.5px;color:var(--k-667085);line-height:1.3}
+.cf-nav button.on{border-color:var(--k-1c5799);background:var(--k-e8f1fb);box-shadow:inset 3px 0 0 var(--k-1c5799)}
 .cf-body{min-width:0}
-.cf-card{background:#fff;border:1px solid #dbe4ef;border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.cf-card{background:var(--k-ffffff);border:1px solid var(--k-dbe4ef);border-radius:14px;padding:16px 18px;margin-bottom:12px}
 .cf-card h2{font-size:16px;font-weight:800;margin-bottom:4px}
-.cf-hint{font-size:12.5px;color:#667085}
+.cf-hint{font-size:12.5px;color:var(--k-667085)}
 .cf-field{display:grid;gap:5px;margin-top:14px}
-.cf-field label{font-size:12px;font-weight:800;color:#344054;text-transform:uppercase;letter-spacing:.03em}
-.cf-field small{font-size:12px;color:#667085}.cf-field small.bad{color:#b42318;font-weight:700}
-.cf-in{width:100%;padding:10px 12px;border:1px solid #d0d5dd;border-radius:9px;font-size:14px;font-family:inherit;background:#fff;resize:vertical}
-.cf-in:focus{outline:2px solid #bcd2ea;border-color:#1c5799}
+.cf-field label{font-size:12px;font-weight:800;color:var(--k-344054);text-transform:uppercase;letter-spacing:.03em}
+.cf-field small{font-size:12px;color:var(--k-667085)}.cf-field small.bad{color:var(--k-b42318);font-weight:700}
+.cf-in{width:100%;padding:10px 12px;border:1px solid var(--k-d0d5dd);border-radius:9px;font-size:14px;font-family:inherit;background:var(--k-ffffff);resize:vertical}
+.cf-in:focus{outline:2px solid var(--k-bcd2ea);border-color:var(--k-1c5799)}
 .cf-two{display:grid;gap:0 12px;grid-template-columns:1fr}
 @media(min-width:640px){.cf-two{grid-template-columns:1fr 1fr}}
 .cf-seg{display:flex;gap:6px;flex-wrap:wrap}
-.cf-seg button{padding:9px 14px;border-radius:9px;border:1px solid #d0d5dd;background:#fff;font-weight:700;font-size:13.5px;cursor:pointer;font-family:inherit;color:#344054}
-.cf-seg button.on{background:#1c5799;border-color:#1c5799;color:#fff}
+.cf-seg button{padding:9px 14px;border-radius:9px;border:1px solid var(--k-d0d5dd);background:var(--k-ffffff);font-weight:700;font-size:13.5px;cursor:pointer;font-family:inherit;color:var(--k-344054)}
+.cf-seg button.on{background:var(--k-1c5799);border-color:var(--k-1c5799);color:var(--k-ffffff)}
 .cf-toggle{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;padding:12px 0 2px;cursor:pointer;font-family:inherit;margin-top:6px}
-.cf-toggle b{display:block;font-size:14px;color:#1f2937}.cf-toggle small{display:block;font-size:12px;color:#667085;margin-top:2px}
-.sw{flex:0 0 42px;height:24px;border-radius:99px;background:#d0d5dd;position:relative;transition:background .15s;margin-top:1px}
-.sw i{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
-.sw.on{background:#16a34a}.sw.on i{left:21px}
+.cf-toggle b{display:block;font-size:14px;color:var(--k-1f2937)}.cf-toggle small{display:block;font-size:12px;color:var(--k-667085);margin-top:2px}
+.sw{flex:0 0 42px;height:24px;border-radius:99px;background:var(--k-d0d5dd);position:relative;transition:background .15s;margin-top:1px}
+.sw i{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--k-ffffff);transition:left .15s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw.on{background:var(--k-16a34a)}.sw.on i{left:21px}
 .cf-num{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.cf-num button{width:38px;height:38px;border-radius:9px;border:1px solid #d0d5dd;background:#fff;font-size:18px;font-weight:700;cursor:pointer;color:#344054}
-.cf-num input{width:72px;height:38px;text-align:center;border:1px solid #d0d5dd;border-radius:9px;font-size:16px;font-weight:800;font-family:inherit}
-.cf-num span{font-size:13px;color:#475467;margin-left:4px}
-.cf-btn{padding:10px 16px;border-radius:9px;border:1px solid #d0d5dd;background:#fff;font-weight:700;font-size:13.5px;cursor:pointer;font-family:inherit;color:#344054}
-.cf-btn.pri{background:#16a34a;border-color:#16a34a;color:#fff}
+.cf-num button{width:38px;height:38px;border-radius:9px;border:1px solid var(--k-d0d5dd);background:var(--k-ffffff);font-size:18px;font-weight:700;cursor:pointer;color:var(--k-344054)}
+.cf-num input{width:72px;height:38px;text-align:center;border:1px solid var(--k-d0d5dd);border-radius:9px;font-size:16px;font-weight:800;font-family:inherit}
+.cf-num span{font-size:13px;color:var(--k-475467);margin-left:4px}
+.cf-btn{padding:10px 16px;border-radius:9px;border:1px solid var(--k-d0d5dd);background:var(--k-ffffff);font-weight:700;font-size:13.5px;cursor:pointer;font-family:inherit;color:var(--k-344054)}
+.cf-btn.pri{background:var(--k-16a34a);border-color:var(--k-16a34a);color:var(--k-ffffff)}
 .cf-btn:disabled{opacity:.6;cursor:default}
-.cf-test{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid #eef2f6}
+.cf-test{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--k-eef2f6)}
 .cf-ticket{display:grid;gap:0 14px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:1100px){.cf-ticket{grid-template-columns:minmax(0,1fr) 300px}.cf-ticket .cf-preview{grid-column:2;grid-row:1 / span 2;position:sticky;top:calc(var(--adm-top-h,0px) + 12px);align-self:start}}
 .cf-preview{margin-bottom:12px}
-.cf-paper{background:#fff;color:#000;font-family:"Courier New",ui-monospace,monospace;line-height:1.35;padding:14px 12px;border-radius:4px;box-shadow:0 6px 20px rgba(15,58,107,.15);margin:0 auto;overflow-wrap:anywhere}
-.cf-reset{background:none;border:0;color:#667085;font-size:12.5px;text-decoration:underline;cursor:pointer;font-family:inherit;padding:4px 0}
-.cf-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid #dbe4ef;box-shadow:0 -6px 20px rgba(15,58,107,.08);padding:10px max(16px,calc((100vw - 1180px)/2));display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.cf-bar .ok{color:#047857;font-weight:700;font-size:13.5px}.cf-bar .bad{color:#b42318;font-weight:700;font-size:13.5px}
-.cf-bar .pend{color:#b45309;font-weight:700;font-size:13.5px}
+.cf-paper{background:var(--k-ffffff);color:var(--k-000000);font-family:"Courier New",ui-monospace,monospace;line-height:1.35;padding:14px 12px;border-radius:4px;box-shadow:0 6px 20px rgba(0,0,0,.15);margin:0 auto;overflow-wrap:anywhere}
+.cf-reset{background:none;border:0;color:var(--k-667085);font-size:12.5px;text-decoration:underline;cursor:pointer;font-family:inherit;padding:4px 0}
+.cf-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--k-ffffff);border-top:1px solid var(--k-dbe4ef);box-shadow:0 -6px 20px rgba(0,0,0,.08);padding:10px max(16px,calc((100vw - 1180px)/2));display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cf-bar .ok{color:var(--k-047857);font-weight:700;font-size:13.5px}.cf-bar .bad{color:var(--k-b42318);font-weight:700;font-size:13.5px}
+.cf-bar .pend{color:var(--k-b45309);font-weight:700;font-size:13.5px}
 .cf-plan{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:14px}
-.cf-plan div{background:#f5f8fc;border:1px solid #e3ebf5;border-radius:10px;padding:10px 12px;display:grid;gap:2px}
-.cf-plan small{font-size:11.5px;color:#667085;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.cf-plan div{background:var(--k-f5f8fc);border:1px solid var(--k-e3ebf5);border-radius:10px;padding:10px 12px;display:grid;gap:2px}
+.cf-plan small{font-size:11.5px;color:var(--k-667085);font-weight:700;text-transform:uppercase;letter-spacing:.03em}
 .cf-plan b{font-size:17px}
 .cf-tbl{width:100%;border-collapse:collapse;font-size:13.5px}
-.cf-tbl th{text-align:left;font-size:11.5px;color:#667085;text-transform:uppercase;letter-spacing:.03em;padding:6px 8px;border-bottom:1px solid #e3ebf5;white-space:nowrap}
-.cf-tbl td{padding:8px;border-bottom:1px solid #f0f3f7;white-space:nowrap}
+.cf-tbl th{text-align:left;font-size:11.5px;color:var(--k-667085);text-transform:uppercase;letter-spacing:.03em;padding:6px 8px;border-bottom:1px solid var(--k-e3ebf5);white-space:nowrap}
+.cf-tbl td{padding:8px;border-bottom:1px solid var(--k-f0f3f7);white-space:nowrap}
 `;

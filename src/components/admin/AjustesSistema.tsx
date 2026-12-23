@@ -27,7 +27,7 @@ function useAjustes() {
 
 function Msg({ m }: { m: { ok: boolean; t: string } | null }) {
   if (!m) return null;
-  return <p style={{ marginTop: 10, fontSize: 13.5, fontWeight: 700, color: m.ok ? "#047857" : "#b42318" }}>{m.t}</p>;
+  return <p style={{ marginTop: 10, fontSize: 13.5, fontWeight: 700, color: m.ok ? "var(--k-047857)" : "var(--k-b42318)" }}>{m.t}</p>;
 }
 
 /** Clave secreta: muestra "cargada ••••abcd" y deja reemplazarla o borrarla */
@@ -39,7 +39,7 @@ function Secreto({ label, hint, actual, onSave }: { label: string; hint: React.R
     <div className="cf-field">
       <label>{label}</label>
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
-        <span style={{ fontSize: 13, fontWeight: 700, color: actual ? "#047857" : "#b45309" }}>{actual ? `Cargada (${actual})` : "Sin cargar"}</span>
+        <span style={{ fontSize: 13, fontWeight: 700, color: actual ? "var(--k-047857)" : "var(--k-b45309)" }}>{actual ? `Cargada (${actual})` : "Sin cargar"}</span>
         <input className="cf-in" style={{ flex: "1 1 220px" }} value={v} autoComplete="off" placeholder={actual ? "Pegá una clave nueva para reemplazarla" : "Pegá la clave"} onChange={(e) => setV(e.target.value)} />
         <button className="cf-btn pri" disabled={busy || !v.trim()} onClick={() => run(v.trim())}>Guardar</button>
         {actual && <button className="cf-btn" disabled={busy} onClick={() => confirm("¿Borrar esta clave?") && run(null)}>Borrar</button>}

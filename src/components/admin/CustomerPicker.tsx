@@ -9,7 +9,7 @@ import { fmtPhone } from "@/lib/phone";
 
 export type PickedCustomer = { id: number; name: string; phone: string | null; customer_type: "retail" | "wholesale" };
 
-const inp = { width: "100%", padding: "9px 11px", background: "#ffffff", border: "1px solid #e5e7eb", borderRadius: 8, color: "#1a1a1a", fontSize: 13, fontFamily: "inherit", outline: "none" } as const;
+const inp = { width: "100%", padding: "9px 11px", background: "var(--k-ffffff)", border: "1px solid var(--k-e5e7eb)", borderRadius: 8, color: "var(--k-1a1a1a)", fontSize: 13, fontFamily: "inherit", outline: "none" } as const;
 
 async function api(url: string, opts: RequestInit = {}) {
   const res = await fetch(url, { credentials: "include", ...opts, headers: { "Content-Type": "application/json" } });
@@ -76,19 +76,19 @@ export default function CustomerPicker({ value, onChange }: { value: PickedCusto
   // ── Cliente elegido ──
   if (value) {
     return (
-      <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 10px", borderRadius: 8, border: "1px solid rgba(0,180,216,.35)", background: "rgba(0,180,216,.06)" }}>
-        <div style={{ width: 28, height: 28, borderRadius: 7, background: "rgba(0,180,216,.15)", color: "#0891b2", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, fontWeight: 700, flexShrink: 0 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 10px", borderRadius: 8, border: "1px solid rgba(163,230,53,.35)", background: "rgba(163,230,53,.06)" }}>
+        <div style={{ width: 28, height: 28, borderRadius: 7, background: "rgba(163,230,53,.15)", color: "var(--k-0891b2)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, fontWeight: 700, flexShrink: 0 }}>
           {value.name.split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase()}
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontSize: 13, fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
             {value.name}
-            {value.customer_type === "wholesale" && <span style={{ marginLeft: 6, fontSize: 10, fontWeight: 700, color: "#4f46e5", background: "rgba(99,102,241,.1)", padding: "1px 6px", borderRadius: 5 }}>MAYORISTA</span>}
+            {value.customer_type === "wholesale" && <span style={{ marginLeft: 6, fontSize: 10, fontWeight: 700, color: "var(--k-4f46e5)", background: "rgba(99,102,241,.1)", padding: "1px 6px", borderRadius: 5 }}>MAYORISTA</span>}
           </div>
-          {value.phone && <div style={{ fontSize: 11, color: "#888" }}>{fmtPhone(value.phone)}</div>}
+          {value.phone && <div style={{ fontSize: 11, color: "var(--k-888888)" }}>{fmtPhone(value.phone)}</div>}
         </div>
         <button onClick={() => onChange(null)} title="Quitar cliente" aria-label="Quitar cliente"
-          style={{ width: 26, height: 26, borderRadius: 7, border: "1px solid #e5e7eb", background: "#fff", color: "#888", fontSize: 15, cursor: "pointer", flexShrink: 0, fontFamily: "inherit" }}>×</button>
+          style={{ width: 26, height: 26, borderRadius: 7, border: "1px solid var(--k-e5e7eb)", background: "var(--k-ffffff)", color: "var(--k-888888)", fontSize: 15, cursor: "pointer", flexShrink: 0, fontFamily: "inherit" }}>×</button>
       </div>
     );
   }
@@ -96,21 +96,21 @@ export default function CustomerPicker({ value, onChange }: { value: PickedCusto
   // ── Alta rápida ──
   if (creating) {
     return (
-      <div style={{ padding: 10, borderRadius: 8, border: "1px solid #e5e7eb", background: "#f8fafc", display: "grid", gap: 7 }}>
+      <div style={{ padding: 10, borderRadius: 8, border: "1px solid var(--k-e5e7eb)", background: "var(--k-f8fafc)", display: "grid", gap: 7 }}>
         <input value={nf.name} onChange={(e) => setNf({ ...nf, name: e.target.value })} placeholder="Nombre y apellido" autoFocus={!nf.name} style={inp} />
         <input value={nf.phone} onChange={(e) => setNf({ ...nf, phone: e.target.value })} placeholder="Teléfono (opcional)" inputMode="tel" autoFocus={!!nf.name}
           style={inp} />
         <input value={nf.address} onChange={(e) => setNf({ ...nf, address: e.target.value })} placeholder="Dirección (opcional)"
           onKeyDown={(e) => e.key === "Enter" && nf.name.trim() && create()} style={inp} />
-        <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, color: "#444", cursor: "pointer" }}>
-          <input type="checkbox" checked={nf.wholesale} onChange={(e) => setNf({ ...nf, wholesale: e.target.checked })} style={{ accentColor: "#00B4D8" }} />
+        <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, color: "var(--k-444444)", cursor: "pointer" }}>
+          <input type="checkbox" checked={nf.wholesale} onChange={(e) => setNf({ ...nf, wholesale: e.target.checked })} style={{ accentColor: "var(--k-00b4d8)" }} />
           Es mayorista
         </label>
-        {err && <div style={{ fontSize: 12, color: "#dc2626" }}>{err}</div>}
+        {err && <div style={{ fontSize: 12, color: "var(--k-dc2626)" }}>{err}</div>}
         <div style={{ display: "flex", gap: 6 }}>
-          <button onClick={() => setCreating(false)} style={{ flex: 1, padding: "7px", borderRadius: 7, border: "1px solid #e5e7eb", background: "#fff", fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", color: "#444" }}>Cancelar</button>
+          <button onClick={() => setCreating(false)} style={{ flex: 1, padding: "7px", borderRadius: 7, border: "1px solid var(--k-e5e7eb)", background: "var(--k-ffffff)", fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", color: "var(--k-444444)" }}>Cancelar</button>
           <button onClick={create} disabled={busy || !nf.name.trim()}
-            style={{ flex: 1, padding: "7px", borderRadius: 7, border: "1px solid #00B4D8", background: "#00B4D8", color: "#fff", fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", opacity: busy || !nf.name.trim() ? .6 : 1 }}>
+            style={{ flex: 1, padding: "7px", borderRadius: 7, border: "1px solid var(--k-00b4d8)", background: "var(--k-00b4d8)", color: "var(--k-ffffff)", fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", opacity: busy || !nf.name.trim() ? .6 : 1 }}>
             {busy ? "Guardando…" : "Guardar cliente"}
           </button>
         </div>
@@ -124,18 +124,18 @@ export default function CustomerPicker({ value, onChange }: { value: PickedCusto
       <input value={q} onChange={(e) => { setQ(e.target.value); setOpen(true); }} onFocus={() => setOpen(true)} onKeyDown={onKey}
         placeholder="Consumidor final · buscar cliente…" style={inp} />
       {open && q.trim() && (
-        <div style={{ position: "absolute", left: 0, right: 0, top: "calc(100% + 4px)", background: "#fff", border: "1px solid #e5e7eb", borderRadius: 9, boxShadow: "0 10px 24px rgba(0,0,0,.1)", zIndex: 50, overflow: "hidden" }}>
+        <div style={{ position: "absolute", left: 0, right: 0, top: "calc(100% + 4px)", background: "var(--k-ffffff)", border: "1px solid var(--k-e5e7eb)", borderRadius: 9, boxShadow: "0 10px 24px rgba(0,0,0,.1)", zIndex: 50, overflow: "hidden" }}>
           {res.map((c, i) => (
             <button key={c.id} onMouseDown={(e) => e.preventDefault()} onClick={() => pick(c)} onMouseEnter={() => setHi(i)}
-              style={{ display: "flex", justifyContent: "space-between", gap: 8, width: "100%", padding: "8px 11px", border: "none", borderBottom: "1px solid #f3f4f6", background: hi === i ? "rgba(0,180,216,.08)" : "#fff", textAlign: "left", cursor: "pointer", fontFamily: "inherit", fontSize: 13, color: "#1a1a1a" }}>
+              style={{ display: "flex", justifyContent: "space-between", gap: 8, width: "100%", padding: "8px 11px", border: "none", borderBottom: "1px solid var(--k-f3f4f6)", background: hi === i ? "rgba(163,230,53,.08)" : "var(--k-ffffff)", textAlign: "left", cursor: "pointer", fontFamily: "inherit", fontSize: 13, color: "var(--k-1a1a1a)" }}>
               <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontWeight: 600 }}>
-                {c.name}{c.customer_type === "wholesale" && <span style={{ color: "#4f46e5", fontWeight: 600, fontSize: 11 }}> · mayorista</span>}
+                {c.name}{c.customer_type === "wholesale" && <span style={{ color: "var(--k-4f46e5)", fontWeight: 600, fontSize: 11 }}> · mayorista</span>}
               </span>
-              <span style={{ color: "#888", fontSize: 12, flexShrink: 0 }}>{fmtPhone(c.phone)}</span>
+              <span style={{ color: "var(--k-888888)", fontSize: 12, flexShrink: 0 }}>{fmtPhone(c.phone)}</span>
             </button>
           ))}
           <button onMouseDown={(e) => e.preventDefault()} onClick={startCreate} onMouseEnter={() => setHi(res.length)}
-            style={{ display: "block", width: "100%", padding: "9px 11px", border: "none", background: hi === res.length ? "rgba(0,180,216,.08)" : "#fff", textAlign: "left", cursor: "pointer", fontFamily: "inherit", fontSize: 13, color: "#0891b2", fontWeight: 600 }}>
+            style={{ display: "block", width: "100%", padding: "9px 11px", border: "none", background: hi === res.length ? "rgba(163,230,53,.08)" : "var(--k-ffffff)", textAlign: "left", cursor: "pointer", fontFamily: "inherit", fontSize: 13, color: "var(--k-0891b2)", fontWeight: 600 }}>
             + Nuevo cliente “{q.trim()}”
           </button>
         </div>

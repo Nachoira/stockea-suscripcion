@@ -29,7 +29,7 @@ export default function PasswordInput({ style, className, ...rest }: Props) {
           position: "absolute", right: 4, top: "50%", transform: "translateY(-50%)",
           width: 36, height: 36, display: "flex", alignItems: "center", justifyContent: "center",
           background: "none", border: "none", borderRadius: 8, cursor: "pointer",
-          color: visible ? "#0891b2" : "#9ca3af", padding: 0,
+          color: visible ? "var(--k-0891b2)" : "var(--k-9ca3af)", padding: 0,
         }}
       >
         {visible ? (

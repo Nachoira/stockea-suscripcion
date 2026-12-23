@@ -19,20 +19,20 @@ const fmt = (n: number | string) => {
 
 const CSS = `
   .ac-top{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-  .ac-in{flex:1 1 260px;padding:11px 13px;border:1px solid #e5e7eb;border-radius:9px;font-size:15px;font-family:inherit;outline:none;background:#fff}
-  .ac-in:focus{border-color:#00B4D8;box-shadow:0 0 0 3px rgba(0,180,216,.12)}
-  .ac-sel{padding:10px 12px;border:1px solid #e5e7eb;border-radius:9px;font-size:14px;font-family:inherit;background:#fff}
-  .ac-list{background:#fff;border:1px solid #e5e7eb;border-radius:13px;overflow:hidden}
-  .ac-row{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:5px 14px;border-bottom:1px solid #f3f4f6}   /* compacta: entran más */
+  .ac-in{flex:1 1 260px;padding:11px 13px;border:1px solid var(--k-e5e7eb);border-radius:9px;font-size:15px;font-family:inherit;outline:none;background:var(--k-ffffff)}
+  .ac-in:focus{border-color:var(--k-00b4d8);box-shadow:0 0 0 3px rgba(163,230,53,.12)}
+  .ac-sel{padding:10px 12px;border:1px solid var(--k-e5e7eb);border-radius:9px;font-size:14px;font-family:inherit;background:var(--k-ffffff)}
+  .ac-list{background:var(--k-ffffff);border:1px solid var(--k-e5e7eb);border-radius:13px;overflow:hidden}
+  .ac-row{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:5px 14px;border-bottom:1px solid var(--k-f3f4f6)}   /* compacta: entran más */
   .ac-row:last-child{border-bottom:none}
-  .ac-img{width:36px;height:36px;border-radius:8px;object-fit:cover;background:#f3f4f6}
+  .ac-img{width:36px;height:36px;border-radius:8px;object-fit:cover;background:var(--k-f3f4f6)}
   .ac-name{font-size:13.5px;font-weight:600;line-height:1.25;overflow-wrap:break-word}   /* nombre completo, en varias líneas si hace falta */
-  .ac-sub{font-size:11.5px;color:#888;margin-top:1px}
+  .ac-sub{font-size:11.5px;color:var(--k-888888);margin-top:1px}
   .ac-right{text-align:right}
-  .ac-price{font-size:15px;font-weight:800;color:#0891b2;white-space:nowrap}
-  .ac-wh{font-size:11px;color:#7c3aed;font-weight:600;white-space:nowrap}
+  .ac-price{font-size:15px;font-weight:800;color:var(--k-0891b2);white-space:nowrap}
+  .ac-wh{font-size:11px;color:var(--k-7c3aed);font-weight:600;white-space:nowrap}
   .ac-stock{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;margin-left:6px}
-  .ac-empty{padding:30px;text-align:center;color:#999;font-size:13px}
+  .ac-empty{padding:30px;text-align:center;color:var(--k-999999);font-size:13px}
 `;
 
 export default function ArticulosConsulta({ onEdit }: { onEdit?: () => void }) {
@@ -92,10 +92,10 @@ export default function ArticulosConsulta({ onEdit }: { onEdit?: () => void }) {
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12, flexWrap: "wrap", marginBottom: 14 }}>
         <div>
           <h1 style={{ fontSize: 22, fontWeight: 700 }}>Artículos</h1>
-          <p style={{ fontSize: 13, color: "#888", marginTop: 2 }}>Consulta de precios y stock.{catalog != null && <> · <b style={{ color: "#344054" }}>{catalog.toLocaleString("es-AR")} artículos</b> en total</>}</p>
+          <p style={{ fontSize: 13, color: "var(--k-888888)", marginTop: 2 }}>Consulta de precios y stock.{catalog != null && <> · <b style={{ color: "var(--k-344054)" }}>{catalog.toLocaleString("es-AR")} artículos</b> en total</>}</p>
         </div>
         {onEdit && (
-          <button onClick={onEdit} style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "9px 14px", borderRadius: 9, border: "1px solid rgba(0,180,216,.4)", background: "rgba(0,180,216,.08)", color: "#0891b2", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>
+          <button onClick={onEdit} style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "9px 14px", borderRadius: 9, border: "1px solid rgba(163,230,53,.4)", background: "rgba(163,230,53,.08)", color: "var(--k-0891b2)", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 11h16v10H4z M8 11V7a4 4 0 0 1 8 0v4" /></svg>
             Modificar artículos
           </button>
@@ -107,21 +107,21 @@ export default function ArticulosConsulta({ onEdit }: { onEdit?: () => void }) {
           <option value="">Todas las categorías</option>
           {cats.map((c, i) => <option key={c} value={c}>{catLabel(i, c)}</option>)}
         </select>
-        <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13, color: "#444", cursor: "pointer" }}>
-          <input type="checkbox" checked={onlyStock} onChange={(e) => setOnlyStock(e.target.checked)} style={{ accentColor: "#00B4D8" }} />
+        <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13, color: "var(--k-444444)", cursor: "pointer" }}>
+          <input type="checkbox" checked={onlyStock} onChange={(e) => setOnlyStock(e.target.checked)} style={{ accentColor: "var(--k-00b4d8)" }} />
           Solo con stock
         </label>
       </div>
       {loaded && filtered && !searching && catalog != null && (
-        <p style={{ fontSize: 13, color: "#475467", margin: "-4px 0 8px" }}><b>{total.toLocaleString("es-AR")}</b> resultados de {catalog.toLocaleString("es-AR")}</p>
+        <p style={{ fontSize: 13, color: "var(--k-475467)", margin: "-4px 0 8px" }}><b>{total.toLocaleString("es-AR")}</b> resultados de {catalog.toLocaleString("es-AR")}</p>
       )}
-      {err && <div className="ac-empty" style={{ color: "#ef4444" }}>{err}</div>}
+      {err && <div className="ac-empty" style={{ color: "var(--k-ef4444)" }}>{err}</div>}
       <div className="ac-list">
         {!loaded && !err && <div className="ac-empty">Cargando…</div>}
         {loaded && !searching && list.length === 0 && <div className="ac-empty">No hay artículos con esa búsqueda.</div>}
         {list.map((p) => {
           const st = p.stock_quantity;
-          const col = st <= 0 ? ["#b42318", "#fee4e2"] : st <= lowMax ? ["#b45309", "#fff4e5"] : ["#047857", "rgba(16,185,129,.12)"];
+          const col = st <= 0 ? ["var(--k-b42318)", "var(--k-fee4e2)"] : st <= lowMax ? ["var(--k-b45309)", "var(--k-fff4e5)"] : ["var(--k-047857)", "rgba(16,185,129,.12)"];
           return (
             <div key={p.id} className="ac-row">
               {p.image_url ? <img src={p.image_url} alt="" className="ac-img" loading="lazy" decoding="async" /> : <div className="ac-img" />}
@@ -130,7 +130,7 @@ export default function ArticulosConsulta({ onEdit }: { onEdit?: () => void }) {
                 <div className="ac-sub">
                   #{p.id}{p.sku ? ` · ${p.sku}` : ""} · {p.category_name}
                   <span className="ac-stock" style={{ color: col[0], background: col[1] }}>{st <= 0 ? "Sin stock" : `Stock ${st}`}</span>
-                  {!p.available && <span className="ac-stock" style={{ color: "#666", background: "#f3f4f6" }}>Agotado</span>}
+                  {!p.available && <span className="ac-stock" style={{ color: "var(--k-666666)", background: "var(--k-f3f4f6)" }}>Agotado</span>}
                 </div>
               </div>
               <div className="ac-right">
@@ -143,10 +143,10 @@ export default function ArticulosConsulta({ onEdit }: { onEdit?: () => void }) {
       </div>
       {loaded && total > 0 && (
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8, marginTop: 10 }}>
-          <span style={{ fontSize: 12, color: "#888" }}>Mostrando {list.length} de {total}</span>
+          <span style={{ fontSize: 12, color: "var(--k-888888)" }}>Mostrando {list.length} de {total}</span>
           {list.length < total && (
             <button onClick={() => load(list.length)} disabled={loading}
-              style={{ width: "100%", padding: 11, borderRadius: 10, border: "1px dashed #a5f3fc", background: "#f0fdff", color: "#0e7490", fontSize: 13, fontWeight: 600, cursor: loading ? "default" : "pointer", fontFamily: "inherit", opacity: loading ? 0.6 : 1 }}>
+              style={{ width: "100%", padding: 11, borderRadius: 10, border: "1px dashed var(--k-a5f3fc)", background: "var(--k-f0fdff)", color: "var(--k-0e7490)", fontSize: 13, fontWeight: 600, cursor: loading ? "default" : "pointer", fontFamily: "inherit", opacity: loading ? 0.6 : 1 }}>
               {loading ? "Cargando…" : `Mostrar ${Math.min(PAGE, total - list.length)} más`}
             </button>
           )}

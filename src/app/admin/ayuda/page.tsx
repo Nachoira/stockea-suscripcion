@@ -13,19 +13,19 @@ type Seccion = { id: string; titulo: string; href?: string; color: string; intro
 
 const GUIA: Seccion[] = [
   {
-    id: "inicio", titulo: "Primeros pasos", color: "#0891b2",
+    id: "inicio", titulo: "Primeros pasos", color: "var(--k-0891b2)",
     intro: "Cómo está organizado el sistema y cómo funcionan los accesos.",
     temas: [
       { q: "¿Cómo me muevo por el sistema?", pasos: [
-        "Arriba está el menú con todas las secciones. En el celular se desliza de costado.",
+        "A la izquierda está el menú con todas las secciones. En el celular se abre con el botón ☰ de arriba a la izquierda.",
         "En la pantalla de inicio (la casita) cada sección tiene un número: tocando ese número en el teclado entrás directo (1 = Ventas, 2 = Caja, etc.).",
-        "Algunas secciones tienen pestañas debajo del menú (por ejemplo Artículos → Sin foto, o Proveedores → Pedidos a proveedores).",
+        "Algunas secciones tienen pestañas arriba del contenido (por ejemplo Artículos → Sin foto, o Proveedores → Pedidos a proveedores).",
       ]},
       { q: "¿Qué significan los candados?", pasos: [
         "Sin candado: cualquier usuario puede entrar (Ventas, Clientes, Proveedores).",
         "Candado + \"Administrador\": pide usuario y contraseña de administrador (Compras y modificar Artículos).",
         "En Caja, Contabilidad y Usuarios pide la clave principal (la del dueño).",
-        "Queda abierto en todas las secciones hasta que toques \"Bloquear\" arriba a la derecha (o \"Salir\").",
+        "Queda abierto en todas las secciones hasta que toques \"Bloquear\" abajo en el menú (o \"Salir\").",
       ]},
       { q: "Los números de colores en el menú", pasos: [
         "Avisan cosas pendientes: artículos para reponer, artículos sin foto.",
@@ -34,7 +34,7 @@ const GUIA: Seccion[] = [
     ],
   },
   {
-    id: "ventas", titulo: "Ventas", href: "/admin/ventas", color: "#0891b2",
+    id: "ventas", titulo: "Ventas", href: "/admin/ventas", color: "var(--k-0891b2)",
     intro: "Vender en el mostrador, cobrar y mandar el ticket.",
     temas: [
       { q: "Hacer una venta", pasos: [
@@ -62,7 +62,7 @@ const GUIA: Seccion[] = [
     ],
   },
   {
-    id: "caja", titulo: "Caja", href: "/admin/caja", color: "#059669", acceso: "Administrador",
+    id: "caja", titulo: "Caja", href: "/admin/caja", color: "var(--k-059669)", acceso: "Administrador",
     intro: "Abrir y cerrar la caja, ver el resumen del día y registrar ingresos o retiros.",
     temas: [
       { q: "Abrir la caja", pasos: [
@@ -81,7 +81,7 @@ const GUIA: Seccion[] = [
     ],
   },
   {
-    id: "articulos", titulo: "Artículos", href: "/admin/articulos", color: "#d97706", acceso: "Modificar: Administrador",
+    id: "articulos", titulo: "Artículos", href: "/admin/articulos", color: "var(--k-d97706)", acceso: "Modificar: Administrador",
     intro: "Precios, stock y fotos de tus artículos.",
     temas: [
       { q: "Consultar precios y stock", pasos: [
@@ -114,7 +114,7 @@ const GUIA: Seccion[] = [
     ],
   },
   {
-    id: "clientes", titulo: "Clientes", href: "/admin/clientes", color: "#7c3aed",
+    id: "clientes", titulo: "Clientes", href: "/admin/clientes", color: "var(--k-7c3aed)",
     intro: "Fichas de clientes con su historial de compras.",
     temas: [
       { q: "Buscar y ver un cliente", pasos: [
@@ -128,7 +128,7 @@ const GUIA: Seccion[] = [
     ],
   },
   {
-    id: "proveedores", titulo: "Proveedores", href: "/admin/proveedores", color: "#4f46e5",
+    id: "proveedores", titulo: "Proveedores", href: "/admin/proveedores", color: "var(--k-4f46e5)",
     intro: "Contactos de proveedores y pedidos de reposición al grupo de WhatsApp.",
     temas: [
       { q: "Armar un pedido de reposición", pasos: [
@@ -145,7 +145,7 @@ const GUIA: Seccion[] = [
     ],
   },
   {
-    id: "compras", titulo: "Compras", href: "/admin/compras", color: "#0d9488", acceso: "Administrador",
+    id: "compras", titulo: "Compras", href: "/admin/compras", color: "var(--k-0d9488)", acceso: "Administrador",
     intro: "Cargar facturas de proveedores con una foto y actualizar stock y precios.",
     temas: [
       { q: "Cargar una factura por foto", pasos: [
@@ -161,7 +161,7 @@ const GUIA: Seccion[] = [
     ],
   },
   {
-    id: "contabilidad", titulo: "Contabilidad", href: "/admin/contabilidad", color: "#db2777", acceso: "Administrador",
+    id: "contabilidad", titulo: "Contabilidad", href: "/admin/contabilidad", color: "var(--k-db2777)", acceso: "Administrador",
     intro: "Ganancias, gastos, capital en mercadería y cierres de caja.",
     temas: [
       { q: "¿Qué muestra?", pasos: [
@@ -179,7 +179,7 @@ const GUIA: Seccion[] = [
     ],
   },
   {
-    id: "usuarios", titulo: "Usuarios", href: "/admin/usuarios", color: "#475569", acceso: "Administrador",
+    id: "usuarios", titulo: "Usuarios", href: "/admin/usuarios", color: "var(--k-475569)", acceso: "Administrador",
     intro: "Quién puede usar el sistema y con qué permisos.",
     temas: [
       { q: "Crear un usuario", pasos: [
@@ -190,7 +190,7 @@ const GUIA: Seccion[] = [
     ],
   },
   {
-    id: "configuracion", titulo: "Configuración", href: "/admin/configuracion", color: "#334155", acceso: "Administrador",
+    id: "configuracion", titulo: "Configuración", href: "/admin/configuracion", color: "var(--k-334155)", acceso: "Administrador",
     intro: "Ajustes del negocio (solo con la clave del dueño). Valen para todas las compus y celulares.",
     temas: [
       { q: "Impresora y ticket", pasos: [
@@ -205,7 +205,7 @@ const GUIA: Seccion[] = [
         "Con cuántas unidades un artículo aparece en Pedidos a proveedores, hasta cuánto es \"Stock bajo\" y cuánto se pide por defecto.",
       ]},
       { q: "Apariencia", pasos: [
-        "Tamaño de letra de todo el sistema y renglones alternados (blanco y celeste) en los listados.",
+        "Tamaño de letra de todo el sistema y renglones alternados (un renglón más claro y otro más oscuro) en los listados.",
       ]},
     ],
   },
@@ -274,8 +274,8 @@ export default function AyudaPage() {
               <i />{s.titulo}
             </a>
           ))}
-          <a href="#atajos" style={{ ["--c" as string]: "#334155" } as React.CSSProperties}><i />Atajos</a>
-          <a href="#faq" style={{ ["--c" as string]: "#334155" } as React.CSSProperties}><i />Preguntas frecuentes</a>
+          <a href="#atajos" style={{ ["--c" as string]: "var(--k-334155)" } as React.CSSProperties}><i />Atajos</a>
+          <a href="#faq" style={{ ["--c" as string]: "var(--k-334155)" } as React.CSSProperties}><i />Preguntas frecuentes</a>
         </nav>
       )}
 
@@ -342,46 +342,46 @@ export default function AyudaPage() {
 }
 
 const CSS = `
-.ay{color:#1a1a1a;max-width:1180px;margin:0 auto}
+.ay{color:var(--k-1a1a1a);max-width:1180px;margin:0 auto}
 .ay-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .ay-head h1{font-size:22px;font-weight:700;margin:0}
-.ay-head p{font-size:13px;color:#6b7280;margin-top:2px}
-.ay-wa{padding:10px 16px;border-radius:10px;background:#22c55e;color:#fff;font-size:13px;font-weight:700;text-decoration:none}
-.ay-search{width:100%;box-sizing:border-box;padding:13px 16px;border:1px solid #e5e7eb;border-radius:12px;font-size:15px;font-family:inherit;outline:none;background:#fff;color:#1a1a1a;margin-bottom:12px}
-.ay-search:focus{border-color:#67e8f9;box-shadow:0 0 0 3px rgba(8,145,178,.12)}
+.ay-head p{font-size:13px;color:var(--k-6b7280);margin-top:2px}
+.ay-wa{padding:10px 16px;border-radius:10px;background:var(--k-22c55e);color:var(--k-ffffff);font-size:13px;font-weight:700;text-decoration:none}
+.ay-search{width:100%;box-sizing:border-box;padding:13px 16px;border:1px solid var(--k-e5e7eb);border-radius:12px;font-size:15px;font-family:inherit;outline:none;background:var(--k-ffffff);color:var(--k-1a1a1a);margin-bottom:12px}
+.ay-search:focus{border-color:var(--k-67e8f9);box-shadow:0 0 0 3px rgba(8,145,178,.12)}
 .ay-index{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
-.ay-index a{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:#fff;border:1px solid #e5e7eb;color:#374151;font-size:12.5px;font-weight:600;text-decoration:none}
+.ay-index a{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:var(--k-ffffff);border:1px solid var(--k-e5e7eb);color:var(--k-374151);font-size:12.5px;font-weight:600;text-decoration:none}
 .ay-index a:hover{border-color:var(--c)}
 .ay-index i{width:8px;height:8px;border-radius:50%;background:var(--c)}
-.ay-empty{color:#6b7280;font-size:14px;padding:20px 0}
+.ay-empty{color:var(--k-6b7280);font-size:14px;padding:20px 0}
 .ay-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
 .ay-main{display:grid;gap:12px}
-.ay-sec{background:#fff;border:1px solid #e5e7eb;border-left:4px solid var(--c);border-radius:14px;padding:14px 16px;scroll-margin-top:120px}
+.ay-sec{background:var(--k-ffffff);border:1px solid var(--k-e5e7eb);border-left:4px solid var(--c);border-radius:14px;padding:14px 16px;scroll-margin-top:120px}
 .ay-sec-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:8px}
 .ay-sec-h h2{font-size:17px;font-weight:700;margin:0}
-.ay-sec-h p{font-size:12.5px;color:#6b7280;margin-top:2px}
+.ay-sec-h p{font-size:12.5px;color:var(--k-6b7280);margin-top:2px}
 .ay-sec-r{display:flex;gap:6px;align-items:center;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
-.ay-lock{font-size:11px;font-weight:600;color:#6b7280;background:#f3f4f6;padding:3px 8px;border-radius:999px;white-space:nowrap}
-.ay-go{font-size:12px;font-weight:700;color:var(--c);text-decoration:none;padding:4px 10px;border-radius:8px;border:1px solid #e5e7eb;white-space:nowrap}
+.ay-lock{font-size:11px;font-weight:600;color:var(--k-6b7280);background:var(--k-f3f4f6);padding:3px 8px;border-radius:999px;white-space:nowrap}
+.ay-go{font-size:12px;font-weight:700;color:var(--c);text-decoration:none;padding:4px 10px;border-radius:8px;border:1px solid var(--k-e5e7eb);white-space:nowrap}
 .ay-go:hover{border-color:var(--c)}
-.ay-t{border-top:1px solid #f1f3f5}
-.ay-t button{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 2px;cursor:pointer;font-size:14px;font-weight:600;color:#1f2937}
+.ay-t{border-top:1px solid var(--k-f1f3f5)}
+.ay-t button{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 2px;cursor:pointer;font-size:14px;font-weight:600;color:var(--k-1f2937)}
 .ay-t button:hover span{color:var(--c)}
-.ay-t em{font-style:normal;font-size:18px;color:#9ca3af;width:20px;text-align:center}
+.ay-t em{font-style:normal;font-size:18px;color:var(--k-9ca3af);width:20px;text-align:center}
 .ay-body{padding:0 2px 12px}
 .ay-body ol{margin:0;padding-left:20px;display:grid;gap:6px}
-.ay-body li{font-size:13.5px;line-height:1.5;color:#374151}
+.ay-body li{font-size:13.5px;line-height:1.5;color:var(--k-374151)}
 .ay-body li::marker{color:var(--c);font-weight:700}
-.ay-nota{margin-top:10px;font-size:12.5px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;padding:8px 10px;border-radius:9px}
+.ay-nota{margin-top:10px;font-size:12.5px;background:var(--k-fffbeb);border:1px solid var(--k-fde68a);color:var(--k-92400e);padding:8px 10px;border-radius:9px}
 .ay-side{display:grid;gap:12px;position:sticky;top:120px}
-.ay-card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px 16px;scroll-margin-top:120px}
+.ay-card{background:var(--k-ffffff);border:1px solid var(--k-e5e7eb);border-radius:14px;padding:14px 16px;scroll-margin-top:120px}
 .ay-card h3{font-size:15px;font-weight:700;margin:0 0 8px}
-.ay-kb{display:flex;flex-direction:column;gap:3px;padding:8px 0;border-top:1px solid #f1f3f5}
-.ay-kb kbd{align-self:flex-start;font:700 11.5px/1 ui-monospace,monospace;background:#f3f4f6;border:1px solid #e5e7eb;border-bottom-width:2px;padding:4px 7px;border-radius:6px;color:#1f2937}
-.ay-kb span{font-size:12.5px;color:#4b5563}
-.ay-card details{border-top:1px solid #f1f3f5;padding:9px 0}
-.ay-card summary{cursor:pointer;font-size:13.5px;font-weight:600;color:#1f2937}
-.ay-card details p{font-size:13px;color:#4b5563;line-height:1.5;margin-top:6px}
+.ay-kb{display:flex;flex-direction:column;gap:3px;padding:8px 0;border-top:1px solid var(--k-f1f3f5)}
+.ay-kb kbd{align-self:flex-start;font:700 11.5px/1 ui-monospace,monospace;background:var(--k-f3f4f6);border:1px solid var(--k-e5e7eb);border-bottom-width:2px;padding:4px 7px;border-radius:6px;color:var(--k-1f2937)}
+.ay-kb span{font-size:12.5px;color:var(--k-4b5563)}
+.ay-card details{border-top:1px solid var(--k-f1f3f5);padding:9px 0}
+.ay-card summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--k-1f2937)}
+.ay-card details p{font-size:13px;color:var(--k-4b5563);line-height:1.5;margin-top:6px}
 @media(max-width:900px){
   .ay-grid{grid-template-columns:minmax(0,1fr)}
   .ay-side{position:static}

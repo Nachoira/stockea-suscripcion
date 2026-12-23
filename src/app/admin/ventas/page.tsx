@@ -59,12 +59,12 @@ function Ventas() {
   const changed = () => { setRefreshKey((k) => k + 1); window.dispatchEvent(new Event("admin:refresh-badges")); };
 
   if (session === undefined) {
-    if (!loadErr) return <p style={{ color: "#666", padding: 20 }}>Cargando…</p>;
+    if (!loadErr) return <p style={{ color: "var(--k-666666)", padding: 20 }}>Cargando…</p>;
     return (
       <div style={{ ...card, maxWidth: 440, margin: "30px auto", textAlign: "center", padding: 28 }}>
         <h2 style={{ fontSize: 18, fontWeight: 700 }}>No se pudo revisar la caja</h2>
-        <p style={{ fontSize: 13, color: "#666", marginTop: 6 }}>{loadErr}. Revisá la conexión a internet y probá de nuevo.</p>
-        <button onClick={load} style={{ marginTop: 14, padding: "9px 16px", borderRadius: 8, border: "1px solid #00B4D8", background: "#00B4D8", color: "#fff", fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>Reintentar</button>
+        <p style={{ fontSize: 13, color: "var(--k-666666)", marginTop: 6 }}>{loadErr}. Revisá la conexión a internet y probá de nuevo.</p>
+        <button onClick={load} style={{ marginTop: 14, padding: "9px 16px", borderRadius: 8, border: "1px solid var(--k-00b4d8)", background: "var(--k-00b4d8)", color: "var(--k-ffffff)", fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>Reintentar</button>
       </div>
     );
   }
@@ -73,12 +73,12 @@ function Ventas() {
     return (
       <div style={{ ...card, maxWidth: 440, margin: "30px auto", textAlign: "center", padding: 28 }}>
         <h2 style={{ fontSize: 18, fontWeight: 700 }}>La caja está cerrada</h2>
-        <p style={{ fontSize: 13, color: "#666", marginTop: 6 }}>Para vender, primero el dueño tiene que abrir la caja. Cuando la abran (desde cualquier compu o celular) esta pantalla se actualiza sola.</p>
+        <p style={{ fontSize: 13, color: "var(--k-666666)", marginTop: 6 }}>Para vender, primero el dueño tiene que abrir la caja. Cuando la abran (desde cualquier compu o celular) esta pantalla se actualiza sola.</p>
         <div style={{ display: "flex", gap: 8, justifyContent: "center", marginTop: 14 }}>
-          <Link href="/admin/caja" style={{ padding: "9px 16px", borderRadius: 8, border: "1px solid #00B4D8", background: "#00B4D8", color: "#fff", fontWeight: 700, textDecoration: "none", fontSize: 14 }}>
+          <Link href="/admin/caja" style={{ padding: "9px 16px", borderRadius: 8, border: "1px solid var(--k-00b4d8)", background: "var(--k-00b4d8)", color: "var(--k-ffffff)", fontWeight: 700, textDecoration: "none", fontSize: 14 }}>
             Abrir caja
           </Link>
-          <button onClick={load} style={{ padding: "9px 16px", borderRadius: 8, border: "1px solid #e5e7eb", background: "#fff", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+          <button onClick={load} style={{ padding: "9px 16px", borderRadius: 8, border: "1px solid var(--k-e5e7eb)", background: "var(--k-ffffff)", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
             Volver a revisar
           </button>
         </div>
@@ -115,7 +115,7 @@ function Ventas() {
         {/* Últimas 5 ventas, al lado del carrito (solo en la compu) */}
         {view === "venta" && <UltimasVentas refreshKey={refreshKey} onVerTodas={() => setView("ventas")} />}
 
-        <Link href="/admin/caja" className="side-note" style={{ color: "#0891b2", fontWeight: 600, textDecoration: "none" }}>Totales y cierre en Caja →</Link>
+        <Link href="/admin/caja" className="side-note" style={{ color: "var(--k-0891b2)", fontWeight: 600, textDecoration: "none" }}>Totales y cierre en Caja →</Link>
       </aside>
 
       <section className="caja-main">

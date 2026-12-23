@@ -2,7 +2,8 @@
 // ═══════════════════════════════════════════════════════════════════
 // LAYOUT DEL PANEL
 // • Inicio (/admin): solo los botones de las secciones, nada más.
-// • Arriba, fijo: marca · secciones con ícono · usuario y Salir.
+// • Menú lateral fijo (en el celular se abre con ☰): marca · secciones · usuario, Ayuda y Salir.
+// • Tema oscuro: los colores salen de src/app/tema-oscuro.css (variables --k-…).
 // • Caja, Contabilidad, Tienda web, Compras y Usuarios piden usuario y contraseña
 //   de un ADMINISTRADOR para entrar (aunque la compu ya tenga sesión). Al salir de
 //   esas secciones se vuelve a bloquear solo. Lo controla también el servidor.
@@ -34,104 +35,111 @@ const SUBNAV: Record<string, { href: string; label: string; badge?: (b: Badges) 
 };
 
 const BASE_CSS = `
-  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
   *{box-sizing:border-box;margin:0;padding:0}
   /* globals.css pone overflow-x:hidden en html/body y eso rompe la barra fija; clip corta igual sin romperla */
-  html,body{overflow-x:clip !important}
-  ::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track{background:#f3f4f6}::-webkit-scrollbar-thumb{background:#d1d5db;border-radius:4px}
-  .adm{min-height:100vh;background:#f2f4f7;color:#1a1a1a;font-family:'DM Sans',system-ui,sans-serif;font-variant-numeric:tabular-nums}
-  .adm-wrap{max-width:1340px;margin:0 auto;padding:0 16px}
+  html,body{overflow-x:clip !important;background:#0b0e12}
+  :root{--side:240px;--bg:#0b0e12;--panel:#0f1318;--line:#232831;--txt:#e6e9ee;--mut:#8b93a1;--lime:#a3e635;--lime-2:#bef264}
+  ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{background:#2a3038;border-radius:8px;border:2px solid #0b0e12}::-webkit-scrollbar-thumb:hover{background:#3a414c}
+  ::selection{background:rgba(163,230,53,.3)}
+  .adm{min-height:100vh;background:var(--bg);color:var(--txt);font-family:'DM Sans',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+  .adm a{color:inherit}
+  .adm input,.adm select,.adm textarea{color-scheme:dark}
+  .adm input:not([style*="color"]),.adm select:not([style*="color"]),.adm textarea:not([style*="color"]){color:inherit}
+  .adm h1,.adm h2{font-family:'Space Grotesk','DM Sans',system-ui,sans-serif;letter-spacing:-.01em}
+  .adm-wrap{max-width:1400px;margin:0 auto;padding:0 16px}
 
-  .adm-top{position:sticky;top:0;z-index:60;box-shadow:0 2px 8px rgba(0,0,0,.05)}
-  .adm-head{background:#fff;border-bottom:1px solid #eef0f3}
-  .adm-head .adm-wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;height:58px}
-  .adm-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;min-width:0}
-  .adm-logo{width:32px;height:32px;border-radius:9px;background:rgba(0,180,216,.1);border:1px solid rgba(0,180,216,.3);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#00B4D8;flex-shrink:0}
-  .adm-sub{font-size:12px;color:#9ca3af;font-weight:500}
-  .adm-user{display:flex;align-items:center;gap:10px;flex-shrink:0}
-  .adm-who{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15}
-  .adm-who b{font-size:13px;font-weight:700}
-  .adm-role{font-size:11px;font-weight:700;color:#6b7280}
-  .adm-role.admin{color:#0891b2}
-  .adm-out{padding:7px 14px;border-radius:8px;background:#f3f4f6;border:1px solid #e5e7eb;color:#444;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
-  .adm-out:hover{background:#e9ebee}
-  .adm-help{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;border:1px solid #e5e7eb;background:#fff;color:#0e7490;font-size:13px;font-weight:600;text-decoration:none}
-  .adm-help:hover,.adm-help.on{background:#ecfeff;border-color:#a5f3fc}
-  @media(max-width:700px){.adm-help .txt{display:none}.adm-help{padding:7px 9px}}
+  /* ── Menú lateral ── */
+  .adm-side{position:fixed;inset:0 auto 0 0;width:var(--side);background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:80}
+  .adm-brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit;padding:18px 18px 16px;min-width:0}
+  .adm-logo{width:36px;height:36px;border-radius:11px;background:var(--lime);color:#0b0e12;display:flex;align-items:center;justify-content:center;font:700 18px 'Space Grotesk',sans-serif;flex-shrink:0;box-shadow:0 6px 18px -6px rgba(163,230,53,.55)}
+  .adm-brand-txt{min-width:0}
+  .adm-brand-name{font:700 17px 'Space Grotesk',sans-serif;line-height:1.1;color:#fff}
+  .adm-brand-name span{color:var(--lime)}
+  .adm-sub{font-size:12px;color:var(--mut);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+  .adm-menu{flex:1;overflow-y:auto;padding:6px 10px 10px;display:flex;flex-direction:column;gap:2px}
+  .adm-menu-t{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#5d6573;padding:12px 10px 6px}
+  .adm-tab{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:10px;color:#b3bac5;font-size:14px;font-weight:500;text-decoration:none;position:relative;transition:background .12s,color .12s}
+  .adm-tab .ico{color:#6f7886;display:flex;transition:color .12s}
+  .adm-tab:hover{background:#171c22;color:#fff}
+  .adm-tab:hover .ico{color:#c4cad3}
+  .adm-tab.active{background:rgba(163,230,53,.1);color:#fff;font-weight:700}
+  .adm-tab.active .ico{color:var(--lime)}
+  .adm-tab.active::before{content:"";position:absolute;left:-10px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--lime)}
+  .adm-tab .lbl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .adm-tab.soon{color:#5d6573}
+  .adm-lock{display:flex;color:#4b525e}
+  .adm-badge{border-radius:20px;padding:1px 7px;font-size:10.5px;font-weight:800;line-height:16px;background:#f59e0b;color:#0b0e12}
+  .adm-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px rgba(163,230,53,.18)}
 
-  /* ── Barra de secciones ── */
-  .adm-nav{background:#fff;border-bottom:1px solid #e5e7eb}
-  .adm-tabs{display:flex;align-items:stretch;overflow-x:auto;scrollbar-width:none;gap:2px}
-  .adm-tabs::-webkit-scrollbar{display:none}
-  .adm-tab{padding:11px 12px 9px;border-bottom:2px solid transparent;color:#555;font-size:14px;font-weight:500;white-space:nowrap;display:flex;align-items:center;gap:7px;text-decoration:none;transition:color .15s,border-color .15s}
-  .adm-tab:hover{color:#1a1a1a}
-  .adm-tab .ico{color:#9ca3af;display:flex}
-  .adm-tab.active{color:#0e7490;border-bottom-color:#00B4D8;font-weight:700}
-  .adm-tab.active .ico{color:#00B4D8}
-  .adm-tab.soon{color:#a3a9b3}
-  .adm-home{padding:11px 10px 9px}
+  .adm-foot{border-top:1px solid var(--line);padding:12px;display:grid;gap:8px}
+  .adm-mode{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 11px;border-radius:10px;background:rgba(163,230,53,.08);border:1px solid rgba(163,230,53,.28);color:var(--lime-2);font-size:12px;font-weight:700}
+  .adm-mode .txt{flex:1}
+  .adm-mode button{border:none;background:var(--lime);color:#0b0e12;border-radius:7px;padding:4px 10px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit}
+  .adm-me{display:flex;align-items:center;gap:10px;padding:6px 4px}
+  .adm-av{width:34px;height:34px;border-radius:50%;background:#1f252d;border:1px solid #2c333d;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:var(--lime-2);flex-shrink:0}
+  .adm-who{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+  .adm-who b{font-size:13.5px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .adm-role{font-size:11.5px;font-weight:600;color:var(--mut)}
+  .adm-acts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .adm-help,.adm-out{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:#141920;color:#c4cad3;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;font-family:inherit}
+  .adm-help:hover,.adm-help.on,.adm-out:hover{background:#1b2129;color:#fff;border-color:#323945}
 
-  .adm-subnav{background:#fafbfc;border-bottom:1px solid #eef0f3}
-  .adm-subnav .adm-wrap{display:flex;gap:6px;padding-top:7px;padding-bottom:7px;overflow-x:auto}
-  .adm-sub-tab{padding:6px 12px;border-radius:8px;font-size:13px;font-weight:600;color:#666;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:6px}
-  .adm-sub-tab:hover{background:#f0f2f5}
-  .adm-sub-tab.active{background:rgba(0,180,216,.1);color:#0891b2}
-
-  .adm-lock{display:flex;color:#b0b6c0;margin-left:-2px}
-  .adm-mode{display:flex;align-items:center;gap:8px;padding:5px 6px 5px 11px;border-radius:999px;background:rgba(0,180,216,.1);border:1px solid rgba(0,180,216,.35);color:#0e7490;font-size:12px;font-weight:700;white-space:nowrap}
-  .adm-mode button{border:none;background:#fff;color:#0e7490;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
-  .adm-mode button:hover{background:#ecfeff}
-  @media(max-width:640px){ .adm-mode .txt{display:none} }
-  .adm-badge{border-radius:20px;padding:1px 7px;font-size:10px;font-weight:700;line-height:16px;background:#f59e0b;color:#fff}
-  .adm-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.18)}
-
-  .adm-main{padding-top:16px;padding-bottom:48px}
+  /* ── Contenido ── */
+  .adm-body{margin-left:var(--side);min-width:0}
+  .adm-top{position:sticky;top:0;z-index:60}
+  .adm-mbar{display:none}
+  .adm-subnav{background:rgba(11,14,18,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .adm-subnav .adm-wrap{display:flex;gap:6px;padding-top:9px;padding-bottom:9px;overflow-x:auto}
+  .adm-sub-tab{padding:7px 13px;border-radius:9px;font-size:13px;font-weight:600;color:var(--mut);text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:6px;border:1px solid transparent}
+  .adm-sub-tab:hover{background:#151a20;color:#fff}
+  .adm-sub-tab.active{background:rgba(163,230,53,.1);border-color:rgba(163,230,53,.3);color:var(--lime-2)}
+  .adm-main{padding-top:22px;padding-bottom:60px}
   .adm-main .admin-inner,.adm-main .caja{max-width:none}
+  .adm-scrim{display:none}
+  @media(min-width:768px){ .adm-wrap{padding:0 28px} .adm-main{padding-top:28px} }
 
-  @media(min-width:768px){
-    .adm-wrap{padding:0 28px}
-    .adm-head .adm-wrap{height:62px}
-    .adm-main{padding-top:24px;padding-bottom:60px}
+  /* ── Menú angosto (solo íconos) en Ventas con pantallas medianas: más lugar para la venta ── */
+  @media(min-width:900px) and (max-width:1499px){
+    .adm.compact{--side:74px}
+    .adm.compact .adm-brand{justify-content:center;padding:16px 0 14px}
+    .adm.compact .adm-brand-txt,.adm.compact .adm-tab .lbl,.adm.compact .adm-menu-t,.adm.compact .adm-who,
+    .adm.compact .adm-mode .txt,.adm.compact .adm-help .txt,.adm.compact .adm-lock{display:none}
+    .adm.compact .adm-tab{justify-content:center;padding:11px 0}
+    .adm.compact .adm-tab .adm-dot,.adm.compact .adm-tab .adm-badge{position:absolute;top:6px;right:10px}
+    .adm.compact .adm-menu-t{display:block;height:8px;padding:0;font-size:0}
+    .adm.compact .adm-me{justify-content:center}
+    .adm.compact .adm-acts{grid-template-columns:1fr}
+    .adm.compact .adm-mode{padding:6px;justify-content:center}
+    .adm.compact .adm-mode svg{display:none}
+    .adm.compact .adm-foot{padding:10px 8px}
   }
-  @media(max-width:767px){
-    .adm-brand-txt{display:none}
-    .adm-tab{padding:10px 10px 8px;font-size:13px}
+
+  /* ── Celular / pantallas angostas: menú que se abre desde la izquierda ── */
+  @media(max-width:899px){
+    .adm-side{transform:translateX(-102%);transition:transform .22s ease;width:min(84vw,290px);box-shadow:20px 0 60px rgba(0,0,0,.5)}
+    .adm.menu-on .adm-side{transform:none}
+    .adm.menu-on .adm-scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:70}
+    .adm-body{margin-left:0}
+    .adm-mbar{display:flex;align-items:center;gap:10px;height:56px;padding:0 12px;background:rgba(15,19,24,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    .adm-burger{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:#141920;color:#e6e9ee;display:flex;align-items:center;justify-content:center;cursor:pointer}
+    .adm-mbar .adm-logo{width:30px;height:30px;font-size:15px;border-radius:9px}
+    .adm-mbar .ttl{font:700 16px 'Space Grotesk',sans-serif;color:#fff;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .adm-mbar .ttl small{display:block;font:500 11.5px 'DM Sans',sans-serif;color:var(--mut)}
+    .adm-main{padding-top:16px}
   }
-  @media(max-width:479px){ .adm-who{display:none} }
 
-  /* ═══ TEMA AZUL — pedido del cliente: el fondo blanco cansa la vista ═══ */
-  .adm{background:#d6e4f3}
-  .adm-head{background:linear-gradient(90deg,#0f3a6b,#1c5799);border-bottom:0;color:#fff}
-  .adm-head .adm-brand-txt p:first-child span{color:#7fdcf0 !important}
-  .adm-head .adm-sub{color:#b9d1ec}
-  .adm-head .adm-logo{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);color:#fff}
-  .adm-head .adm-who b{color:#fff}
-  .adm-head .adm-role,.adm-head .adm-role.admin{color:#b9d1ec}
-  .adm-head .adm-help{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);color:#fff}
-  .adm-head .adm-help:hover,.adm-head .adm-help.on{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.45)}
-  .adm-head .adm-out{background:#fff;border-color:#fff;color:#0f3a6b}
-  .adm-head .adm-out:hover{background:#e6eef8}
-  .adm-head .adm-mode{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff}
-  .adm-head .adm-mode button{color:#0f3a6b}
-  .adm-nav{background:#e7f0fa;border-bottom:1px solid #bcd2ea}
-  .adm-tab{color:#2d4462}
-  .adm-tab .ico{color:#6684a8}
-  .adm-tab.active{color:#0f4c8a;border-bottom-color:#1c5799;background:rgba(28,87,153,.08)}
-  .adm-tab.active .ico{color:#1c5799}
-  .adm-subnav{background:#eef4fb;border-bottom:1px solid #cfdeee}
-  ::-webkit-scrollbar-track{background:#dbe6f2}::-webkit-scrollbar-thumb{background:#9fb6d2}
-
-  /* Listados con renglones alternados (blanco / celeste), como el programa anterior:
-     ayuda a no confundirse de renglón al elegir un artículo */
+  /* Listados con renglones alternados: ayuda a no confundirse de renglón */
   .adm.zebra .ac-row:nth-child(even),
   .adm.zebra .tp-prow:nth-child(even),
   .adm.zebra .res-row:nth-child(even),
   .adm.zebra .pos-cart .cart-row:nth-child(odd):not(.cart-th),
   .adm.zebra .sl-item:nth-child(even) .sl-row,
   .adm.zebra .sp-rows .sp-row:nth-child(even),
-  .adm.zebra .row:nth-child(even){background:#e8f1fb}
-  .adm .res-row.on,.adm .tp-prow:hover,.adm .row:hover{background:#cfe2f7}
-  .adm .pos-cart .cart-row.flash{background:#bfe6f5}
+  .adm.zebra .row:nth-child(even){background:#1a1f26}
+  .adm .res-row.on,.adm .tp-prow:hover,.adm .row:hover{background:rgba(163,230,53,.07)}
+  .adm .pos-cart .cart-row.flash{background:rgba(163,230,53,.16)}
 `;
 
 function Login({ onLogin, comercio }: { onLogin: (u: AdminUser) => void; comercio?: string }) {
@@ -157,28 +165,28 @@ function Login({ onLogin, comercio }: { onLogin: (u: AdminUser) => void; comerci
     }
   };
 
-  const field = { width: "100%", padding: "12px 14px", background: "#fff", border: "1px solid #e5e7eb", borderRadius: 9, color: "#1a1a1a", fontSize: 14, fontFamily: "inherit", outline: "none" };
+  const field = { width: "100%", padding: "12px 14px", background: "var(--k-ffffff)", border: "1px solid var(--k-e5e7eb)", borderRadius: 9, color: "var(--k-1a1a1a)", fontSize: 14, fontFamily: "inherit", outline: "none" };
 
   return (
-    <div style={{ minHeight: "100vh", background: "#f2f4f7", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'DM Sans',system-ui,sans-serif", padding: 20 }}>
+    <div style={{ minHeight: "100vh", background: "var(--k-f2f4f7)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'DM Sans',system-ui,sans-serif", padding: 20 }}>
       <div style={{ width: "100%", maxWidth: 380 }}>
         <div style={{ textAlign: "center", marginBottom: 28 }}>
-          <div style={{ width: 54, height: 54, background: "rgba(0,180,216,.1)", border: "1px solid rgba(0,180,216,.3)", borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 12px", fontSize: 22, fontWeight: 800, color: "#00B4D8" }}>{MARCA_SIGLA}</div>
-          <h1 style={{ fontSize: 22, fontWeight: 800, color: "#1a1a1a" }}><span style={{ color: "#00B4D8" }}>{MARCA_A}</span>{MARCA_B}</h1>
-          <p style={{ color: "#666", fontSize: 13, marginTop: 4 }}>{comercio ? <><b>{comercio}</b> · Ingresá con tu usuario.</> : "Sistema de gestión. Ingresá con tu usuario."}</p>
+          <div style={{ width: 54, height: 54, background: "rgba(163,230,53,.1)", border: "1px solid rgba(163,230,53,.3)", borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 12px", fontSize: 22, fontWeight: 800, color: "var(--k-00b4d8)" }}>{MARCA_SIGLA}</div>
+          <h1 style={{ fontSize: 22, fontWeight: 800, color: "var(--k-1a1a1a)" }}><span style={{ color: "var(--k-00b4d8)" }}>{MARCA_A}</span>{MARCA_B}</h1>
+          <p style={{ color: "var(--k-666666)", fontSize: 13, marginTop: 4 }}>{comercio ? <><b>{comercio}</b> · Ingresá con tu usuario.</> : "Sistema de gestión. Ingresá con tu usuario."}</p>
         </div>
-        <div style={{ background: "#fff", border: "1px solid #e5e7eb", borderRadius: 16, padding: 26, boxShadow: "0 2px 10px rgba(0,0,0,.04)" }}>
+        <div style={{ background: "var(--k-ffffff)", border: "1px solid var(--k-e5e7eb)", borderRadius: 16, padding: 26, boxShadow: "0 2px 10px rgba(0,0,0,.04)" }}>
           <div style={{ marginBottom: 12 }}>
-            <label style={{ fontSize: 11, color: "#444", display: "block", marginBottom: 5, fontWeight: 600 }}>USUARIO</label>
+            <label style={{ fontSize: 11, color: "var(--k-444444)", display: "block", marginBottom: 5, fontWeight: 600 }}>USUARIO</label>
             <input type="text" value={user} onChange={(e) => setUser(e.target.value)} onKeyDown={(e) => e.key === "Enter" && login()} autoFocus autoCapitalize="none" autoComplete="username" style={field} />
           </div>
           <div style={{ marginBottom: err ? 10 : 16 }}>
-            <label style={{ fontSize: 11, color: "#444", display: "block", marginBottom: 5, fontWeight: 600 }}>CONTRASEÑA</label>
+            <label style={{ fontSize: 11, color: "var(--k-444444)", display: "block", marginBottom: 5, fontWeight: 600 }}>CONTRASEÑA</label>
             <PasswordInput value={pass} onChange={(e) => setPass(e.target.value)} onKeyDown={(e) => e.key === "Enter" && login()} autoComplete="current-password" style={field} />
           </div>
-          {err && <p style={{ color: "#ef4444", fontSize: 12, marginBottom: 12 }}>{err}</p>}
+          {err && <p style={{ color: "var(--k-ef4444)", fontSize: 12, marginBottom: 12 }}>{err}</p>}
           <button onClick={login} disabled={loading || !user || !pass}
-            style={{ width: "100%", padding: 12, background: "#00B4D8", border: "none", borderRadius: 9, color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", opacity: loading || !user || !pass ? 0.6 : 1 }}>
+            style={{ width: "100%", padding: 12, background: "var(--k-00b4d8)", border: "none", borderRadius: 9, color: "var(--k-ffffff)", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", opacity: loading || !user || !pass ? 0.6 : 1 }}>
             {loading ? "Verificando..." : "Ingresar"}
           </button>
         </div>
@@ -189,10 +197,10 @@ function Login({ onLogin, comercio }: { onLogin: (u: AdminUser) => void; comerci
 
 function SinComercio() {
   return (
-    <div style={{ minHeight: "100vh", background: "#f2f4f7", color: "#1a1a1a", display: "flex", alignItems: "center", justifyContent: "center", padding: 20, fontFamily: "'DM Sans',system-ui,sans-serif" }}>
-      <div style={{ maxWidth: 400, background: "#fff", border: "1px solid #e5e7eb", borderRadius: 16, padding: 26, textAlign: "center" }}>
+    <div style={{ minHeight: "100vh", background: "var(--k-f2f4f7)", color: "var(--k-1a1a1a)", display: "flex", alignItems: "center", justifyContent: "center", padding: 20, fontFamily: "'DM Sans',system-ui,sans-serif" }}>
+      <div style={{ maxWidth: 400, background: "var(--k-ffffff)", border: "1px solid var(--k-e5e7eb)", borderRadius: 16, padding: 26, textAlign: "center" }}>
         <h1 style={{ fontSize: 20, fontWeight: 800 }}>Entrá con el link de tu comercio</h1>
-        <p style={{ fontSize: 14, color: "#475467", marginTop: 8, lineHeight: 1.5 }}>
+        <p style={{ fontSize: 14, color: "var(--k-475467)", marginTop: 8, lineHeight: 1.5 }}>
           Abrí el link que te pasaron (por ejemplo <b>…/kiosco-pepe</b>). Se hace una sola vez en cada compu o celular.
         </p>
       </div>
@@ -205,6 +213,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const [user, setUser] = useState<AdminUser | null | undefined>(undefined); // undefined = cargando
   const [admin, setAdmin] = useState<AdminAccess | null>(null);
   const [badges, setBadges] = useState<Badges>({ sinFoto: 0, lowStock: 0, cajaAbierta: false });
+  const [menu, setMenu] = useState(false);   // menú lateral abierto (celular)
+  useEffect(() => { setMenu(false); }, [pathname]);
   // Licencia (suscripción / mantenimiento): aviso de vencimiento o pantalla de suspendido
   const lic = useLicencia();
   // Primera vez: sin dueño cargado en la base → pantalla de Instalación
@@ -252,10 +262,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     return () => window.removeEventListener("admin:refresh-badges", now);
   }, [loadBadges]);
 
-  // Pantallas angostas: deja visible la pestaña de la sección actual
-  useEffect(() => {
-    document.querySelector(".adm-tab.active")?.scrollIntoView({ inline: "center", block: "nearest" });
-  }, [pathname, user]);
 
   // Alto del bloque fijo → variable CSS --adm-top-h (la usan Ventas y Caja)
   const topRef = useRef<HTMLDivElement>(null);
@@ -298,12 +304,13 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   if (lic?.bloqueado) return <SistemaSuspendido lic={lic} onSalir={user ? logout : undefined} />;
 
   if (user === undefined)
-    return <div style={{ minHeight: "100vh", background: "#f2f4f7", display: "flex", alignItems: "center", justifyContent: "center", color: "#444", fontFamily: "sans-serif" }}>Cargando...</div>;
+    return <div style={{ minHeight: "100vh", background: "var(--k-f2f4f7)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--k-444444)", fontFamily: "sans-serif" }}>Cargando...</div>;
   if (com?.multi && !com.comercio) return <>{style}<SinComercio /></>;
   if (!user && instalar) return <>{style}<Instalacion onListo={() => setInstalar(false)} /></>;
   if (!user) return <>{style}<Login comercio={com?.comercio?.nombre} onLogin={(u) => { setUser(u); setAdmin(null); }} /></>;
 
   const isHome = pathname === "/admin";
+  const negocio = configLoaded && config.business_name && config.business_name !== "Mi Negocio" ? config.business_name : "Sistema de gestión";
   const sections = visibleSections(user.role);
   const current = sectionOf(pathname);
   // Secciones que piden la clave de administrador (Sin foto es parte de modificar artículos)
@@ -316,63 +323,73 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   return (
     <AdminUserContext.Provider value={{ user, admin, setAdmin, lock }}>
     <ConfigContext.Provider value={{ config, loaded: configLoaded, reload: reloadConfig, setConfig }}>
-      <div className={`adm${config.ui_zebra ? " zebra" : ""}`}>
+      <div className={`adm${config.ui_zebra ? " zebra" : ""}${menu ? " menu-on" : ""}${pathname?.startsWith("/admin/ventas") ? " compact" : ""}`}>
         {style}
 
-        <div className="adm-top" ref={topRef}>
-          <header className="adm-head">
-            <div className="adm-wrap">
-              <Link href="/admin" className="adm-brand" title="Inicio">
-                <div className="adm-logo" style={{ fontSize: 15 }}>{MARCA_SIGLA}</div>
-                <div className="adm-brand-txt">
-                  <p style={{ fontSize: 16, fontWeight: 800, lineHeight: 1.1 }}><span style={{ color: "#00B4D8" }}>{MARCA_A}</span>{MARCA_B}</p>
-                  <p className="adm-sub">{configLoaded && config.business_name && config.business_name !== "Mi Negocio" ? config.business_name : "Sistema de gestión"}</p>
-                </div>
-              </Link>
-              <div className="adm-user">
-                {admin && (
-                  <div className="adm-mode" title={`Acceso de administrador: ${admin.name}`}>
-                    <SectionIcon name="lock" size={13} />
-                    <span className="txt">{admin.owner ? "Modo dueño" : "Modo administrador"}</span>
-                    <button onClick={lock}>Bloquear</button>
-                  </div>
-                )}
-                <div className="adm-who">
-                  <b>{user.name}</b>
-                  <span className={`adm-role ${user.role}`}>{user.role === "admin" ? "Administrador" : "Vendedor"}</span>
-                </div>
-                <Link href="/admin/ayuda" className={`adm-help${pathname?.startsWith("/admin/ayuda") ? " on" : ""}`} title="Ayuda y guía de uso">
-                  <SectionIcon name="help" size={15} /><span className="txt">Ayuda</span>
+        {/* ── Menú lateral (en el celular se abre con el botón ☰) ── */}
+        <aside className="adm-side" aria-label="Secciones">
+          <Link href="/admin" className="adm-brand" title="Inicio">
+            <div className="adm-logo">{MARCA_SIGLA}</div>
+            <div className="adm-brand-txt">
+              <p className="adm-brand-name"><span>{MARCA_A}</span>{MARCA_B}</p>
+              <p className="adm-sub">{negocio}</p>
+            </div>
+          </Link>
+          <nav className="adm-menu">
+            <Link href="/admin" title="Inicio" className={`adm-tab ${isHome ? "active" : ""}`}><span className="ico"><SectionIcon name="home" size={18} /></span><span className="lbl">Inicio</span></Link>
+            <p className="adm-menu-t">Secciones</p>
+            {sections.filter((s) => !s.noTab).map((s) => {
+              const active = current?.href === s.href;
+              return (
+                <Link key={s.href} href={s.href} title={s.label} className={`adm-tab ${active ? "active" : ""} ${s.soon ? "soon" : ""}`}>
+                  <span className="ico"><SectionIcon name={s.icon} size={18} /></span>
+                  <span className="lbl">{s.label}</span>
+                  {s.href === "/admin/caja" && badges.cajaAbierta && <span className="adm-dot" title="Caja abierta" />}
+                  {s.href === "/admin/proveedores" && (badges.toReorder ?? 0) > 0 && <span className="adm-badge" title="Proveedores con pedido para enviar">{badges.toReorder}</span>}
+                  {s.adminOnly && !(s.owner ? admin?.owner : admin) && (
+                    <span className="adm-lock" title="Pide clave de administrador"><SectionIcon name="lock" size={13} /></span>
+                  )}
                 </Link>
-                <button onClick={logout} className="adm-out">Salir</button>
+              );
+            })}
+          </nav>
+          <div className="adm-foot">
+            {admin && (
+              <div className="adm-mode" title={`Acceso de administrador: ${admin.name}`}>
+                <SectionIcon name="lock" size={13} />
+                <span className="txt">{admin.owner ? "Modo dueño" : "Modo administrador"}</span>
+                <button onClick={lock}>Bloquear</button>
+              </div>
+            )}
+            <div className="adm-me">
+              <div className="adm-av">{(user.name || "?").trim().slice(0, 1).toUpperCase()}</div>
+              <div className="adm-who">
+                <b>{user.name}</b>
+                <span className={`adm-role ${user.role}`}>{user.role === "admin" ? "Administrador" : "Vendedor"}</span>
               </div>
             </div>
-          </header>
+            <div className="adm-acts">
+              <Link href="/admin/ayuda" className={`adm-help${pathname?.startsWith("/admin/ayuda") ? " on" : ""}`} title="Ayuda y guía de uso">
+                <SectionIcon name="help" size={15} /><span className="txt">Ayuda</span>
+              </Link>
+              <button onClick={logout} className="adm-out">Salir</button>
+            </div>
+          </div>
+        </aside>
+        <div className="adm-scrim" onClick={() => setMenu(false)} />
+
+        <div className="adm-body">
+        <div className="adm-top" ref={topRef}>
+          <div className="adm-mbar">
+            <button className="adm-burger" onClick={() => setMenu(true)} aria-label="Abrir menú">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h10" /></svg>
+            </button>
+            <div className="adm-logo">{MARCA_SIGLA}</div>
+            <p className="ttl">{current?.label || "Inicio"}<small>{negocio}</small></p>
+            {admin && <button className="adm-burger" onClick={lock} title="Bloquear acceso de administrador"><SectionIcon name="lock" size={16} /></button>}
+          </div>
 
           {lic && user.role === "admin" && <AvisoLicencia lic={lic} />}
-
-          {/* En el inicio no hay barra: las secciones están en pantalla */}
-          {!isHome && (
-            <nav className="adm-nav" aria-label="Secciones">
-              <div className="adm-wrap adm-tabs">
-                <Link href="/admin" className="adm-tab adm-home" title="Inicio"><span className="ico"><SectionIcon name="home" size={17} /></span></Link>
-                {sections.filter((s) => !s.noTab).map((s) => {
-                  const active = current?.href === s.href;
-                  return (
-                    <Link key={s.href} href={s.href} className={`adm-tab ${active ? "active" : ""} ${s.soon ? "soon" : ""}`}>
-                      <span className="ico"><SectionIcon name={s.icon} size={17} /></span>
-                      {s.label}
-                      {s.adminOnly && !(s.owner ? admin?.owner : admin) && (
-                        <span className="adm-lock" title="Pide clave de administrador"><SectionIcon name="lock" size={12} /></span>
-                      )}
-                      {s.href === "/admin/caja" && badges.cajaAbierta && <span className="adm-dot" title="Caja abierta" />}
-                      {s.href === "/admin/proveedores" && (badges.toReorder ?? 0) > 0 && <span className="adm-badge" style={{ background: "#25D366" }} title="Proveedores con pedido para enviar">{badges.toReorder}</span>}
-                    </Link>
-                  );
-                })}
-              </div>
-            </nav>
-          )}
 
           {sub && !blocked && (
             <div className="adm-subnav">
@@ -381,7 +398,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                   const v = t.badge?.(badges);
                   return (
                     <Link key={t.href} href={t.href} className={`adm-sub-tab ${pathname?.startsWith(t.href) ? "active" : ""}`}>
-                      {t.label}{v ? <span className="adm-badge" style={{ background: "#e5e7eb", color: "#444" }}>{v}</span> : null}
+                      {t.label}{v ? <span className="adm-badge" style={{ background: "#2a3038", color: "#e6e9ee" }}>{v}</span> : null}
                     </Link>
                   );
                 })}
@@ -390,7 +407,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           )}
         </div>
 
-        {/* Tamaño de letra (Configuración → Apariencia): agranda el contenido, no la barra de arriba.
+        {/* Tamaño de letra (Configuración → Apariencia): agranda el contenido, no el menú lateral.
             Lo que queda fijo arriba dentro del contenido se corrige para que no quede un hueco. */}
         <main className="adm-wrap adm-main" style={config.ui_font !== 100
           ? { zoom: config.ui_font / 100, ["--adm-top-h" as any]: `calc(var(--adm-top-raw) * 1px / ${config.ui_font / 100})` }
@@ -399,6 +416,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             ? <AdminUnlock key={pathname} ownerOnly={needsOwner} section={pathname?.startsWith("/admin/sin-foto") ? "Artículos sin foto" : current!.label} />
             : children}
         </main>
+        </div>
       </div>
     </ConfigContext.Provider>
     </AdminUserContext.Provider>

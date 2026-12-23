@@ -24,7 +24,7 @@ export type Section = {
 };
 
 export const SECTIONS: Section[] = [
-  { href: "/admin/ventas", label: "Ventas", desc: "Vender y cobrar", icon: "cart", color: "#0891b2" },
+  { href: "/admin/ventas", label: "Ventas", desc: "Vender y cobrar", icon: "cart", color: "#84cc16" },
   { href: "/admin/articulos", label: "Artículos", desc: "Precios, stock y fotos", icon: "box", color: "#d97706", match: ["/admin/productos", "/admin/sin-foto"] },
   { href: "/admin/clientes", label: "Clientes", desc: "Fichas e historial", icon: "users", color: "#7c3aed" },
   { href: "/admin/caja", label: "Caja", desc: "Abrir, cerrar y resumen del día", icon: "register", color: "#059669", adminOnly: true, owner: true },

@@ -77,83 +77,83 @@ const CSS = `
   .cp{display:flex;flex-direction:column;gap:14px;max-width:1200px}
   .cp-tabs{display:flex;gap:6px;flex-wrap:wrap}
   .cp-usd{display:grid;gap:10px;padding:14px 18px}
-  .cp-usd.on{background:#fffbeb;border-color:#fcd34d}
+  .cp-usd.on{background:var(--k-fffbeb);border-color:var(--k-fcd34d)}
   .cp-usd-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
   .cp-usd-in{position:relative;display:inline-block;width:170px}
-  .cp-usd-in i{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-style:normal;color:#9ca3af;font-size:14px}
+  .cp-usd-in i{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--k-9ca3af);font-size:14px}
   .cp-usd-in input{padding-left:24px;font-size:16px;font-weight:700}
-  .cp-newbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#f0fdf4;border-color:#bbf7d0;font-size:13px}
-  .cp-tab{padding:8px 14px;border-radius:9px;border:1px solid #e5e7eb;background:#fff;font-size:13px;font-weight:700;color:#555;cursor:pointer;font-family:inherit}
-  .cp-tab.on{border-color:rgba(0,180,216,.5);background:rgba(0,180,216,.1);color:#0891b2}
-  .cp-card{background:#fff;border:1px solid #e5e7eb;border-radius:15px;padding:18px}
-  .cp-lbl{font-size:11px;color:#444;display:block;margin-bottom:5px;font-weight:700}
-  .cp-in{width:100%;padding:9px 11px;border:1px solid #e5e7eb;border-radius:8px;font-size:14px;font-family:inherit;outline:none;background:#fff;color:#1a1a1a}
-  .cp-in:focus{border-color:#00B4D8;box-shadow:0 0 0 3px rgba(0,180,216,.12)}
-  .cp-btn{padding:9px 14px;border-radius:9px;border:1px solid #e5e7eb;background:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;color:#444;white-space:nowrap}
-  .cp-btn.primary{background:#00B4D8;border-color:#00B4D8;color:#fff}
-  .cp-btn.green{background:#10b981;border-color:#10b981;color:#fff}
+  .cp-newbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--k-f0fdf4);border-color:var(--k-bbf7d0);font-size:13px}
+  .cp-tab{padding:8px 14px;border-radius:9px;border:1px solid var(--k-e5e7eb);background:var(--k-ffffff);font-size:13px;font-weight:700;color:var(--k-555555);cursor:pointer;font-family:inherit}
+  .cp-tab.on{border-color:rgba(163,230,53,.5);background:rgba(163,230,53,.1);color:var(--k-0891b2)}
+  .cp-card{background:var(--k-ffffff);border:1px solid var(--k-e5e7eb);border-radius:15px;padding:18px}
+  .cp-lbl{font-size:11px;color:var(--k-444444);display:block;margin-bottom:5px;font-weight:700}
+  .cp-in{width:100%;padding:9px 11px;border:1px solid var(--k-e5e7eb);border-radius:8px;font-size:14px;font-family:inherit;outline:none;background:var(--k-ffffff);color:var(--k-1a1a1a)}
+  .cp-in:focus{border-color:var(--k-00b4d8);box-shadow:0 0 0 3px rgba(163,230,53,.12)}
+  .cp-btn{padding:9px 14px;border-radius:9px;border:1px solid var(--k-e5e7eb);background:var(--k-ffffff);font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;color:var(--k-444444);white-space:nowrap}
+  .cp-btn.primary{background:var(--k-00b4d8);border-color:var(--k-00b4d8);color:var(--k-ffffff)}
+  .cp-btn.green{background:var(--k-10b981);border-color:var(--k-10b981);color:var(--k-ffffff)}
   .cp-btn:disabled{opacity:.55;cursor:not-allowed}
-  .cp-drop{border:2px dashed #cbd5e1;border-radius:14px;padding:26px;text-align:center;cursor:pointer;background:#fafbfc;transition:border-color .15s,background .15s}
-  .cp-drop:hover,.cp-drop.over{border-color:#00B4D8;background:rgba(0,180,216,.05)}
+  .cp-drop{border:2px dashed var(--k-cbd5e1);border-radius:14px;padding:26px;text-align:center;cursor:pointer;background:var(--k-fafbfc);transition:border-color .15s,background .15s}
+  .cp-drop:hover,.cp-drop.over{border-color:var(--k-00b4d8);background:rgba(163,230,53,.05)}
   .cp-thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-  .cp-thumb{position:relative;width:96px;height:120px;border-radius:10px;border:1px solid #e5e7eb;overflow:hidden;background:#f3f4f6;display:flex;align-items:center;justify-content:center;font-size:11px;color:#666;text-align:center;padding:4px}
+  .cp-thumb{position:relative;width:96px;height:120px;border-radius:10px;border:1px solid var(--k-e5e7eb);overflow:hidden;background:var(--k-f3f4f6);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--k-666666);text-align:center;padding:4px}
   .cp-thumb img{width:100%;height:100%;object-fit:cover}
-  .cp-thumb button{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;border:none;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;font-size:13px;line-height:1}
+  .cp-thumb button{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;border:none;background:rgba(0,0,0,.6);color:var(--k-ffffff);cursor:pointer;font-size:13px;line-height:1}
   .cp-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .cp-err{padding:10px 14px;border-radius:10px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;font-size:13px}
-  .cp-ok{padding:10px 14px;border-radius:10px;background:#ecfdf5;border:1px solid #a7f3d0;color:#047857;font-size:13px}
-  .cp-note{font-size:12px;color:#667085}
-  .cp-own{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px;font-size:12px;color:#344054}
+  .cp-err{padding:10px 14px;border-radius:10px;background:var(--k-fef2f2);border:1px solid var(--k-fecaca);color:var(--k-b91c1c);font-size:13px}
+  .cp-ok{padding:10px 14px;border-radius:10px;background:var(--k-ecfdf5);border:1px solid var(--k-a7f3d0);color:var(--k-047857);font-size:13px}
+  .cp-note{font-size:12px;color:var(--k-667085)}
+  .cp-own{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px;font-size:12px;color:var(--k-344054)}
   .cp-own .cp-in{padding:5px 7px;font-size:13px}
-  .cp-link{margin-top:6px;border:0;background:none;padding:0;color:#0e7490;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;text-align:left}
-  .cp-reading{display:flex;align-items:center;gap:12px;padding:20px;font-size:14px;color:#0e7490}
-  .cp-spin{width:22px;height:22px;border:3px solid rgba(0,180,216,.25);border-top-color:#00B4D8;border-radius:50%;animation:cpspin .8s linear infinite}
+  .cp-link{margin-top:6px;border:0;background:none;padding:0;color:var(--k-0e7490);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;text-align:left}
+  .cp-reading{display:flex;align-items:center;gap:12px;padding:20px;font-size:14px;color:var(--k-0e7490)}
+  .cp-spin{width:22px;height:22px;border:3px solid rgba(163,230,53,.25);border-top-color:var(--k-00b4d8);border-radius:50%;animation:cpspin .8s linear infinite}
   @keyframes cpspin{to{transform:rotate(360deg)}}
 
   .cp-lines{display:flex;flex-direction:column}
-  .cp-line{display:grid;grid-template-columns:minmax(0,2.2fr) 80px 120px minmax(0,2.4fr) 34px;gap:10px;align-items:start;padding:12px 10px;border-bottom:2px solid #cbd5e1}
+  .cp-line{display:grid;grid-template-columns:minmax(0,2.2fr) 80px 120px minmax(0,2.4fr) 34px;gap:10px;align-items:start;padding:12px 10px;border-bottom:2px solid var(--k-cbd5e1)}
   /* renglones alternados + línea marcada: se distingue bien dónde empieza cada producto */
-  .cp-line:nth-child(odd){background:#f1f5f9}
-  .cp-line:hover{background:#e8f1fb}
-  .cp-line-h{font-size:11px;font-weight:700;color:#98a2b3;text-transform:uppercase;padding-bottom:6px;border-bottom:1px solid #eaecf0}
+  .cp-line:nth-child(odd){background:var(--k-f1f5f9)}
+  .cp-line:hover{background:var(--k-e8f1fb)}
+  .cp-line-h{font-size:11px;font-weight:700;color:var(--k-98a2b3);text-transform:uppercase;padding-bottom:6px;border-bottom:1px solid var(--k-eaecf0)}
   .cp-mlab{display:none}
   .cp-tr-add{justify-self:start;font-size:13px}
-  .cp-tr{display:grid;gap:8px;padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid #e5e7eb;max-width:460px}
+  .cp-tr{display:grid;gap:8px;padding:10px 12px;border-radius:10px;background:var(--k-f8fafc);border:1px solid var(--k-e5e7eb);max-width:460px}
   .cp-tr-row{display:flex;align-items:center;gap:10px}
   .cp-tr-in{display:inline-flex;align-items:center;gap:4px;font-weight:700;flex:1;min-width:0}
   .cp-tr-in .cp-in{width:100%;max-width:150px;min-width:0}
-  .cp-tr-chk{display:flex;align-items:flex-start;gap:6px;font-size:12px;color:#444;cursor:pointer;line-height:1.35}
+  .cp-tr-chk{display:flex;align-items:flex-start;gap:6px;font-size:12px;color:var(--k-444444);cursor:pointer;line-height:1.35}
   .cp-tr-chk input{margin-top:2px}
   .cp-c-qty .cp-in,.cp-c-cost .cp-in{width:100%}
   .cp-raw{font-size:13px;font-weight:600;word-break:break-word}
-  .cp-raw small{display:block;font-weight:500;color:#9ca3af;font-size:11px;margin-top:2px}
+  .cp-raw small{display:block;font-weight:500;color:var(--k-9ca3af);font-size:11px;margin-top:2px}
   .cp-chip{display:inline-block;font-size:10px;font-weight:800;padding:2px 7px;border-radius:6px;margin-top:4px}
-  .cp-x{width:30px;height:34px;border-radius:8px;border:1px solid #e5e7eb;background:#fff;color:#999;cursor:pointer;font-size:16px}
-  .cp-x:hover{color:#dc2626;border-color:rgba(239,68,68,.4)}
+  .cp-x{width:30px;height:34px;border-radius:8px;border:1px solid var(--k-e5e7eb);background:var(--k-ffffff);color:var(--k-999999);cursor:pointer;font-size:16px}
+  .cp-x:hover{color:var(--k-dc2626);border-color:rgba(239,68,68,.4)}
   .cp-pick{position:relative}
-  .cp-pick-btn{width:100%;text-align:left;padding:8px 10px;border-radius:8px;border:1px solid #e5e7eb;background:#fff;cursor:pointer;font-family:inherit;font-size:13px;color:#1a1a1a;min-height:38px}
-  .cp-pick-btn.empty{border-color:#fca5a5;background:#fef2f2;color:#b91c1c;font-weight:600}
+  .cp-pick-btn{width:100%;text-align:left;padding:8px 10px;border-radius:8px;border:1px solid var(--k-e5e7eb);background:var(--k-ffffff);cursor:pointer;font-family:inherit;font-size:13px;color:var(--k-1a1a1a);min-height:38px}
+  .cp-pick-btn.empty{border-color:var(--k-fca5a5);background:var(--k-fef2f2);color:var(--k-b91c1c);font-weight:600}
   .cp-pick-btn.new{border-color:rgba(16,185,129,.45);background:rgba(16,185,129,.06)}
-  .cp-dd{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid #e5e7eb;border-radius:10px;box-shadow:0 12px 28px rgba(0,0,0,.12);z-index:30;max-height:300px;overflow-y:auto}
-  .cp-dd-sec{padding:6px 10px 4px;font-size:10px;font-weight:800;color:#98a2b3;text-transform:uppercase}
-  .cp-dd-opt{display:flex;justify-content:space-between;gap:8px;width:100%;padding:8px 10px;border:none;background:#fff;text-align:left;cursor:pointer;font-family:inherit;font-size:13px;color:#1a1a1a}
-  .cp-dd-opt:hover{background:rgba(0,180,216,.07)}
+  .cp-dd{position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--k-ffffff);border:1px solid var(--k-e5e7eb);border-radius:10px;box-shadow:0 12px 28px rgba(0,0,0,.12);z-index:30;max-height:300px;overflow-y:auto}
+  .cp-dd-sec{padding:6px 10px 4px;font-size:10px;font-weight:800;color:var(--k-98a2b3);text-transform:uppercase}
+  .cp-dd-opt{display:flex;justify-content:space-between;gap:8px;width:100%;padding:8px 10px;border:none;background:var(--k-ffffff);text-align:left;cursor:pointer;font-family:inherit;font-size:13px;color:var(--k-1a1a1a)}
+  .cp-dd-opt:hover{background:rgba(163,230,53,.07)}
   .cp-sum{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
   .cp-sum b{font-size:18px}
   .cp-hist{width:100%;border-collapse:collapse;font-size:13px}
-  .cp-hist th{text-align:left;font-size:11px;color:#98a2b3;text-transform:uppercase;padding:8px;border-bottom:1px solid #eaecf0}
-  .cp-hist td{padding:9px 8px;border-bottom:1px solid #f2f4f7}
+  .cp-hist th{text-align:left;font-size:11px;color:var(--k-98a2b3);text-transform:uppercase;padding:8px;border-bottom:1px solid var(--k-eaecf0)}
+  .cp-hist td{padding:9px 8px;border-bottom:1px solid var(--k-f2f4f7)}
   .cp-hist .n{text-align:right;white-space:nowrap}
   @media(max-width:820px){
     .cp-line{grid-template-columns:90px minmax(0,1fr) 34px;grid-template-areas:"desc desc x" "qty cost cost" "pick pick pick";gap:8px 10px;
-      border:2px solid #cbd5e1;border-radius:12px;margin-bottom:10px;padding:12px;background:#fff}
-    .cp-line:nth-child(odd){background:#f8fafc}
+      border:2px solid var(--k-cbd5e1);border-radius:12px;margin-bottom:10px;padding:12px;background:var(--k-ffffff)}
+    .cp-line:nth-child(odd){background:var(--k-f8fafc)}
     .cp-c-desc{grid-area:desc}
     .cp-c-qty{grid-area:qty}
     .cp-c-cost{grid-area:cost}
     .cp-c-x{grid-area:x}
     .cp-line > .cp-pick{grid-area:pick}
-    .cp-mlab{display:block;font-size:10px;font-weight:700;color:#98a2b3;text-transform:uppercase;margin-bottom:3px}
+    .cp-mlab{display:block;font-size:10px;font-weight:700;color:var(--k-98a2b3);text-transform:uppercase;margin-bottom:3px}
     .cp-raw{font-size:14px}
     .cp-line-h{display:none}
     .cp-grid2{grid-template-columns:minmax(0,1fr)}
@@ -191,13 +191,13 @@ function ProductPicker({ line, categories, onPick, onCreate, onCreateChange }: {
           <button className="cp-btn" onClick={() => setOpen(true)} title="Elegir un artículo existente">↺</button>
         </div>
         <select className="cp-in" value={line.create.category_id} onChange={(e) => onCreateChange({ ...line.create!, category_id: e.target.value, ai: false })}
-          style={!line.create.category_id ? { borderColor: "#fca5a5" } : undefined}>
+          style={!line.create.category_id ? { borderColor: "var(--k-fca5a5)" } : undefined}>
           <option value="">Categoría…</option>
           {categories.map((c, i) => <option key={c.id} value={c.id}>{catLabel(i, c.name)}</option>)}
         </select>
         <span style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-          <span className="cp-chip" style={{ background: "rgba(16,185,129,.12)", color: "#047857", marginTop: 0 }}>ARTÍCULO NUEVO</span>
-          {line.create.ai && line.create.category_id && <span className="cp-chip" style={{ background: "#f5f3ff", color: "#6d28d9", marginTop: 0 }}>✨ Categoría elegida por la IA</span>}
+          <span className="cp-chip" style={{ background: "rgba(16,185,129,.12)", color: "var(--k-047857)", marginTop: 0 }}>ARTÍCULO NUEVO</span>
+          {line.create.ai && line.create.category_id && <span className="cp-chip" style={{ background: "var(--k-f5f3ff)", color: "var(--k-6d28d9)", marginTop: 0 }}>✨ Categoría elegida por la IA</span>}
         </span>
         {open && <PickerDropdown line={line} q={q} setQ={setQ} res={res} onPick={(p) => { onPick(p); setOpen(false); }} onCreate={() => setOpen(false)} />}
       </div>
@@ -211,7 +211,7 @@ function ProductPicker({ line, categories, onPick, onCreate, onCreateChange }: {
         {line.product ? line.product.name : "Elegí el artículo ▾"}
       </button>
       {line.product && best && (
-        <span className="cp-chip" style={best.score >= 0.75 ? { background: "rgba(16,185,129,.12)", color: "#047857" } : { background: "#fff4e5", color: "#b45309" }}>
+        <span className="cp-chip" style={best.score >= 0.75 ? { background: "rgba(16,185,129,.12)", color: "var(--k-047857)" } : { background: "var(--k-fff4e5)", color: "var(--k-b45309)" }}>
           {best.score >= 0.75 ? "Coincide" : "Revisar"} {Math.round(best.score * 100)}%
         </span>
       )}
@@ -226,22 +226,22 @@ function PickerDropdown({ line, q, setQ, res, onPick, onCreate }: {
 }) {
   return (
     <div className="cp-dd">
-      <div style={{ padding: 8, borderBottom: "1px solid #f2f4f7" }}>
+      <div style={{ padding: 8, borderBottom: "1px solid var(--k-f2f4f7)" }}>
         <input className="cp-in" autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar artículo…" />
       </div>
       {!q && line.matches.length > 0 && <div className="cp-dd-sec">Sugeridos</div>}
       {!q && line.matches.map((m) => (
         <button key={m.id} className="cp-dd-opt" onClick={() => onPick({ id: m.id, name: m.name })}>
-          <span>{m.name}</span><span style={{ color: "#98a2b3", fontSize: 11 }}>{Math.round(m.score * 100)}%</span>
+          <span>{m.name}</span><span style={{ color: "var(--k-98a2b3)", fontSize: 11 }}>{Math.round(m.score * 100)}%</span>
         </button>
       ))}
       {q && res.map((p) => (
         <button key={p.id} className="cp-dd-opt" onClick={() => onPick({ id: p.id, name: p.name })}>
-          <span>{p.name}</span><span style={{ color: "#98a2b3", fontSize: 11 }}>stock {p.stock_quantity}</span>
+          <span>{p.name}</span><span style={{ color: "var(--k-98a2b3)", fontSize: 11 }}>stock {p.stock_quantity}</span>
         </button>
       ))}
       {q && res.length === 0 && <div className="cp-dd-sec" style={{ textTransform: "none", fontWeight: 600 }}>Sin resultados</div>}
-      <button className="cp-dd-opt" style={{ color: "#047857", fontWeight: 700, borderTop: "1px solid #f2f4f7" }} onClick={onCreate}>＋ Crear artículo nuevo</button>
+      <button className="cp-dd-opt" style={{ color: "var(--k-047857)", fontWeight: 700, borderTop: "1px solid var(--k-f2f4f7)" }} onClick={onCreate}>＋ Crear artículo nuevo</button>
     </div>
   );
 }
@@ -473,7 +473,7 @@ export default function ComprasPage() {
       {tab === "nueva" && step === "subir" && (
         <div className="cp-card" style={{ display: "grid", gap: 14 }}>
           <div style={{ maxWidth: 360 }}>
-            <label className="cp-lbl">PROVEEDOR <span style={{ fontWeight: 500, color: "#9ca3af" }}>(si no lo elegís, la IA lo busca en la factura)</span></label>
+            <label className="cp-lbl">PROVEEDOR <span style={{ fontWeight: 500, color: "var(--k-9ca3af)" }}>(si no lo elegís, la IA lo busca en la factura)</span></label>
             <select className="cp-in" value={supplierId} onChange={(e) => setSupplierId(e.target.value)}>
               <option value="">Detectar automáticamente</option>
               {suppliers.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
@@ -517,7 +517,7 @@ export default function ComprasPage() {
         <>
           <div className={`cp-card cp-usd${isUsd ? " on" : ""}`}>
             <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, cursor: "pointer", fontWeight: 600 }}>
-              <input type="checkbox" checked={isUsd} onChange={(e) => setCurrency(e.target.checked ? "USD" : "ARS")} style={{ accentColor: "#d97706", width: 16, height: 16 }} />
+              <input type="checkbox" checked={isUsd} onChange={(e) => setCurrency(e.target.checked ? "USD" : "ARS")} style={{ accentColor: "var(--k-d97706)", width: 16, height: 16 }} />
               Los precios de esta factura están en <b>dólares (US$)</b>
             </label>
             {isUsd && (
@@ -526,7 +526,7 @@ export default function ComprasPage() {
                 <span className="cp-usd-in">
                   <i>$</i>
                   <input className="cp-in" value={dolar} onChange={(e) => { setDolar(e.target.value.replace(/[^\d.,]/g, "")); setErr(""); }} inputMode="decimal"
-                    placeholder={lastDolar ? `último: ${lastDolar}` : "Ej: 1500"} autoFocus style={!(rate > 0) ? { borderColor: "#f59e0b" } : undefined} />
+                    placeholder={lastDolar ? `último: ${lastDolar}` : "Ej: 1500"} autoFocus style={!(rate > 0) ? { borderColor: "var(--k-f59e0b)" } : undefined} />
                 </span>
                 <span className="cp-note">
                   {rate > 0 ? <>Total factura: <b>US$ {costTotalOrig.toLocaleString("es-AR", { maximumFractionDigits: 2 })}</b> = <b>{fmt(Math.round(costTotal * 100) / 100)}</b></>
@@ -548,7 +548,7 @@ export default function ComprasPage() {
               <div><label className="cp-lbl">FECHA</label><input className="cp-in" type="date" value={date} onChange={(e) => setDate(e.target.value)} /></div>
             </div>
             <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, cursor: "pointer" }}>
-              <input type="checkbox" checked={addIva} onChange={(e) => setAddIva(e.target.checked)} style={{ accentColor: "#00B4D8", width: 16, height: 16 }} />
+              <input type="checkbox" checked={addIva} onChange={(e) => setAddIva(e.target.checked)} style={{ accentColor: "var(--k-00b4d8)", width: 16, height: 16 }} />
               Los precios de la factura <b>no incluyen IVA</b> (factura A): sumar 21 % al costo
             </label>
             <div style={{ display: "flex", gap: 14, flexWrap: "wrap", alignItems: "center" }}>
@@ -563,9 +563,9 @@ export default function ComprasPage() {
               </label>
               {needsPct && (
                 <span style={{ display: "flex", gap: 6, alignItems: "center", fontSize: 13, flexWrap: "wrap" }}>
-                  {priceMode !== "pct" && <b style={{ fontSize: 12, color: "#047857" }}>Para los {newCount} artículos nuevos:</b>}
-                  <input className="cp-in" style={{ width: 70, ...(rPct === "" ? { borderColor: "#fca5a5" } : {}) }} value={rPct} onChange={(e) => setRPct(e.target.value)} placeholder="60" inputMode="decimal" /> % minorista
-                  <input className="cp-in" style={{ width: 70, ...(wPct === "" ? { borderColor: "#fca5a5" } : {}) }} value={wPct} onChange={(e) => setWPct(e.target.value)} placeholder="30" inputMode="decimal" /> % mayorista
+                  {priceMode !== "pct" && <b style={{ fontSize: 12, color: "var(--k-047857)" }}>Para los {newCount} artículos nuevos:</b>}
+                  <input className="cp-in" style={{ width: 70, ...(rPct === "" ? { borderColor: "var(--k-fca5a5)" } : {}) }} value={rPct} onChange={(e) => setRPct(e.target.value)} placeholder="60" inputMode="decimal" /> % minorista
+                  <input className="cp-in" style={{ width: 70, ...(wPct === "" ? { borderColor: "var(--k-fca5a5)" } : {}) }} value={wPct} onChange={(e) => setWPct(e.target.value)} placeholder="30" inputMode="decimal" /> % mayorista
                 </span>
               )}
             </div>
@@ -584,7 +584,7 @@ export default function ComprasPage() {
                 <div className="cp-note">Podés corregir el nombre, o tocar ↺ si en realidad ya existe con otro nombre.</div>
               </div>
               {newNoCat > 0 && (
-                <select className="cp-in" style={{ maxWidth: 260, borderColor: "#fca5a5" }} value=""
+                <select className="cp-in" style={{ maxWidth: 260, borderColor: "var(--k-fca5a5)" }} value=""
                   onChange={(e) => { const v = e.target.value; if (v) setLines((ls) => ls.map((l) => (l.create && !l.create.category_id ? { ...l, create: { ...l.create, category_id: v } } : l))); }}>
                   <option value="">Categoría para los {newNoCat} sin categoría…</option>
                   {categories.map((c, i) => <option key={c.id} value={c.id}>{catLabel(i, c.name)}</option>)}
@@ -608,8 +608,8 @@ export default function ComprasPage() {
                           {l.es || l.raw}
                           {l.es && l.es !== l.raw && <small>En la factura: {l.raw}</small>}
                           {l.code && <small>Código: {l.code}</small>}
-                          {l.byAi && l.product && <span className="cp-chip" style={{ background: "#ecfeff", color: "#0e7490" }}>✨ Mismo producto según la IA</span>}
-                          {(l.merged || 1) > 1 && <span className="cp-chip" style={{ background: "#f0fdf4", color: "#047857", marginLeft: 4 }}>{l.merged} renglones juntados</span>}
+                          {l.byAi && l.product && <span className="cp-chip" style={{ background: "var(--k-ecfeff)", color: "var(--k-0e7490)" }}>✨ Mismo producto según la IA</span>}
+                          {(l.merged || 1) > 1 && <span className="cp-chip" style={{ background: "var(--k-f0fdf4)", color: "var(--k-047857)", marginLeft: 4 }}>{l.merged} renglones juntados</span>}
                         </div>
                       ) : (
                         <input className="cp-in" placeholder="Descripción (opcional)" value={l.raw} onChange={(e) => upd(l.key, { raw: e.target.value })} />
@@ -666,7 +666,7 @@ export default function ComprasPage() {
 
           <div className="cp-card cp-sum">
             <div style={{ display: "grid", gap: 4 }}>
-              <span className="cp-note">{lines.length} renglones · {units} unidades{pending > 0 && <b style={{ color: "#b91c1c", fontSize: 13 }}> · faltan {pending} por emparejar</b>}</span>
+              <span className="cp-note">{lines.length} renglones · {units} unidades{pending > 0 && <b style={{ color: "var(--k-b91c1c)", fontSize: 13 }}> · faltan {pending} por emparejar</b>}</span>
               <span>Costo total{addIva ? " (con IVA)" : ""}: <b>{isUsd && !(rate > 0) ? "—" : fmt(Math.round(costTotal * ivaMul * 100) / 100)}</b>
                 {isUsd && <span className="cp-note"> · US$ {costTotalOrig.toLocaleString("es-AR", { maximumFractionDigits: 2 })}</span>}
                 {invoiceTotal != null && <span className="cp-note"> · la factura dice {isUsd ? `US$ ${invoiceTotal.toLocaleString("es-AR")}` : fmt(invoiceTotal)}</span>}</span>
@@ -681,7 +681,7 @@ export default function ComprasPage() {
                     <button type="button" className="cp-x" title="Quitar transporte" onClick={() => { setShowTransport(false); setTransport(""); setTransportInCost(false); }}>×</button>
                   </div>
                   <label className="cp-tr-chk">
-                    <input type="checkbox" checked={transportInCost} onChange={(e) => setTransportInCost(e.target.checked)} style={{ accentColor: "#10b981" }} />
+                    <input type="checkbox" checked={transportInCost} onChange={(e) => setTransportInCost(e.target.checked)} style={{ accentColor: "var(--k-10b981)" }} />
                     Repartirlo en el costo de los artículos (así la ganancia sale con el transporte incluido)
                   </label>
                   {transportAmt > 0 && !(isUsd && !(rate > 0)) && (
@@ -690,8 +690,8 @@ export default function ComprasPage() {
                 </div>
               )}
               {supplierId && (
-                <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, color: "#444", cursor: "pointer" }}>
-                  <input type="checkbox" checked={closeOrders} onChange={(e) => setCloseOrders(e.target.checked)} style={{ accentColor: "#10b981" }} />
+                <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, color: "var(--k-444444)", cursor: "pointer" }}>
+                  <input type="checkbox" checked={closeOrders} onChange={(e) => setCloseOrders(e.target.checked)} style={{ accentColor: "var(--k-10b981)" }} />
                   Marcar como recibidos los pedidos por WhatsApp enviados a este proveedor
                 </label>
               )}

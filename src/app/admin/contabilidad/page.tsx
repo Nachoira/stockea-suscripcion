@@ -123,71 +123,71 @@ function Patrimonio({ p, disponible, sinCosto, onSaved }: {
 
 const CSS = `
   .ct{display:flex;flex-direction:column;gap:14px}
-  .ct-tabs{display:flex;gap:4px;border-bottom:1px solid #e5e7eb;margin:2px 0 4px}
-  .ct-tabs button{padding:9px 14px;border:0;background:none;font-family:inherit;font-size:14px;font-weight:600;color:#667085;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
-  .ct-tabs button.on{color:#db2777;border-bottom-color:#db2777}
+  .ct-tabs{display:flex;gap:4px;border-bottom:1px solid var(--k-e5e7eb);margin:2px 0 4px}
+  .ct-tabs button{padding:9px 14px;border:0;background:none;font-family:inherit;font-size:14px;font-weight:600;color:var(--k-667085);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+  .ct-tabs button.on{color:var(--k-db2777);border-bottom-color:var(--k-db2777)}
   .ct-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
   .ct-chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
   .ct-copia{display:block;margin-top:6px;font-size:12px;font-weight:600}
-  .ct-copia.ok{color:#047857}
-  .ct-copia.mal{color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;padding:5px 9px;border-radius:8px;width:fit-content;max-width:100%}
-  .ct-copia.gris{color:#9ca3af;font-weight:500}
-  .ct-backup{margin-top:8px;padding:6px 12px;border-radius:9px;border:1px solid #bbf7d0;background:#f0fdf4;color:#047857;font-size:12.5px;font-weight:600;font-family:inherit;cursor:pointer}
-  .ct-backup:hover:not(:disabled){background:#dcfce7}
+  .ct-copia.ok{color:var(--k-047857)}
+  .ct-copia.mal{color:var(--k-b91c1c);background:var(--k-fef2f2);border:1px solid var(--k-fecaca);padding:5px 9px;border-radius:8px;width:fit-content;max-width:100%}
+  .ct-copia.gris{color:var(--k-9ca3af);font-weight:500}
+  .ct-backup{margin-top:8px;padding:6px 12px;border-radius:9px;border:1px solid var(--k-bbf7d0);background:var(--k-f0fdf4);color:var(--k-047857);font-size:12.5px;font-weight:600;font-family:inherit;cursor:pointer}
+  .ct-backup:hover:not(:disabled){background:var(--k-dcfce7)}
   .ct-backup:disabled{opacity:.6;cursor:default}
-  .ct-chip{padding:7px 12px;border-radius:9px;border:1px solid #e5e7eb;background:#fff;font-size:13px;font-weight:600;font-family:inherit;color:#555;cursor:pointer}
-  .ct-chip.on{border-color:rgba(0,180,216,.5);background:rgba(0,180,216,.1);color:#0891b2}
-  .ct-date{padding:6px 9px;border:1px solid #e5e7eb;border-radius:9px;font-family:inherit;font-size:13px;background:#fff}
-  .ct-card{background:#fff;border:1px solid #eaecf0;border-radius:15px;padding:16px 18px;min-width:0}
+  .ct-chip{padding:7px 12px;border-radius:9px;border:1px solid var(--k-e5e7eb);background:var(--k-ffffff);font-size:13px;font-weight:600;font-family:inherit;color:var(--k-555555);cursor:pointer}
+  .ct-chip.on{border-color:rgba(163,230,53,.5);background:rgba(163,230,53,.1);color:var(--k-0891b2)}
+  .ct-date{padding:6px 9px;border:1px solid var(--k-e5e7eb);border-radius:9px;font-family:inherit;font-size:13px;background:var(--k-ffffff)}
+  .ct-card{background:var(--k-ffffff);border:1px solid var(--k-eaecf0);border-radius:15px;padding:16px 18px;min-width:0}
   .ct-card h3{font-size:15px;font-weight:700}
-  .ct-card .sub{font-size:12px;color:#98a2b3;margin-top:1px}
+  .ct-card .sub{font-size:12px;color:var(--k-98a2b3);margin-top:1px}
   .ct-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .ct-kpi{background:#fff;border:1px solid #eaecf0;border-radius:14px;padding:13px 15px;min-width:0}
-  .ct-kpi .k{font-size:11px;font-weight:700;color:#98a2b3;text-transform:uppercase;letter-spacing:.05em}
+  .ct-kpi{background:var(--k-ffffff);border:1px solid var(--k-eaecf0);border-radius:14px;padding:13px 15px;min-width:0}
+  .ct-kpi .k{font-size:11px;font-weight:700;color:var(--k-98a2b3);text-transform:uppercase;letter-spacing:.05em}
   .ct-kpi .v{font-size:22px;font-weight:800;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .ct-kpi .s{font-size:12px;color:#667085;margin-top:2px}
-  .ct-kpi.hl{background:linear-gradient(135deg,#0e7490,#0891b2);border-color:transparent;color:#fff}
+  .ct-kpi .s{font-size:12px;color:var(--k-667085);margin-top:2px}
+  .ct-kpi.hl{background:linear-gradient(135deg,#1f2d0c,#33490f);border-color:transparent;color:var(--k-ffffff)}
   .ct-kpi.hl .k,.ct-kpi.hl .s{color:rgba(255,255,255,.8)}
-  .ct-kpi.act{background:linear-gradient(135deg,#0f3a6b,#1c5799);border-color:transparent;color:#fff}
+  .ct-kpi.act{background:linear-gradient(135deg,#1a2230,#243044);border-color:transparent;color:var(--k-ffffff)}
   .ct-kpi.act .k,.ct-kpi.act .s{color:rgba(255,255,255,.82)}
   .ct-kpi.act{grid-column:span 2}.ct-kpi.act .v{font-size:26px}
   @media(min-width:700px) and (max-width:1099px){ .ct-kpi.act{grid-column:1 / -1} }
   @media(max-width:699px){ .ct-kpi .v{font-size:18px} .ct-kpi.act .v{font-size:24px} }
-  .ct-warn{padding:10px 14px;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;font-size:13px;color:#92400e}
+  .ct-warn{padding:10px 14px;background:var(--k-fffbeb);border:1px solid var(--k-fde68a);border-radius:10px;font-size:13px;color:var(--k-92400e)}
   .ct-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
   .ct-tbl{width:100%;border-collapse:collapse;font-size:13px}
-  .ct-tbl th{text-align:left;font-size:11px;color:#98a2b3;font-weight:700;text-transform:uppercase;padding:8px 8px;border-bottom:1px solid #eaecf0;white-space:nowrap}
-  .ct-tbl td{padding:8px;border-bottom:1px solid #f2f4f7;white-space:nowrap}
+  .ct-tbl th{text-align:left;font-size:11px;color:var(--k-98a2b3);font-weight:700;text-transform:uppercase;padding:8px 8px;border-bottom:1px solid var(--k-eaecf0);white-space:nowrap}
+  .ct-tbl td{padding:8px;border-bottom:1px solid var(--k-f2f4f7);white-space:nowrap}
   .ct-tbl td.n,.ct-tbl th.n{text-align:right}
   .ct-tbl td.name{white-space:normal;min-width:140px}
   .ct-scroll{overflow-x:auto;margin-top:10px}
-  .ct-split{display:flex;gap:3px;height:12px;border-radius:6px;overflow:hidden;background:#f2f4f7;margin-top:12px}
+  .ct-split{display:flex;gap:3px;height:12px;border-radius:6px;overflow:hidden;background:var(--k-f2f4f7);margin-top:12px}
   .ct-legend{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px;flex-wrap:wrap}
   .ct-sw{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
-  .ct-empty{font-size:13px;color:#98a2b3;padding:18px 0;text-align:center}
-  .ct-tip{position:absolute;transform:translateX(-50%);background:#101828;color:#fff;border-radius:9px;padding:7px 10px;font-size:12px;white-space:nowrap;pointer-events:none;z-index:5}
-  .ct-tip span{color:#c7c9d1}
-  .ct-cap{background:linear-gradient(135deg,#0f172a,#1e3a5f);color:#fff;border-radius:16px;padding:18px 20px;display:grid;gap:14px}
+  .ct-empty{font-size:13px;color:var(--k-98a2b3);padding:18px 0;text-align:center}
+  .ct-tip{position:absolute;transform:translateX(-50%);background:var(--k-101828);color:var(--k-ffffff);border-radius:9px;padding:7px 10px;font-size:12px;white-space:nowrap;pointer-events:none;z-index:5}
+  .ct-tip span{color:var(--k-c7c9d1)}
+  .ct-cap{background:linear-gradient(135deg,#12161c,#1c2430);color:var(--k-ffffff);border-radius:16px;padding:18px 20px;display:grid;gap:14px}
   .ct-cap .k{font-size:11px;font-weight:700;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.06em}
   .ct-cap-big{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
   .ct-cap-tot{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px;min-width:0}
   .ct-cap-tot.main{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3)}
   .ct-cap-tot .v{font-size:clamp(20px,2.4vw,28px);font-weight:800;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
   .ct-cap-tot .s{font-size:11px;color:rgba(255,255,255,.65);margin-top:2px}
-  .ct-cap-warn{font-size:12px;color:#fde68a}
-  .ct-pat{background:linear-gradient(135deg,#0f3a6b,#1c5799);color:#fff;border-radius:16px;padding:18px 20px}
+  .ct-cap-warn{font-size:12px;color:var(--k-fde68a)}
+  .ct-pat{background:linear-gradient(135deg,#1a2230,#243044);color:var(--k-ffffff);border-radius:16px;padding:18px 20px}
   .ct-pat .k{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:rgba(255,255,255,.8)}
   .ct-pat .s{font-size:11.5px;color:rgba(255,255,255,.7)}
   .ct-pat-tot{font-size:clamp(26px,3.4vw,38px);font-weight:800;margin:2px 0;font-variant-numeric:tabular-nums}
   .ct-pat-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin-top:12px}
   .ct-pat-form{display:grid;gap:10px;margin-top:12px;max-width:520px}
   .ct-pat-form label{display:grid;gap:4px;font-size:12px;font-weight:700;color:rgba(255,255,255,.85)}
-  .ct-pat-form input{padding:10px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.35);background:#fff;color:#111;font-size:15px;font-family:inherit}
+  .ct-pat-form input{padding:10px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.35);background:var(--k-ffffff);color:var(--k-111111);font-size:15px;font-family:inherit}
   .ct-pat-form small{font-weight:500;color:rgba(255,255,255,.75)}
-  .ct-pat-form small button{margin-left:6px;border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:6px;padding:2px 8px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit}
-  .ct-pat-err{color:#fecaca;font-size:12.5px;font-weight:700}
-  .ct-cap-btn.ok{background:#16a34a;border-color:#16a34a}
-  .ct-cap-btn{justify-self:start;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:9px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+  .ct-pat-form small button{margin-left:6px;border:0;background:rgba(255,255,255,.2);color:var(--k-ffffff);border-radius:6px;padding:2px 8px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit}
+  .ct-pat-err{color:var(--k-fecaca);font-size:12.5px;font-weight:700}
+  .ct-cap-btn.ok{background:var(--k-16a34a);border-color:var(--k-16a34a)}
+  .ct-cap-btn{justify-self:start;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:var(--k-ffffff);border-radius:9px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
   .ct-cap-tbl{width:100%;border-collapse:collapse;font-size:13px}
   .ct-cap-tbl th{text-align:left;font-size:11px;color:rgba(255,255,255,.6);font-weight:700;text-transform:uppercase;padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.15)}
   .ct-cap-tbl td{padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.08)}
@@ -236,7 +236,7 @@ function DayChart({ data }: { data: Data["byDay"] }) {
   const few = data.length <= 14;
   return (
     <div style={{ position: "relative", height: H + 26, marginTop: 14 }} onMouseLeave={() => setHover(null)}>
-      <div style={{ position: "absolute", left: 0, right: 0, top: H, height: 1, background: "#eaecf0" }} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: H, height: 1, background: "var(--k-eaecf0)" }} />
       <div style={{ display: "grid", gridTemplateColumns: `repeat(${data.length}, 1fr)`, height: "100%" }}>
         {data.map((d, i) => {
           const h = d.total > 0 ? Math.max(3, (d.total / max) * (H - 10)) : 0;
@@ -244,12 +244,12 @@ function DayChart({ data }: { data: Data["byDay"] }) {
           const ph = d.total > 0 ? (profit / d.total) * h : 0;
           return (
             <div key={d.day} style={{ position: "relative" }} onMouseEnter={() => setHover(i)} onClick={() => setHover(i)}>
-              <div style={{ position: "absolute", inset: "0 1px 24px", borderRadius: 6, background: hover === i ? "rgba(0,180,216,.08)" : "transparent" }} />
-              <div style={{ position: "absolute", left: "50%", transform: "translateX(-50%)", top: H - h, width: few ? "min(28px,60%)" : "70%", height: h, borderRadius: "4px 4px 0 0", background: "#a5e3f0", overflow: "hidden" }}>
-                <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: ph, background: "#0891b2" }} />
+              <div style={{ position: "absolute", inset: "0 1px 24px", borderRadius: 6, background: hover === i ? "rgba(163,230,53,.08)" : "transparent" }} />
+              <div style={{ position: "absolute", left: "50%", transform: "translateX(-50%)", top: H - h, width: few ? "min(28px,60%)" : "70%", height: h, borderRadius: "4px 4px 0 0", background: "var(--k-a5e3f0)", overflow: "hidden" }}>
+                <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: ph, background: "var(--k-0891b2)" }} />
               </div>
               {(few || i % Math.ceil(data.length / 10) === 0 || i === data.length - 1) && (
-                <div style={{ position: "absolute", left: 0, right: 0, top: H + 6, textAlign: "center", fontSize: 10, color: "#98a2b3" }}>{dayLabel(d.day)}</div>
+                <div style={{ position: "absolute", left: 0, right: 0, top: H + 6, textAlign: "center", fontSize: 10, color: "var(--k-98a2b3)" }}>{dayLabel(d.day)}</div>
               )}
               {hover === i && (
                 <div className="ct-tip" style={{ left: "50%", bottom: 30 + h }}>
@@ -363,7 +363,7 @@ export default function ContabilidadPage() {
       <div className="ct-head">
         <div>
           <h1 style={{ fontSize: 22, fontWeight: 700 }}>Contabilidad</h1>
-          <p style={{ fontSize: 13, color: "#888", marginTop: 2, display: tab !== "resumen" ? "none" : undefined }}>
+          <p style={{ fontSize: 13, color: "var(--k-888888)", marginTop: 2, display: tab !== "resumen" ? "none" : undefined }}>
             {desde === hasta ? dayLabel(desde, true) : `Del ${dayLabel(desde, true)} al ${dayLabel(hasta, true)}`}
             {loading && " · actualizando…"}
           </p>
@@ -377,7 +377,7 @@ export default function ContabilidadPage() {
           {preset === "custom" && (
             <>
               <input type="date" className="ct-date" value={desde} max={hasta} onChange={(e) => e.target.value && setRange([e.target.value, hasta])} />
-              <span style={{ color: "#999" }}>a</span>
+              <span style={{ color: "var(--k-999999)" }}>a</span>
               <input type="date" className="ct-date" value={hasta} min={desde} onChange={(e) => e.target.value && setRange([desde, e.target.value])} />
             </>
           )}
@@ -399,7 +399,7 @@ export default function ContabilidadPage() {
             onChange={() => { setVentasKey((k) => k + 1); load(); window.dispatchEvent(new Event("admin:refresh-badges")); }} />
         </>
       ) : (<>
-      {err && <div className="ct-warn" style={{ background: "#fef2f2", borderColor: "#fecaca", color: "#b91c1c" }}>{err}</div>}
+      {err && <div className="ct-warn" style={{ background: "var(--k-fef2f2)", borderColor: "var(--k-fecaca)", color: "var(--k-b91c1c)" }}>{err}</div>}
       {!d && !err && <div className="ct-card ct-empty">Cargando…</div>}
 
       {d && (
@@ -419,7 +419,7 @@ export default function ContabilidadPage() {
               <div className="ct-cap-tot main"><div className="k">A precio minorista</div><div className="v">{fmt(d.capital.retail_value)}</div><div className="s">Si se vende todo al público</div></div>
               <div className="ct-cap-tot"><div className="k">A precio mayorista</div><div className="v">{fmt(d.capital.wholesale_value)}</div><div className="s">Si se vende todo por mayor</div></div>
               <div className="ct-cap-tot"><div className="k">Al costo · Activos</div><div className="v">{fmt(d.capital.cost_value)}</div><div className="s">Lo que pagaste por el stock</div></div>
-              <div className="ct-cap-tot"><div className="k">Ganancia posible</div><div className="v" style={{ color: "#6ee7b7" }}>{fmt(d.capital.retail_value - d.capital.cost_value - d.capital.no_cost_retail)}</div><div className="s">Minorista − costo</div></div>
+              <div className="ct-cap-tot"><div className="k">Ganancia posible</div><div className="v" style={{ color: "var(--k-6ee7b7)" }}>{fmt(d.capital.retail_value - d.capital.cost_value - d.capital.no_cost_retail)}</div><div className="s">Minorista − costo</div></div>
             </div>
             {d.capital.no_wholesale_products > 0 && (
               <div className="ct-cap-warn ct-cap-full" style={{ color: "rgba(255,255,255,.7)" }}>
@@ -472,17 +472,17 @@ export default function ContabilidadPage() {
             </div>
             <div className="ct-kpi">
               <div className="k">Gastos y retiros</div>
-              <div className="v" style={{ color: d.movements.expense > 0 ? "#b45309" : undefined }}>{fmt(d.movements.expense)}</div>
+              <div className="v" style={{ color: d.movements.expense > 0 ? "var(--k-b45309)" : undefined }}>{fmt(d.movements.expense)}</div>
               <div className="s">{d.movements.income > 0 ? `Ingresos extra ${fmt(d.movements.income)}` : "Salidas de caja"}</div>
             </div>
             <div className="ct-kpi" style={{ cursor: "pointer" }} onClick={() => setTab("perdidas")} title="Ver las pérdidas">
               <div className="k">Pérdidas</div>
-              <div className="v" style={{ color: (d.losses?.cost || 0) > 0 ? "#b42318" : undefined }}>{fmt(d.losses?.cost || 0)}</div>
+              <div className="v" style={{ color: (d.losses?.cost || 0) > 0 ? "var(--k-b42318)" : undefined }}>{fmt(d.losses?.cost || 0)}</div>
               <div className="s">{d.losses?.units ? `${d.losses.units} u. rotas, devueltas o en mal estado` : "Rotos, devueltos, mal estado"}</div>
             </div>
             <div className="ct-kpi">
               <div className="k">Resultado</div>
-              <div className="v" style={{ color: d.net >= 0 ? "#047857" : "#b42318" }}>{fmt(d.net)}</div>
+              <div className="v" style={{ color: d.net >= 0 ? "var(--k-047857)" : "var(--k-b42318)" }}>{fmt(d.net)}</div>
               <div className="s">Ganancia − gastos − pérdidas</div>
             </div>
           </div>
@@ -497,7 +497,7 @@ export default function ContabilidadPage() {
           <div className="ct-grid wide">
             <div className="ct-card">
               <h3>Ventas por día</h3>
-              <p className="sub"><span className="ct-sw" style={{ background: "#0891b2" }} />Ganancia <span className="ct-sw" style={{ background: "#a5e3f0", marginLeft: 10 }} />Costo</p>
+              <p className="sub"><span className="ct-sw" style={{ background: "var(--k-0891b2)" }} />Ganancia <span className="ct-sw" style={{ background: "var(--k-a5e3f0)", marginLeft: 10 }} />Costo</p>
               {d.sales.total === 0 ? <div className="ct-empty">No hay ventas en este período.</div> : <DayChart data={d.byDay} />}
             </div>
             <div className="ct-card">
@@ -506,18 +506,18 @@ export default function ContabilidadPage() {
               {paid === 0 ? <div className="ct-empty">Sin cobros.</div> : (
                 <>
                   <div className="ct-split">
-                    {d.payments.cash > 0 && <div style={{ flex: d.payments.cash, background: "#10b981" }} />}
-                    {d.payments.transfer > 0 && <div style={{ flex: d.payments.transfer, background: "#6366f1" }} />}
+                    {d.payments.cash > 0 && <div style={{ flex: d.payments.cash, background: "var(--k-10b981)" }} />}
+                    {d.payments.transfer > 0 && <div style={{ flex: d.payments.transfer, background: "var(--k-6366f1)" }} />}
                   </div>
                   <div className="ct-legend">
-                    <span><span className="ct-sw" style={{ background: "#10b981" }} />Efectivo {pct(cashPct)} · <b>{fmt(d.payments.cash)}</b></span>
-                    <span><span className="ct-sw" style={{ background: "#6366f1" }} />Transferencia {pct(1 - cashPct)} · <b>{fmt(d.payments.transfer)}</b></span>
+                    <span><span className="ct-sw" style={{ background: "var(--k-10b981)" }} />Efectivo {pct(cashPct)} · <b>{fmt(d.payments.cash)}</b></span>
+                    <span><span className="ct-sw" style={{ background: "var(--k-6366f1)" }} />Transferencia {pct(1 - cashPct)} · <b>{fmt(d.payments.transfer)}</b></span>
                   </div>
                 </>
               )}
-              <div style={{ borderTop: "1px dashed #eaecf0", marginTop: 16, paddingTop: 12, fontSize: 13, display: "grid", gap: 6 }}>
-                <div style={{ display: "flex", justifyContent: "space-between" }}><span style={{ color: "#667085" }}>Descuentos dados</span><b>{fmt(d.sales.discount)}</b></div>
-                <div style={{ display: "flex", justifyContent: "space-between" }}><span style={{ color: "#667085" }}>Ventas anuladas</span><b>{d.sales.voided_count} · {fmt(d.sales.voided_total)}</b></div>
+              <div style={{ borderTop: "1px dashed var(--k-eaecf0)", marginTop: 16, paddingTop: 12, fontSize: 13, display: "grid", gap: 6 }}>
+                <div style={{ display: "flex", justifyContent: "space-between" }}><span style={{ color: "var(--k-667085)" }}>Descuentos dados</span><b>{fmt(d.sales.discount)}</b></div>
+                <div style={{ display: "flex", justifyContent: "space-between" }}><span style={{ color: "var(--k-667085)" }}>Ventas anuladas</span><b>{d.sales.voided_count} · {fmt(d.sales.voided_total)}</b></div>
               </div>
               <h3 style={{ marginTop: 18 }}>Por vendedor</h3>
               {d.bySeller.length === 0 ? <div className="ct-empty">Sin ventas.</div> : (
@@ -543,7 +543,7 @@ export default function ContabilidadPage() {
                       {d.topProducts.map((p, i) => (
                         <tr key={i}>
                           <td className="name">{p.name}</td><td className="n">{p.units}</td><td className="n">{fmt(p.total)}</td>
-                          <td className="n" style={{ color: "#047857", fontWeight: 700 }}>{p.cost === null ? "—" : fmt(p.total - p.cost)}</td>
+                          <td className="n" style={{ color: "var(--k-047857)", fontWeight: 700 }}>{p.cost === null ? "—" : fmt(p.total - p.cost)}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -582,7 +582,7 @@ export default function ContabilidadPage() {
                       {d.movements.list.map((m) => (
                         <tr key={m.id}>
                           <td>{fmtDT(m.created_at)}</td><td className="name">{m.reason}</td><td>{m.method === "cash" ? "Efectivo" : "Transf."}</td>
-                          <td className="n" style={{ fontWeight: 700, color: m.type === "income" ? "#047857" : "#b45309" }}>{m.type === "income" ? "+" : "−"} {fmt(m.amount)}</td>
+                          <td className="n" style={{ fontWeight: 700, color: m.type === "income" ? "var(--k-047857)" : "var(--k-b45309)" }}>{m.type === "income" ? "+" : "−"} {fmt(m.amount)}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -601,7 +601,7 @@ export default function ContabilidadPage() {
                         <tr key={s.id} title={s.notes || undefined}>
                           <td>{fmtDT(s.closed_at)}</td><td>{s.closed_by || "—"}</td>
                           <td className="n">{fmt(s.sales_total)}</td><td className="n">{fmt(s.expected_cash)}</td><td className="n">{fmt(s.counted_cash)}</td>
-                          <td className="n" style={{ fontWeight: 700, color: s.difference === 0 ? "#047857" : s.difference > 0 ? "#b45309" : "#b42318" }}>
+                          <td className="n" style={{ fontWeight: 700, color: s.difference === 0 ? "var(--k-047857)" : s.difference > 0 ? "var(--k-b45309)" : "var(--k-b42318)" }}>
                             {s.difference > 0 ? "+" : ""}{fmt(s.difference)}
                           </td>
                         </tr>

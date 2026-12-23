@@ -56,82 +56,82 @@ const CSS = `
   .rp{display:flex;flex-direction:column;gap:12px}
   .rp-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
   .rp-stats{display:flex;gap:8px;flex-wrap:wrap}
-  .rp-stat{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:7px 12px;font-size:12px;color:#667085}
-  .rp-stat b{font-size:15px;color:#1a1a1a;margin-right:4px}
+  .rp-stat{background:var(--k-ffffff);border:1px solid var(--k-e5e7eb);border-radius:10px;padding:7px 12px;font-size:12px;color:var(--k-667085)}
+  .rp-stat b{font-size:15px;color:var(--k-1a1a1a);margin-right:4px}
 
   .rp-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
-  .rp-box{background:#fff;border:1px solid #e5e7eb;border-radius:15px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+  .rp-box{background:var(--k-ffffff);border:1px solid var(--k-e5e7eb);border-radius:15px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
 
   /* Lista de proveedores */
-  .rp-list-search{padding:10px;border-bottom:1px solid #f2f4f7}
-  .rp-in{width:100%;padding:9px 11px;border:1px solid #e5e7eb;border-radius:9px;font-size:13px;font-family:inherit;outline:none;background:#fff}
-  .rp-in:focus{border-color:#00B4D8;box-shadow:0 0 0 3px rgba(0,180,216,.12)}
+  .rp-list-search{padding:10px;border-bottom:1px solid var(--k-f2f4f7)}
+  .rp-in{width:100%;padding:9px 11px;border:1px solid var(--k-e5e7eb);border-radius:9px;font-size:13px;font-family:inherit;outline:none;background:var(--k-ffffff)}
+  .rp-in:focus{border-color:var(--k-00b4d8);box-shadow:0 0 0 3px rgba(163,230,53,.12)}
   .rp-list{overflow-y:auto;min-height:0}
-  .rp-li{display:flex;align-items:center;gap:10px;width:100%;padding:11px 14px;border:none;border-bottom:1px solid #f4f5f7;background:#fff;text-align:left;cursor:pointer;font-family:inherit;color:inherit}
-  .rp-li:hover{background:#fafbfc}
-  .rp-li.on{background:rgba(0,180,216,.08);box-shadow:inset 3px 0 0 #00B4D8}
+  .rp-li{display:flex;align-items:center;gap:10px;width:100%;padding:11px 14px;border:none;border-bottom:1px solid var(--k-f4f5f7);background:var(--k-ffffff);text-align:left;cursor:pointer;font-family:inherit;color:inherit}
+  .rp-li:hover{background:var(--k-fafbfc)}
+  .rp-li.on{background:rgba(163,230,53,.08);box-shadow:inset 3px 0 0 var(--k-00b4d8)}
   .rp-li-main{flex:1;min-width:0}
   .rp-li-name{font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .rp-li-sub{font-size:12px;color:#888;margin-top:1px}
+  .rp-li-sub{font-size:12px;color:var(--k-888888);margin-top:1px}
   .rp-count{min-width:28px;height:24px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-  .rp-count.go{background:#25D366;color:#fff}
-  .rp-count.done{background:#eef2f6;color:#667085}
-  .rp-count.warn{background:#fff4e5;color:#b45309}
-  .rp-sep{padding:8px 14px 6px;font-size:11px;font-weight:700;color:#98a2b3;text-transform:uppercase;letter-spacing:.05em;background:#fafbfc;border-bottom:1px solid #f2f4f7}
+  .rp-count.go{background:var(--k-25d366);color:var(--k-ffffff)}
+  .rp-count.done{background:var(--k-eef2f6);color:var(--k-667085)}
+  .rp-count.warn{background:var(--k-fff4e5);color:var(--k-b45309)}
+  .rp-sep{padding:8px 14px 6px;font-size:11px;font-weight:700;color:var(--k-98a2b3);text-transform:uppercase;letter-spacing:.05em;background:var(--k-fafbfc);border-bottom:1px solid var(--k-f2f4f7)}
 
   /* Pedido del proveedor elegido */
-  .rp-dh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid #f2f4f7;flex-wrap:wrap}
+  .rp-dh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--k-f2f4f7);flex-wrap:wrap}
   .rp-dname{font-size:17px;font-weight:800}
-  .rp-dsub{font-size:12px;color:#888;margin-top:2px}
-  .rp-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 18px;border-bottom:1px solid #f2f4f7;background:#fafbfc}
+  .rp-dsub{font-size:12px;color:var(--k-888888);margin-top:2px}
+  .rp-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 18px;border-bottom:1px solid var(--k-f2f4f7);background:var(--k-fafbfc)}
   .rp-items{overflow-y:auto;min-height:0;flex:1}
-  .rp-row{display:grid;grid-template-columns:22px 36px minmax(0,1fr) auto 84px;gap:10px;align-items:center;padding:8px 18px;border-bottom:1px solid #f6f7f9;cursor:pointer}
-  .rp-row:hover{background:#fcfcfd}
+  .rp-row{display:grid;grid-template-columns:22px 36px minmax(0,1fr) auto 84px;gap:10px;align-items:center;padding:8px 18px;border-bottom:1px solid var(--k-f6f7f9);cursor:pointer}
+  .rp-row:hover{background:var(--k-fcfcfd)}
   .rp-row.off{opacity:.5}
-  .rp-img{width:36px;height:36px;border-radius:8px;object-fit:cover;background:#f3f4f6}
+  .rp-img{width:36px;height:36px;border-radius:8px;object-fit:cover;background:var(--k-f3f4f6)}
   .rp-pname{font-size:13px;font-weight:600;line-height:1.35;white-space:normal;overflow-wrap:anywhere}  /* nombre completo, en varias líneas si hace falta */
-  .rp-meta{font-size:11px;color:#9ca3af;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rp-meta{font-size:11px;color:var(--k-9ca3af);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .rp-stock{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
   .rp-qty{display:flex;align-items:center;gap:4px}
-  .rp-qty input{width:50px;padding:6px 4px;text-align:center;border:1px solid #e5e7eb;border-radius:7px;font:inherit;font-weight:700;font-size:14px}
-  .rp-qty span{font-size:11px;color:#888}
-  .rp-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 18px;border-top:1px solid #f2f4f7;font-size:12px;color:#667085;background:#fff;flex-wrap:wrap}
-  .rp-pill{font-size:10px;font-weight:700;padding:1px 7px;border-radius:6px;background:rgba(99,102,241,.1);color:#4f46e5}
+  .rp-qty input{width:50px;padding:6px 4px;text-align:center;border:1px solid var(--k-e5e7eb);border-radius:7px;font:inherit;font-weight:700;font-size:14px}
+  .rp-qty span{font-size:11px;color:var(--k-888888)}
+  .rp-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 18px;border-top:1px solid var(--k-f2f4f7);font-size:12px;color:var(--k-667085);background:var(--k-ffffff);flex-wrap:wrap}
+  .rp-pill{font-size:10px;font-weight:700;padding:1px 7px;border-radius:6px;background:rgba(99,102,241,.1);color:var(--k-4f46e5)}
 
-  .rp-wa{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;border:none;background:#25D366;color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
-  .rp-wa:disabled{background:#d1d5db;cursor:not-allowed}
-  .rp-wa:not(:disabled):hover{background:#1ebe5b}
-  .rp-btn{padding:6px 11px;border-radius:8px;border:1px solid #e5e7eb;background:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;color:#444;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
-  .rp-btn.green{color:#047857;border-color:rgba(16,185,129,.4);background:rgba(16,185,129,.08)}
+  .rp-wa{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;border:none;background:var(--k-25d366);color:var(--k-ffffff);font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
+  .rp-wa:disabled{background:var(--k-d1d5db);cursor:not-allowed}
+  .rp-wa:not(:disabled):hover{background:var(--k-1ebe5b)}
+  .rp-btn{padding:6px 11px;border-radius:8px;border:1px solid var(--k-e5e7eb);background:var(--k-ffffff);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;color:var(--k-444444);white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
+  .rp-btn.green{color:var(--k-047857);border-color:rgba(16,185,129,.4);background:rgba(16,185,129,.08)}
   .rp-back{display:none}
-  .rp-warn{padding:9px 18px;background:#fffbeb;border-bottom:1px solid #fde68a;font-size:12px;color:#92400e}
-  .rp-empty{padding:40px 20px;text-align:center;color:#667085;font-size:14px}
-  .rp-err{padding:10px 14px;border-radius:10px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;font-size:13px}
-  .rp-msg{padding:10px 14px;border-radius:10px;background:#ecfdf5;border:1px solid #a7f3d0;color:#047857;font-size:13px}
-  .rp-order{padding:12px 18px;border-bottom:1px solid #f4f5f7;display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+  .rp-warn{padding:9px 18px;background:var(--k-fffbeb);border-bottom:1px solid var(--k-fde68a);font-size:12px;color:var(--k-92400e)}
+  .rp-empty{padding:40px 20px;text-align:center;color:var(--k-667085);font-size:14px}
+  .rp-err{padding:10px 14px;border-radius:10px;background:var(--k-fef2f2);border:1px solid var(--k-fecaca);color:var(--k-b91c1c);font-size:13px}
+  .rp-msg{padding:10px 14px;border-radius:10px;background:var(--k-ecfdf5);border:1px solid var(--k-a7f3d0);color:var(--k-047857);font-size:13px}
+  .rp-order{padding:12px 18px;border-bottom:1px solid var(--k-f4f5f7);display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
   /* Pedidos enviados: una tarjeta por pedido, un producto por renglón */
-  .rp-ocard{border:1px solid #e9ecf1;border-radius:12px;background:#fff;overflow:hidden;flex-shrink:0}
-  .rp-ohead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:12px 14px;background:#fafbfc;border-bottom:1px solid #eef0f3}
-  .rp-oname{font-size:15px;font-weight:800;color:#1a1a1a}
-  .rp-ometa{font-size:12px;color:#888;margin-top:2px}
-  .rp-ometa b{color:#475467}
+  .rp-ocard{border:1px solid var(--k-e9ecf1);border-radius:12px;background:var(--k-ffffff);overflow:hidden;flex-shrink:0}
+  .rp-ohead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:12px 14px;background:var(--k-fafbfc);border-bottom:1px solid var(--k-eef0f3)}
+  .rp-oname{font-size:15px;font-weight:800;color:var(--k-1a1a1a)}
+  .rp-ometa{font-size:12px;color:var(--k-888888);margin-top:2px}
+  .rp-ometa b{color:var(--k-475467)}
   .rp-olist{padding:6px 14px}
-  .rp-oline{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px dashed #f0f2f5;font-size:13.5px}
+  .rp-oline{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px dashed var(--k-f0f2f5);font-size:13.5px}
   .rp-oline:last-of-type{border-bottom:0}
-  .rp-oline b{text-align:right;font-weight:800;color:#0e7490}
-  .rp-oline b::after{content:" ×";color:#98a2b3;font-weight:600}
-  .rp-oline span{color:#1f2937;word-break:break-word}
-  .rp-omore{margin:4px 0 2px 54px;border:0;background:none;color:#0891b2;font-weight:700;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 0}
-  .rp-oacts{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;padding:10px 14px;border-top:1px solid #eef0f3}
+  .rp-oline b{text-align:right;font-weight:800;color:var(--k-0e7490)}
+  .rp-oline b::after{content:" ×";color:var(--k-98a2b3);font-weight:600}
+  .rp-oline span{color:var(--k-1f2937);word-break:break-word}
+  .rp-omore{margin:4px 0 2px 54px;border:0;background:none;color:var(--k-0891b2);font-weight:700;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 0}
+  .rp-oacts{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--k-eef0f3)}
 
   /* Barra del pedido (abajo) y ventana del mensaje */
-  .rp-bar{position:sticky;bottom:10px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#0f172a;color:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 10px 30px rgba(15,23,42,.25)}
+  .rp-bar{position:sticky;bottom:10px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--k-0f172a);color:var(--k-ffffff);border-radius:14px;padding:12px 16px;box-shadow:0 10px 30px rgba(15,23,42,.25)}
   .rp-bar b{font-size:16px}
-  .rp-bar .rp-btn{background:transparent;color:#cbd5e1;border-color:#334155}
+  .rp-bar .rp-btn{background:transparent;color:var(--k-cbd5e1);border-color:var(--k-334155)}
   .rp-modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:300;display:flex;align-items:center;justify-content:center;padding:16px}
-  .rp-modal{background:#fff;border-radius:16px;width:min(640px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;overflow:hidden}
-  .rp-modal textarea{width:100%;min-height:260px;flex:1;padding:12px;border:1px solid #e5e7eb;border-radius:10px;font:inherit;font-size:13px;line-height:1.5;resize:vertical;background:#f0fdf4;box-sizing:border-box}
-  .rp-steps{font-size:12px;color:#475467;background:#f8fafc;border:1px solid #eef2f6;border-radius:10px;padding:10px 12px;line-height:1.55}
+  .rp-modal{background:var(--k-ffffff);border-radius:16px;width:min(640px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;overflow:hidden}
+  .rp-modal textarea{width:100%;min-height:260px;flex:1;padding:12px;border:1px solid var(--k-e5e7eb);border-radius:10px;font:inherit;font-size:13px;line-height:1.5;resize:vertical;background:var(--k-f0fdf4);box-sizing:border-box}
+  .rp-steps{font-size:12px;color:var(--k-475467);background:var(--k-f8fafc);border:1px solid var(--k-eef2f6);border-radius:10px;padding:10px 12px;line-height:1.55}
 
   /* Computadora: todo entra en pantalla, cada columna con su scroll */
   @media(min-width:900px){
@@ -156,7 +156,7 @@ const WaIcon = () => (
     <path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8M20.5 3.5A12 12 0 0 0 1.6 17.9L0 24l6.3-1.6A12 12 0 0 0 24 12a11.9 11.9 0 0 0-3.5-8.5" />
   </svg>
 );
-const stockStyle = (stock: number) => (stock <= 0 ? { color: "#b42318", background: "#fee4e2" } : { color: "#b45309", background: "#fff4e5" });
+const stockStyle = (stock: number) => (stock <= 0 ? { color: "var(--k-b42318)", background: "var(--k-fee4e2)" } : { color: "var(--k-b45309)", background: "var(--k-fff4e5)" });
 
 // ─── Productos de un proveedor (para tildar) ────────────────────────
 function SupplierItems({ s, sel, setSel, onBack }: { s: Sup; sel: Sel; setSel: (fn: (v: Sel) => Sel) => void; onBack: () => void }) {
@@ -215,7 +215,7 @@ function SupplierItems({ s, sel, setSel, onBack }: { s: Sup; sel: Sel; setSel: (
             <div className="rp-dname">{s.name}</div>
             <div className="rp-dsub">
               {s.id === NONE ? "Productos para pedir que todavía no tienen proveedor" : `${s.total} productos con poco stock`}
-              {chosenHere > 0 && <b style={{ color: "#047857" }}> · {chosenHere} elegidos</b>}
+              {chosenHere > 0 && <b style={{ color: "var(--k-047857)" }}> · {chosenHere} elegidos</b>}
             </div>
           </div>
         </div>
@@ -229,8 +229,8 @@ function SupplierItems({ s, sel, setSel, onBack }: { s: Sup; sel: Sel; setSel: (
         <button className="rp-btn" onClick={() => setAll(true)} disabled={busyAll}>Marcar todos</button>
         <button className="rp-btn" onClick={() => setAll(false)} disabled={busyAll}>Ninguno</button>
         {pendingCount > 0 && (
-          <label style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 12, color: "#444", cursor: "pointer", whiteSpace: "nowrap" }}>
-            <input type="checkbox" checked={hidePending} onChange={(e) => setHidePending(e.target.checked)} style={{ accentColor: "#00B4D8" }} />
+          <label style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 12, color: "var(--k-444444)", cursor: "pointer", whiteSpace: "nowrap" }}>
+            <input type="checkbox" checked={hidePending} onChange={(e) => setHidePending(e.target.checked)} style={{ accentColor: "var(--k-00b4d8)" }} />
             Ocultar ya pedidos ({pendingCount})
           </label>
         )}
@@ -243,7 +243,7 @@ function SupplierItems({ s, sel, setSel, onBack }: { s: Sup; sel: Sel; setSel: (
           return (
             <label key={i.product_id} className={`rp-row ${v.on ? "" : "off"}`}>
               <input type="checkbox" checked={v.on} onChange={(e) => setSel((all) => ({ ...all, [i.product_id]: selFrom(i, e.target.checked, v.qty || i.suggested) }))}
-                style={{ width: 17, height: 17, accentColor: "#25D366" }} />
+                style={{ width: 17, height: 17, accentColor: "var(--k-25d366)" }} />
               {i.image_url ? <img src={i.image_url} alt="" className="rp-img" /> : <div className="rp-img" />}
               <div style={{ minWidth: 0 }}>
                 <div className="rp-pname">{i.name}</div>
@@ -455,7 +455,7 @@ export default function ReposicionPage() {
       <div className="rp-top">
         <div>
           <h1 style={{ fontSize: 22, fontWeight: 700 }}>Pedidos a proveedores</h1>
-          <p style={{ fontSize: 13, color: "#888", marginTop: 2 }}>
+          <p style={{ fontSize: 13, color: "var(--k-888888)", marginTop: 2 }}>
             Los productos con {d?.threshold ?? 2} unidades o menos aparecen solos. Elegí los que quieras pedir y mandá el pedido al grupo de WhatsApp.
           </p>
         </div>
@@ -491,11 +491,11 @@ export default function ReposicionPage() {
                 return (
                   <button key={s.id} className={`rp-li ${view?.kind === "sup" && view.id === s.id ? "on" : ""}`} onClick={() => open({ kind: "sup", id: s.id })}>
                     <div className="rp-li-main">
-                      <div className="rp-li-name" style={s.id === NONE ? { color: "#b45309" } : undefined}>{s.name}</div>
+                      <div className="rp-li-name" style={s.id === NONE ? { color: "var(--k-b45309)" } : undefined}>{s.name}</div>
                       <div className="rp-li-sub">
                         {todo > 0 ? `${todo} para pedir` : "Todo pedido"}
                         {s.pending > 0 && ` · ${s.pending} en camino`}
-                        {picked > 0 && <b style={{ color: "#047857" }}> · {picked} elegidos</b>}
+                        {picked > 0 && <b style={{ color: "var(--k-047857)" }}> · {picked} elegidos</b>}
                       </div>
                     </div>
                     <span className={`rp-count ${picked ? "go" : todo === 0 ? "done" : "warn"}`}>{picked ? `✓${picked}` : todo || "✓"}</span>
@@ -549,7 +549,7 @@ export default function ReposicionPage() {
                               Pedido #{o.id} · enviado {when(o.sent_at)} · <b>{o.items.length} {o.items.length === 1 ? "producto" : "productos"}</b> · {units} u.
                             </div>
                           </div>
-                          <span className="rp-pill" style={{ background: "#fff4e5", color: "#b45309", flexShrink: 0 }}>Esperando</span>
+                          <span className="rp-pill" style={{ background: "var(--k-fff4e5)", color: "var(--k-b45309)", flexShrink: 0 }}>Esperando</span>
                         </div>
                         <div className="rp-olist">
                           {list.map((it, k) => (
@@ -584,7 +584,7 @@ export default function ReposicionPage() {
         <div className="rp-bar">
           <div style={{ minWidth: 0 }}>
             <b>{chosenCount}</b> {chosenCount === 1 ? "producto" : "productos"} · {chosenUnits} u.
-            <span style={{ color: "#94a3b8", fontSize: 12 }}> · de {chosen.length} {chosen.length === 1 ? "proveedor" : "proveedores"}</span>
+            <span style={{ color: "var(--k-94a3b8)", fontSize: 12 }}> · de {chosen.length} {chosen.length === 1 ? "proveedor" : "proveedores"}</span>
           </div>
           <div style={{ display: "flex", gap: 8 }}>
             <button className="rp-btn" onClick={() => { if (confirm("¿Destildar todo?")) setSel(() => ({})); }}>Vaciar</button>
