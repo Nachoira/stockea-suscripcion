@@ -10,13 +10,16 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import PasswordInput from "@/components/PasswordInput";
 import { MARCA_A, MARCA_B, MARCA_SIGLA } from "@/lib/marca";
+import { useNavidad, Nieve, Guirnalda } from "@/components/Navidad";
 
 type Com = {
   id: number; slug: string; nombre: string; estado: string; monto_mensual: number; fecha_alta: string;
   pagado_hasta: string; corte: string; dias: number; dias_gracia: number; dias_aviso: number; suspendido: boolean;
   contacto: string | null; neon: boolean; ultimo_pago: string | null; manual?: boolean;
+  es_prueba?: boolean; tiene_claves?: boolean;
 };
-type Resumen = { activos: number; al_dia: number; vencidos: number; suspendidos: number; cuota_total: number; cobrado_mes: number };
+type Resumen = { activos: number; al_dia: number; vencidos: number; suspendidos: number; cuota_total: number; cobrado_mes: number; pruebas?: number };
+type Cred = { usuario: string; clave: string; at: string; vigente: boolean | null };
 type Pago = { id: number; fecha: string; concepto: string; meses: number; monto: number; medio: string | null; periodo_desde: string | null; periodo_hasta: string | null; notas: string | null };
 
 const $ = (n: number) => "$ " + Math.round(n).toLocaleString("es-AR");
@@ -24,9 +27,10 @@ const f = (iso: string | null) => (iso ? iso.slice(0, 10).split("-").reverse().j
 const ESTADO: Record<string, [string, string, string]> = {
   al_dia: ["Al día", "var(--k-dcfce7)", "var(--k-166534)"], por_vencer: ["Por vencer", "var(--k-e0f2fe)", "var(--k-075985)"],
   vencido: ["Vencido", "var(--k-fef3c7)", "var(--k-92400e)"], suspendido: ["Suspendido", "var(--k-fee2e2)", "var(--k-991b1b)"], baja: ["De baja", "var(--k-e5e7eb)", "var(--k-374151)"],
+  prueba: ["Prueba", "#2a2147", "#c4b5fd"],
 };
 const Chip = ({ e }: { e: string }) => { const [t, bg, fg] = ESTADO[e] || ESTADO.baja; return <span className="sp-chip" style={{ background: bg, color: fg }}>{t}</span>; };
-const diasTxt = (c: Com) => c.estado === "baja" ? "" : c.dias >= 0 ? (c.dias === 0 ? "vence hoy" : `faltan ${c.dias} d`) : `vencido hace ${-c.dias} d`;
+const diasTxt = (c: Com) => c.estado === "baja" || c.es_prueba ? "" : c.dias >= 0 ? (c.dias === 0 ? "vence hoy" : `faltan ${c.dias} d`) : `vencido hace ${-c.dias} d`;
 
 async function api(url: string, init?: RequestInit) {
   const r = await fetch(url, { credentials: "include", cache: "no-store", ...init, headers: { "Content-Type": "application/json", ...(init?.headers || {}) } });
@@ -38,15 +42,19 @@ async function api(url: string, init?: RequestInit) {
 export default function SuperPage() {
   const [ses, setSes] = useState<{ multi: boolean; configurado?: boolean; usuario?: string | null } | null>(null);
   const cargarSes = useCallback(() => api("/api/super/sesion").then(setSes).catch(() => setSes({ multi: false })), []);
+  const [navidad] = useNavidad();
   useEffect(() => { cargarSes(); }, [cargarSes]);
 
   return (
     <div className="sp">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
+      {navidad && <Nieve />}
+      <div style={{ position: "relative", zIndex: 1 }}>
       {!ses ? <p className="sp-center">Cargando…</p>
         : !ses.multi ? <Aviso titulo="Panel no disponible" texto="Este sistema no está conectado a una base central de suscripción." />
         : !ses.usuario ? <Ingreso primera={!ses.configurado} onOk={cargarSes} />
         : <Panel usuario={ses.usuario} onSalir={async () => { await api("/api/super/sesion", { method: "DELETE" }); cargarSes(); }} />}
+      </div>
     </div>
   );
 }
@@ -101,7 +109,7 @@ function L({ t, h, children }: { t: string; h?: React.ReactNode; children: React
 }
 
 function Panel({ usuario, onSalir }: { usuario: string; onSalir: () => void }) {
-  const [d, setD] = useState<{ comercios: Com[]; resumen: Resumen; rubros: { id: string; nombre: string }[] } | null>(null);
+  const [d, setD] = useState<{ comercios: Com[]; resumen: Resumen; rubros: { id: string; nombre: string }[]; actualizar?: boolean } | null>(null);
   const [err, setErr] = useState("");
   const [q, setQ] = useState("");
   const [filtro, setFiltro] = useState("todos");
@@ -109,23 +117,29 @@ function Panel({ usuario, onSalir }: { usuario: string; onSalir: () => void }) {
   const cargar = useCallback(() => api("/api/super/comercios").then((x) => { setD(x); setErr(""); }).catch((e) => { if (e.status === 401) onSalir(); else setErr(e.message); }), [onSalir]);
   useEffect(() => { cargar(); }, [cargar]);
   const lista = useMemo(() => (d?.comercios || []).filter((c) =>
-    (filtro === "todos" || (filtro === "al_dia" ? ["al_dia", "por_vencer"].includes(c.estado) : c.estado === filtro)) &&
+    (filtro === "todos" || (filtro === "al_dia" ? ["al_dia", "por_vencer"].includes(c.estado) && !c.es_prueba : c.estado === filtro)) &&
     (!q || (c.nombre + " " + c.slug).toLowerCase().includes(q.toLowerCase()))), [d, q, filtro]);
   const cerrar = (recargar = true) => { setModal(null); if (recargar) cargar(); };
   const origen = typeof window !== "undefined" ? window.location.origin : "";
 
   return (
     <>
-      <header className="sp-head"><div className="sp-wrap sp-row"><Logo />
+      <header className="sp-head"><Xmas /><div className="sp-wrap sp-row"><Logo />
         <div className="sp-row" style={{ gap: 8 }}><span style={{ fontSize: 13, opacity: .85 }}>{usuario}</span>
           <button className="sp-btn ghost" onClick={() => setModal({ t: "ajustes" })}>Ajustes</button>
           <button className="sp-btn light" onClick={onSalir}>Salir</button></div></div></header>
 
       <main className="sp-wrap" style={{ paddingTop: 20, paddingBottom: 60 }}>
         {err && <p className="sp-err">{err}</p>}
+        {d?.actualizar && (
+          <div className="sp-warn">
+            <b>Falta actualizar la base central.</b> En Neon → <code>stockea-central</code> → SQL Editor, corré
+            {" "}<code>sql/central/ACTUALIZAR_01_credenciales_y_prueba.sql</code>. Hasta entonces no se guardan contraseñas ni se pueden marcar comercios de prueba.
+          </div>
+        )}
         {d && (
           <div className="sp-cards">
-            <Card t="Comercios activos" v={String(d.resumen.activos)} />
+            <Card t="Comercios activos" v={String(d.resumen.activos)} s={d.resumen.pruebas ? `+ ${d.resumen.pruebas} de prueba` : undefined} />
             <Card t="Al día" v={String(d.resumen.al_dia)} c="var(--k-166534)" />
             <Card t="Vencidos (en gracia)" v={String(d.resumen.vencidos)} c="var(--k-92400e)" />
             <Card t="Suspendidos" v={String(d.resumen.suspendidos)} c="var(--k-991b1b)" />
@@ -138,7 +152,7 @@ function Panel({ usuario, onSalir }: { usuario: string; onSalir: () => void }) {
           <input className="sp-in" style={{ maxWidth: 280 }} placeholder="Buscar comercio…" value={q} onChange={(e) => setQ(e.target.value)} />
           <select className="sp-in" style={{ maxWidth: 180 }} value={filtro} onChange={(e) => setFiltro(e.target.value)}>
             <option value="todos">Todos</option><option value="al_dia">Al día / por vencer</option>
-            <option value="vencido">Vencidos</option><option value="suspendido">Suspendidos</option><option value="baja">De baja</option>
+            <option value="vencido">Vencidos</option><option value="suspendido">Suspendidos</option><option value="prueba">De prueba</option><option value="baja">De baja</option>
           </select>
           <button className="sp-btn pri" style={{ marginLeft: "auto" }} onClick={() => setModal({ t: "alta" })}>+ Nuevo comercio</button>
         </div>
@@ -153,11 +167,11 @@ function Panel({ usuario, onSalir }: { usuario: string; onSalir: () => void }) {
                 <tr key={c.id}>
                   <td><b>{c.nombre}</b><div className="sp-hint">{origen.replace(/^https?:\/\//, "")}/{c.slug}</div></td>
                   <td><Chip e={c.estado} />{c.suspendido && c.estado !== "baja" && <div className="sp-hint">corte manual</div>}</td>
-                  <td style={{ textAlign: "right", fontWeight: 700 }}>{$(c.monto_mensual)}</td>
-                  <td>{f(c.pagado_hasta)}<div className="sp-hint">{diasTxt(c)}</div></td>
+                  <td style={{ textAlign: "right", fontWeight: 700 }}>{c.es_prueba ? "—" : $(c.monto_mensual)}</td>
+                  <td>{c.es_prueba ? <span className="sp-hint">Demostración</span> : <>{f(c.pagado_hasta)}<div className="sp-hint">{diasTxt(c)}</div></>}</td>
                   <td>{f(c.ultimo_pago)}</td>
                   <td style={{ textAlign: "right", whiteSpace: "nowrap" }}>
-                    {c.estado !== "baja" && <button className="sp-btn sm ok" onClick={() => setModal({ t: "pago", c })}>Registrar pago</button>}{" "}
+                    {c.estado !== "baja" && !c.es_prueba && <button className="sp-btn sm ok" onClick={() => setModal({ t: "pago", c })}>Registrar pago</button>}{" "}
                     <button className="sp-btn sm" onClick={() => setModal({ t: "ver", id: c.id })}>Gestionar</button>
                   </td>
                 </tr>
@@ -175,8 +189,10 @@ function Panel({ usuario, onSalir }: { usuario: string; onSalir: () => void }) {
   );
 }
 
-function Card({ t, v, c }: { t: string; v: string; c?: string }) {
-  return <div className="sp-card"><small>{t}</small><b style={{ color: c }}>{v}</b></div>;
+function Xmas() { const [on] = useNavidad(); return on ? <Guirnalda n={40} /> : null; }
+
+function Card({ t, v, c, s }: { t: string; v: string; c?: string; s?: string }) {
+  return <div className="sp-card"><small>{t}</small><b style={{ color: c }}>{v}</b>{s && <span className="sp-hint">{s}</span>}</div>;
 }
 
 function Modal({ titulo, onClose, children, ancho = 560 }: { titulo: string; onClose: () => void; children: React.ReactNode; ancho?: number }) {
@@ -194,7 +210,7 @@ function Modal({ titulo, onClose, children, ancho = 560 }: { titulo: string; onC
 function Alta({ rubros, onClose }: { rubros: { id: string; nombre: string }[]; onClose: (r?: boolean) => void }) {
   const [v, setV] = useState({
     nombre: "", slug: "", rubro: "", tipo_negocio: "", contacto: "", monto_mensual: "50000", meses_gratis: "0", primer_pago: true, medio: "transferencia",
-    du: "dueno", dn: "", dc: "", au: "admin", an: "Administrador", ac: "", database_url: "", manual: false,
+    du: "dueno", dn: "", dc: "", au: "admin", an: "Administrador", ac: "", database_url: "", manual: false, es_prueba: false,
   });
   const [err, setErr] = useState(""); const [busy, setBusy] = useState(false); const [listo, setListo] = useState<string | null>(null);
   const s = (k: string, x: any) => setV((o) => ({ ...o, [k]: x }));
@@ -206,7 +222,7 @@ function Alta({ rubros, onClose }: { rubros: { id: string; nombre: string }[]; o
         nombre: v.nombre, slug: v.slug || slugAuto, rubro: v.rubro, tipo_negocio: v.tipo_negocio, contacto: v.contacto,
         monto_mensual: Number(v.monto_mensual), meses_gratis: Number(v.meses_gratis), primer_pago: v.primer_pago, medio: v.medio,
         dueno: { usuario: v.du, nombre: v.dn || "Dueño", clave: v.dc }, admin: { usuario: v.au, nombre: v.an, clave: v.ac },
-        database_url: v.manual ? v.database_url : undefined,
+        database_url: v.manual ? v.database_url : undefined, es_prueba: v.es_prueba,
       }) });
       setListo(`${window.location.origin}/${r.slug}`);
     } catch (e: any) { setErr(e.message); }
@@ -216,6 +232,11 @@ function Alta({ rubros, onClose }: { rubros: { id: string; nombre: string }[]; o
     <Modal titulo="Comercio creado ✓" onClose={() => onClose(true)}>
       <p>Este es el link del comercio. Mandáselo al dueño: entra una vez desde cada compu o celular y queda guardado.</p>
       <div className="sp-link">{listo}</div>
+      <table className="sp-cred" style={{ marginTop: 12 }}><tbody>
+        <tr><td>Dueño</td><td><code>{v.du}</code></td><td><code>{v.dc}</code></td></tr>
+        <tr><td>Administrador</td><td><code>{v.au}</code></td><td><code>{v.ac}</code></td></tr>
+      </tbody></table>
+      <p className="sp-hint" style={{ marginTop: 6 }}>Quedan guardadas (cifradas) en Gestionar → Usuarios y contraseñas.</p>
       <div className="sp-row" style={{ gap: 8, marginTop: 12, justifyContent: "flex-start" }}>
         <button className="sp-btn" onClick={() => navigator.clipboard?.writeText(listo)}>Copiar link</button>
         {v.contacto && <a className="sp-btn ok" target="_blank" rel="noreferrer" href={`https://wa.me/${v.contacto.replace(/\D/g, "")}?text=${encodeURIComponent(`¡Hola! Ya está listo tu sistema Stockea de ${v.nombre}.\n\nEntrá desde acá: ${listo}\nUsuario administrador: ${v.au}\nUsuario dueño: ${v.du}\n\n(Las contraseñas te las paso aparte.)`)}`}>Mandar por WhatsApp</a>}
@@ -232,6 +253,8 @@ function Alta({ rubros, onClose }: { rubros: { id: string; nombre: string }[]; o
         <L t="Rubro para la IA (opcional)"><input className="sp-in" value={v.tipo_negocio} onChange={(e) => s("tipo_negocio", e.target.value)} placeholder="un kiosco" /></L>
         <L t="WhatsApp del dueño (opcional)"><input className="sp-in" value={v.contacto} onChange={(e) => s("contacto", e.target.value)} placeholder="5493865…" /></L>
       </div>
+      <label className="sp-check"><input type="checkbox" checked={v.es_prueba} onChange={(e) => s("es_prueba", e.target.checked)} /> <b>Es de prueba / demostración</b> <span className="sp-hint">— no cobra, no cuenta en los totales y nunca se suspende</span></label>
+      {!v.es_prueba && <>
       <h3>Cobro</h3>
       <div className="sp-grid3">
         <L t="Cuota mensual"><input className="sp-in" inputMode="numeric" value={v.monto_mensual} onChange={(e) => s("monto_mensual", e.target.value.replace(/\D/g, ""))} /></L>
@@ -239,6 +262,7 @@ function Alta({ rubros, onClose }: { rubros: { id: string; nombre: string }[]; o
         <L t="Medio de pago"><input className="sp-in" value={v.medio} onChange={(e) => s("medio", e.target.value)} disabled={!v.primer_pago || Number(v.meses_gratis) > 0} /></L>
       </div>
       {Number(v.meses_gratis) === 0 && <label className="sp-check"><input type="checkbox" checked={v.primer_pago} onChange={(e) => s("primer_pago", e.target.checked)} /> Ya pagó el primer mes (lo registra y queda pago por 1 mes)</label>}
+      </>}
       <h3>Dueño <small className="sp-hint">— Caja, Contabilidad, Usuarios y Configuración</small></h3>
       <div className="sp-grid3">
         <L t="Usuario"><input className="sp-in" value={v.du} autoCapitalize="none" onChange={(e) => s("du", e.target.value)} /></L>
@@ -293,6 +317,8 @@ function Ver({ id, onClose, onPago }: { id: number; onClose: (r?: boolean) => vo
   const [msg, setMsg] = useState<{ ok: boolean; t: string } | null>(null);
   const [ed, setEd] = useState<any>(null);
   const [clave, setClave] = useState(""); const [borrar, setBorrar] = useState("");
+  const [quien, setQuien] = useState<"dueno" | "admin">("dueno");
+  const [verClaves, setVerClaves] = useState(0);
   const cargar = useCallback(() => api(`/api/super/comercios/${id}`).then((x) => { setD(x); setEd({ nombre: x.comercio.nombre, monto_mensual: String(Number(x.comercio.monto_mensual)), dias_gracia: String(x.comercio.dias_gracia), dias_aviso: String(x.comercio.dias_aviso), contacto: x.comercio.contacto || "", notas: x.comercio.notas || "", pagado_hasta: x.comercio.pagado_hasta }); }).catch((e) => setMsg({ ok: false, t: e.message })), [id]);
   useEffect(() => { cargar(); }, [cargar]);
   const accion = async (body: any, okTxt: string, confirmar?: string) => {
@@ -312,7 +338,7 @@ function Ver({ id, onClose, onPago }: { id: number; onClose: (r?: boolean) => vo
         <a className="sp-btn" href={link} target="_blank" rel="noreferrer">Abrir sistema</a>
         <button className="sp-btn" onClick={() => navigator.clipboard?.writeText(link)}>Copiar link</button>
         {c.contacto && <a className="sp-btn" target="_blank" rel="noreferrer" href={`https://wa.me/${String(c.contacto).replace(/\D/g, "")}?text=${encodeURIComponent(`Hola! Te escribo por la cuota de Stockea de ${c.nombre}.`)}`}>WhatsApp</a>}
-        {!baja && <button className="sp-btn ok" onClick={() => onPago(comoCom)}>Registrar pago</button>}
+        {!baja && !c.es_prueba && <button className="sp-btn ok" onClick={() => onPago(comoCom)}>Registrar pago</button>}
         {!baja && (c.suspendido
           ? <button className="sp-btn" onClick={() => accion({ accion: "reactivar" }, "Corte manual sacado")}>Sacar corte manual</button>
           : <button className="sp-btn warn" onClick={() => accion({ accion: "suspender" }, "Suspendido", `¿Suspender ${c.nombre} ahora? No van a poder usar el sistema hasta que lo reactives o registres un pago.`)}>Suspender ya</button>)}
@@ -342,11 +368,23 @@ function Ver({ id, onClose, onPago }: { id: number; onClose: (r?: boolean) => vo
           <tbody>{d.pagos.map((p) => <tr key={p.id}><td>{f(p.fecha)}{p.meses > 1 ? ` (${p.meses} meses)` : ""}</td><td>{p.periodo_desde ? `${f(p.periodo_desde)} al ${f(p.periodo_hasta)}` : "—"}</td><td>{p.medio || "—"}{p.notas ? ` · ${p.notas}` : ""}</td><td style={{ textAlign: "right", fontWeight: 700 }}>{$(p.monto)}</td></tr>)}</tbody></table></div>
       )}
 
-      <h3>Clave del dueño</h3>
-      <p className="sp-hint">Si el dueño se olvidó la contraseña, poné una nueva y pasásela.</p>
-      <div className="sp-row" style={{ gap: 8, justifyContent: "flex-start" }}>
-        <div style={{ width: 260 }}><PasswordInput className="sp-in" value={clave} autoComplete="new-password" placeholder="Contraseña nueva (mín. 8)" onChange={(e) => setClave(e.target.value)} /></div>
-        <button className="sp-btn" disabled={clave.length < 8} onClick={() => accion({ accion: "clave_dueno", clave }, "Contraseña del dueño cambiada").then(() => setClave(""))}>Cambiar</button>
+      <Claves id={id} key={verClaves} />
+
+      <h3>Poner contraseña nueva</h3>
+      <p className="sp-hint">Si se olvidaron la contraseña, poné una nueva y pasásela. Queda guardada arriba.</p>
+      <div className="sp-row" style={{ gap: 8, justifyContent: "flex-start", flexWrap: "wrap" }}>
+        <select className="sp-in" style={{ width: 170 }} value={quien} onChange={(e) => setQuien(e.target.value as "dueno" | "admin")}>
+          <option value="dueno">Del dueño</option><option value="admin">Del administrador</option>
+        </select>
+        <div style={{ width: 240 }}><PasswordInput className="sp-in" value={clave} autoComplete="new-password" placeholder="Contraseña nueva (mín. 8)" onChange={(e) => setClave(e.target.value)} /></div>
+        <button className="sp-btn" disabled={clave.length < 8} onClick={() => accion({ accion: quien === "dueno" ? "clave_dueno" : "clave_admin", clave }, quien === "dueno" ? "Contraseña del dueño cambiada" : "Contraseña del administrador cambiada").then(() => { setClave(""); setVerClaves((n) => n + 1); })}>Cambiar</button>
+      </div>
+
+      <h3>Tipo de comercio</h3>
+      <div className="sp-row" style={{ justifyContent: "flex-start", gap: 10 }}>
+        {c.es_prueba
+          ? <><span className="sp-chip" style={{ background: "#2a2147", color: "#c4b5fd" }}>De prueba</span><button className="sp-btn" onClick={() => accion({ accion: "prueba", valor: false }, "Ahora es un cliente real: cuenta en los totales y se le cobra")}>Pasar a cliente real</button></>
+          : <button className="sp-btn" onClick={() => accion({ accion: "prueba", valor: true }, "Marcado como prueba: no cuenta en los totales ni se suspende")}>Marcar como prueba / demostración</button>}
       </div>
 
       <p className="sp-hint" style={{ marginTop: 14 }}>Base: {c.base}{c.neon_project_id ? ` · proyecto Neon ${c.neon_project_id}` : ""} · alta {f(c.fecha_alta)}</p>
@@ -364,6 +402,46 @@ function Ver({ id, onClose, onPago }: { id: number; onClose: (r?: boolean) => vo
         </div>
       )}
     </Modal>
+  );
+}
+
+// ─── Usuarios y contraseñas guardadas ────────────────────────────────
+function Claves({ id }: { id: number }) {
+  const [d, setD] = useState<{ dueno?: Cred; admin?: Cred } | null>(null);
+  const [ver, setVer] = useState(false);
+  const [err, setErr] = useState("");
+  const [cargando, setCargando] = useState(false);
+  const mostrar = async () => {
+    if (ver) { setVer(false); return; }
+    setCargando(true); setErr("");
+    try { setD(await api(`/api/super/comercios/${id}/credenciales`)); setVer(true); }
+    catch (e: any) { setErr(e.message); } finally { setCargando(false); }
+  };
+  const fila = (rol: string, x?: Cred) => (
+    <tr key={rol}>
+      <td>{rol}</td>
+      {x ? <>
+        <td><code>{x.usuario}</code></td>
+        <td><code>{ver ? x.clave : "••••••••"}</code>{ver && <button className="sp-copy" onClick={() => navigator.clipboard?.writeText(x.clave)} title="Copiar">⧉</button>}</td>
+        <td>{x.vigente === true ? <span style={{ color: "#86efac", fontWeight: 700 }}>Vigente</span>
+          : x.vigente === false ? <span style={{ color: "#fbbf24", fontWeight: 700 }}>La cambió el comercio</span>
+          : <span className="sp-hint">Sin comprobar</span>}</td>
+      </> : <td colSpan={3} className="sp-hint">{d ? "No guardada (comercio creado antes). Poné una contraseña nueva abajo y queda guardada." : "—"}</td>}
+    </tr>
+  );
+  return (
+    <>
+      <div className="sp-row" style={{ marginTop: 18 }}>
+        <h3 style={{ margin: 0 }}>Usuarios y contraseñas</h3>
+        <button className="sp-btn sm" onClick={mostrar} disabled={cargando}>{cargando ? "Cargando…" : ver ? "Ocultar" : "Mostrar contraseñas"}</button>
+      </div>
+      {err && <p className="sp-err">{err}</p>}
+      <table className="sp-cred"><tbody>
+        {fila("Dueño", d?.dueno)}
+        {fila("Administrador", d?.admin)}
+      </tbody></table>
+      <p className="sp-hint" style={{ marginTop: 4 }}>Se guardan cifradas las que cargás vos (alta o contraseña nueva). Si el comercio la cambia desde su sistema, figura «La cambió el comercio».</p>
+    </>
   );
 }
 
@@ -454,6 +532,12 @@ const CSS = `
 .sp-x{border:0;background:var(--k-f3f4f6);width:32px;height:32px;border-radius:8px;font-size:20px;cursor:pointer}
 .sp-check{display:flex;gap:8px;align-items:center;font-size:13.5px;margin-top:10px;cursor:pointer}
 .sp-link{font-family:Consolas,monospace;background:var(--k-f2f4f7);border:1px solid var(--k-e3ebf5);border-radius:9px;padding:10px 12px;font-size:14px;word-break:break-all}
+.sp-warn{background:#2a2410;border:1px solid #6b5a1a;color:#f5d97a;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:13.5px;line-height:1.5}
+.sp-cred{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+.sp-cred td{padding:8px 10px;border-bottom:1px solid #232831}
+.sp-cred td:first-child{color:#8b93a1;font-weight:700;width:130px}
+.sp-cred code{font-size:13.5px;background:#0f1216;border:1px solid #232831;border-radius:6px;padding:2px 7px}
+.sp-copy{margin-left:6px;border:0;background:none;color:#a3e635;cursor:pointer;font-size:14px}
 .sp-danger{margin-top:16px;border:1px solid var(--k-fecaca);background:var(--k-fef2f2);border-radius:12px;padding:12px 14px}
 .sp code{font-size:12px}
 `;

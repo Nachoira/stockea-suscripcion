@@ -17,27 +17,35 @@ export async function GET(req: NextRequest) {
       SELECT c.id, c.slug, c.nombre, c.estado, c.monto_mensual, c.fecha_alta::text, c.pagado_hasta::text,
              (c.pagado_hasta + c.dias_gracia)::text AS corte, c.dias_aviso, c.dias_gracia, c.suspendido, c.contacto,
              c.neon_project_id IS NOT NULL AS neon,
+             COALESCE((to_jsonb(c)->>'es_prueba')::boolean, FALSE) AS es_prueba,
+             (to_jsonb(c)->>'credenciales') IS NOT NULL AS tiene_claves,
              (c.pagado_hasta - (NOW() AT TIME ZONE 'America/Argentina/Tucuman')::date) AS dias,
              (SELECT MAX(fecha)::text FROM comercio_pagos p WHERE p.comercio_id = c.id) AS ultimo_pago
       FROM comercios c ORDER BY c.estado, c.nombre`);
     const comercios = rows.map((r: any) => {
       const est = r.estado === "baja"
         ? { estado: "baja", bloqueado: true }
+        : r.es_prueba ? { estado: "prueba", bloqueado: false }
         : calcularEstado({ modalidad: "suscripcion", dias: Number(r.dias), dias_aviso: r.dias_aviso, dias_gracia: r.dias_gracia, suspendido: r.suspendido });
       return { ...r, dias: Number(r.dias), monto_mensual: Number(r.monto_mensual), ...est };
     });
-    const activos = comercios.filter((c) => c.estado !== "baja");
+    // Los de prueba (demostración) no cuentan en los totales
+    const activos = comercios.filter((c) => c.estado !== "baja" && !c.es_prueba);
     const { rows: [mes] } = await poolCentral.query(`
       SELECT COALESCE(SUM(monto), 0) AS total FROM comercio_pagos
-      WHERE date_trunc('month', fecha) = date_trunc('month', (NOW() AT TIME ZONE 'America/Argentina/Tucuman')::date)`);
+      WHERE comercio_id NOT IN (SELECT id FROM comercios c WHERE COALESCE((to_jsonb(c)->>'es_prueba')::boolean, FALSE))
+        AND date_trunc('month', fecha) = date_trunc('month', (NOW() AT TIME ZONE 'America/Argentina/Tucuman')::date)`);
+    const { rows: col } = await poolCentral.query(
+      `SELECT 1 FROM information_schema.columns WHERE table_name = 'comercios' AND column_name = 'es_prueba'`);
     return NextResponse.json({
-      comercios, rubros: rubros(),
+      comercios, rubros: rubros(), actualizar: col.length === 0,
       resumen: {
         activos: activos.length,
         al_dia: activos.filter((c) => c.estado === "al_dia" || c.estado === "por_vencer").length,
         vencidos: activos.filter((c) => c.estado === "vencido").length,
         suspendidos: activos.filter((c) => c.estado === "suspendido").length,
         cuota_total: activos.reduce((s, c) => s + c.monto_mensual, 0),
+        pruebas: comercios.filter((c) => c.es_prueba && c.estado !== "baja").length,
         cobrado_mes: Number(mes.total),
       },
     }, { headers: { "Cache-Control": "no-store" } });

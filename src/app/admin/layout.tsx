@@ -18,6 +18,7 @@ import { ConfigContext } from "@/components/admin/useConfig";
 import { CONFIG_DEFAULTS, type Config } from "@/lib/config";
 import { MARCA_A, MARCA_B, MARCA_SIGLA } from "@/lib/marca";
 import Instalacion from "@/components/admin/Instalacion";
+import { useNavidad, Nieve, Guirnalda, esTemporada } from "@/components/Navidad";
 import { useLicencia, AvisoLicencia, SistemaSuspendido } from "@/components/admin/Licencia";
 
 type Badges = { sinFoto: number; lowStock: number; cajaAbierta: boolean; toReorder?: number };
@@ -86,8 +87,12 @@ const BASE_CSS = `
   .adm-help,.adm-out{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:#141920;color:#c4cad3;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;font-family:inherit}
   .adm-help:hover,.adm-help.on,.adm-out:hover{background:#1b2129;color:#fff;border-color:#323945}
 
+  .adm-xmas{border:0;background:none;color:#7d8696;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;padding:2px;text-align:center}
+  .adm-xmas:hover{color:#e6e9ee}
+  .adm.compact .adm-xmas .txt{display:none}
+
   /* ── Contenido ── */
-  .adm-body{margin-left:var(--side);min-width:0}
+  .adm-body{margin-left:var(--side);min-width:0;position:relative;z-index:1}
   .adm-top{position:sticky;top:0;z-index:60}
   .adm-mbar{display:none}
   .adm-subnav{background:rgba(11,14,18,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -214,6 +219,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const [admin, setAdmin] = useState<AdminAccess | null>(null);
   const [badges, setBadges] = useState<Badges>({ sinFoto: 0, lowStock: 0, cajaAbierta: false });
   const [menu, setMenu] = useState(false);   // menú lateral abierto (celular)
+  const [navidad, toggleNavidad] = useNavidad();   // nieve y lucecitas (diciembre y hasta Reyes)
   useEffect(() => { setMenu(false); }, [pathname]);
   // Licencia (suscripción / mantenimiento): aviso de vencimiento o pantalla de suspendido
   const lic = useLicencia();
@@ -326,8 +332,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <div className={`adm${config.ui_zebra ? " zebra" : ""}${menu ? " menu-on" : ""}${pathname?.startsWith("/admin/ventas") ? " compact" : ""}`}>
         {style}
 
+        {navidad && <Nieve />}
         {/* ── Menú lateral (en el celular se abre con el botón ☰) ── */}
         <aside className="adm-side" aria-label="Secciones">
+          {navidad && <Guirnalda />}
           <Link href="/admin" className="adm-brand" title="Inicio">
             <div className="adm-logo">{MARCA_SIGLA}</div>
             <div className="adm-brand-txt">
@@ -374,6 +382,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               </Link>
               <button onClick={logout} className="adm-out">Salir</button>
             </div>
+            {esTemporada() && (
+              <button onClick={toggleNavidad} className="adm-xmas" title={navidad ? "Apagar la nieve" : "Prender la nieve"}>
+                ❄ <span className="txt">{navidad ? "Felices fiestas · apagar" : "Prender ambiente navideño"}</span>
+              </button>
+            )}
           </div>
         </aside>
         <div className="adm-scrim" onClick={() => setMenu(false)} />

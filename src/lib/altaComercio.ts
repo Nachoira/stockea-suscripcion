@@ -12,6 +12,7 @@ import { Pool } from "pg";
 import { poolCentral, makePool, SLUG } from "@/lib/db";
 import { hashPassword } from "@/lib/auth";
 import { crearProyectoNeon, borrarProyectoNeon } from "@/lib/neon";
+import { cifrar } from "@/lib/cifrado";
 
 const SQL_DIR = path.join(process.cwd(), "sql");
 const RESERVADOS = new Set(["admin", "api", "super", "ticket", "images", "public", "next", "static", "favicon", "login", "stockea"]);
@@ -33,6 +34,7 @@ export type DatosAlta = {
   dueno: { usuario: string; nombre: string; clave: string };
   admin: { usuario: string; nombre: string; clave: string };
   database_url?: string;   // opcional: base creada a mano
+  es_prueba: boolean;      // demostración: no cuenta en los totales y nunca se suspende
 };
 
 export class AltaError extends Error {}
@@ -64,7 +66,7 @@ export function validar(b: any): DatosAlta {
   return {
     nombre, slug, rubro: rubro || undefined, tipo_negocio: t(b.tipo_negocio, 60) || undefined, contacto: t(b.contacto, 60) || undefined,
     monto_mensual: monto, meses_gratis: gratis, primer_pago: !!b.primer_pago && gratis === 0, medio: t(b.medio, 30) || undefined,
-    dueno, admin, database_url: url || undefined,
+    dueno, admin, database_url: url || undefined, es_prueba: !!b.es_prueba,
   };
 }
 
@@ -79,6 +81,11 @@ async function conectar(url: string): Promise<Pool> {
 }
 
 export async function darDeAlta(d: DatosAlta): Promise<{ id: number; slug: string }> {
+  try { await poolCentral.query(`SELECT credenciales, es_prueba FROM comercios LIMIT 0`); }
+  catch (e: any) {
+    if (e?.code === "42703") throw new AltaError("Falta actualizar la base central: corré sql/central/ACTUALIZAR_01_credenciales_y_prueba.sql en stockea-central");
+    throw e;
+  }
   const { rows: ya } = await poolCentral.query(`SELECT 1 FROM comercios WHERE slug = $1`, [d.slug]);
   if (ya.length) throw new AltaError("Ya hay un comercio con ese link");
 
@@ -116,15 +123,20 @@ export async function darDeAlta(d: DatosAlta): Promise<{ id: number; slug: strin
     const hoy = `(NOW() AT TIME ZONE 'America/Argentina/Tucuman')::date`;
     const meses = d.meses_gratis > 0 ? d.meses_gratis : d.primer_pago ? 1 : 0;
     const { rows: [com] } = await poolCentral.query(
-      `INSERT INTO comercios (slug, nombre, database_url, neon_project_id, monto_mensual, pagado_hasta, contacto, notas)
-       VALUES ($1, $2, $3, $4, $5, (${hoy} + make_interval(months => $6))::date, $7, $8) RETURNING id, pagado_hasta::text`,
-      [d.slug, d.nombre, url, neonId, d.monto_mensual, meses, d.contacto || null, d.meses_gratis ? `${d.meses_gratis} mes(es) gratis` : null]);
-    if (d.primer_pago)
+      `INSERT INTO comercios (slug, nombre, database_url, neon_project_id, monto_mensual, pagado_hasta, contacto, notas, credenciales, es_prueba)
+       VALUES ($1, $2, $3, $4, $5, (${hoy} + make_interval(months => $6))::date, $7, $8, $9, $10) RETURNING id, pagado_hasta::text`,
+      [d.slug, d.nombre, url, neonId, d.es_prueba ? 0 : d.monto_mensual, meses, d.contacto || null,
+       d.es_prueba ? "Comercio de prueba / demostración" : d.meses_gratis ? `${d.meses_gratis} mes(es) gratis` : null,
+       cifrar({ dueno: { usuario: d.dueno.usuario, clave: d.dueno.clave, at: new Date().toISOString() },
+                admin: { usuario: d.admin.usuario, clave: d.admin.clave, at: new Date().toISOString() } }),
+       d.es_prueba]);
+    if (d.primer_pago && !d.es_prueba)
       await poolCentral.query(
         `INSERT INTO comercio_pagos (comercio_id, concepto, meses, monto, medio, periodo_desde, periodo_hasta, notas)
          VALUES ($1, 'mensual', 1, $2, $3, ${hoy}, $4, 'Primer mes')`, [com.id, d.monto_mensual, d.medio || null, com.pagado_hasta]);
     return { id: com.id, slug: d.slug };
-  } catch (e) {
+  } catch (e: any) {
+    if (e?.code === "42703") e = new AltaError("Falta actualizar la base central: corré sql/central/ACTUALIZAR_01_credenciales_y_prueba.sql en stockea-central");
     if (neonId) await borrarProyectoNeon(neonId).catch((x) => console.error("[alta] no se pudo borrar el proyecto de Neon", neonId, x));
     throw e;
   } finally {

@@ -66,7 +66,10 @@ async function filaCentral(): Promise<(Fila & { id: number }) | null> {
     SELECT id, 'suscripcion' AS modalidad, monto_mensual, NULL AS precio_venta, fecha_alta::text, pagado_hasta::text,
            (pagado_hasta + dias_gracia)::text AS corte, dias_aviso, dias_gracia,
            (suspendido OR estado = 'baja') AS suspendido, (pagado_hasta - ${HOY_AR}) AS dias
+           , COALESCE((to_jsonb(comercios)->>'es_prueba')::boolean, FALSE) AS es_prueba
     FROM comercios WHERE slug = $1`, [slug]);
+  // Comercio de prueba (demostración): sin licencia → nunca avisa ni se suspende
+  if (rows[0]?.es_prueba && !rows[0].suspendido) return null;
   return rows[0] ? { ...rows[0], dias: Number(rows[0].dias) } : null;
 }
 

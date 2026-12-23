@@ -22,6 +22,8 @@ CREATE TABLE IF NOT EXISTS comercios (
   dias_gracia      INT           NOT NULL DEFAULT 7 CHECK (dias_gracia BETWEEN 0 AND 60),
   suspendido       BOOLEAN       NOT NULL DEFAULT FALSE,
   contacto         TEXT,                                       -- teléfono / WhatsApp del dueño
+  credenciales     TEXT,                                       -- usuarios y contraseñas, cifrados (se ven en /super)
+  es_prueba        BOOLEAN       NOT NULL DEFAULT FALSE,       -- demostración: no cuenta en totales, nunca se suspende
   notas            TEXT,
   created_at       TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
   updated_at       TIMESTAMPTZ   NOT NULL DEFAULT NOW()

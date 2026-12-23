@@ -4,7 +4,9 @@
 //        { accion: "suspender" | "reactivar" }                   → corte manual / sacar el corte
 //        { accion: "baja" | "alta" }                             → dar de baja (no entra nadie; los datos quedan) / volver
 //        { accion: "editar", nombre?, monto_mensual?, dias_gracia?, dias_aviso?, contacto?, notas?, pagado_hasta? }
-//        { accion: "clave_dueno", usuario?, clave }              → nueva clave del dueño (si se la olvidó)
+//        { accion: "clave_dueno", usuario?, clave }              → nueva clave del dueño (queda guardada, cifrada)
+//        { accion: "clave_admin", usuario?, clave }              → nueva clave del administrador (ídem)
+//        { accion: "prueba", valor: true | false }               → marcar / desmarcar como comercio de prueba
 // DELETE { confirmar: "<link del comercio>" }                    → BORRA el comercio y su base de Neon (no se puede deshacer)
 import { NextRequest, NextResponse } from "next/server";
 import { poolCentral, cerrarPool } from "@/lib/db";
@@ -12,6 +14,15 @@ import { requireSuper } from "@/lib/super";
 import { hashPassword } from "@/lib/auth";
 import { conComercio } from "@/lib/altaComercio";
 import { borrarProyectoNeon } from "@/lib/neon";
+import { cifrar, descifrar, type Credenciales } from "@/lib/cifrado";
+
+const FALTA_ACTUALIZAR = "Falta actualizar la base central: corré sql/central/ACTUALIZAR_01_credenciales_y_prueba.sql en stockea-central";
+async function guardarCredencial(c: any, quien: "dueno" | "admin", usuario: string, clave: string) {
+  if (!("credenciales" in c)) throw new Error(FALTA_ACTUALIZAR);
+  const cred: Credenciales = descifrar<Credenciales>(c.credenciales) || {};
+  cred[quien] = { usuario, clave, at: new Date().toISOString() };
+  await poolCentral.query(`UPDATE comercios SET credenciales = $2, updated_at = NOW() WHERE id = $1`, [c.id, cifrar(cred)]);
+}
 export const dynamic = "force-dynamic";
 
 type Ctx = { params: { id: string } };
@@ -32,7 +43,7 @@ export async function GET(req: NextRequest, { params }: Ctx) {
   const { rows: pagos } = await poolCentral.query(
     `SELECT id, fecha::text, concepto, meses, monto, medio, periodo_desde::text, periodo_hasta::text, notas
      FROM comercio_pagos WHERE comercio_id = $1 ORDER BY fecha DESC, id DESC LIMIT 100`, [id]);
-  const { database_url, ...resto } = c;
+  const { database_url, credenciales, ...resto } = c;
   return NextResponse.json({
     comercio: { ...resto,
       base: String(database_url).replace(/\/\/[^@]*@/, "//•••@").replace(/\?.*$/, "") },
@@ -76,24 +87,50 @@ export async function PATCH(req: NextRequest, { params }: Ctx) {
         await set(cols.join(", "), vals);
         break;
       }
+      case "prueba": {
+        if (!("es_prueba" in c)) return err(FALTA_ACTUALIZAR);
+        await set(`es_prueba = $2`, [b.valor === true]);
+        break;
+      }
       case "clave_dueno": {
         const clave = String(b.clave || "");
         if (clave.length < 8) return err("La contraseña tiene que tener al menos 8 caracteres");
         const usuario = b.usuario ? String(b.usuario).trim().toLowerCase() : "";
         if (usuario && !/^[a-z0-9._-]{3,40}$/.test(usuario)) return err("Usuario inválido");
-        await conComercio(c.database_url, async (p) => {
+        if (!("credenciales" in c)) return err(FALTA_ACTUALIZAR);
+        const final = await conComercio(c.database_url, async (p) => {
           const up = (k: string, v: string) => p.query(
             `INSERT INTO ajustes_sistema (clave, valor) VALUES ($1, $2) ON CONFLICT (clave) DO UPDATE SET valor = EXCLUDED.valor, updated_at = NOW()`, [k, v]);
           await up("owner_password_hash", hashPassword(clave));
           if (usuario) await up("owner_username", usuario);
           await p.query(`DELETE FROM rate_limits`).catch(() => {});   // por si quedó bloqueado por intentos
+          const { rows } = await p.query(`SELECT valor FROM ajustes_sistema WHERE clave = 'owner_username'`);
+          return rows[0]?.valor || usuario;
         });
+        await guardarCredencial(c, "dueno", final, clave);
+        cerrarPool(c.slug);
+        break;
+      }
+      case "clave_admin": {
+        const clave = String(b.clave || "");
+        if (clave.length < 8) return err("La contraseña tiene que tener al menos 8 caracteres");
+        if (!("credenciales" in c)) return err(FALTA_ACTUALIZAR);
+        const prev = descifrar<Credenciales>(c.credenciales)?.admin?.usuario;
+        const usuario = String(b.usuario || prev || "").trim().toLowerCase();
+        if (!/^[a-z0-9._-]{3,40}$/.test(usuario)) return err("Escribí el usuario del administrador");
+        const n = await conComercio(c.database_url, async (p) => {
+          const r = await p.query(`UPDATE app_users SET password_hash = $2, active = TRUE WHERE LOWER(username) = $1`, [usuario, hashPassword(clave)]);
+          await p.query(`DELETE FROM rate_limits`).catch(() => {});
+          return r.rowCount || 0;
+        });
+        if (!n) return err(`En ese comercio no existe el usuario «${usuario}»`);
+        await guardarCredencial(c, "admin", usuario, clave);
         cerrarPool(c.slug);
         break;
       }
       default: return err("Acción inválida");
     }
-    if (b.accion !== "baja" && b.accion !== "clave_dueno") cerrarPool(c.slug);   // que tome los cambios ya
+    if (!["baja", "clave_dueno", "clave_admin"].includes(b.accion)) cerrarPool(c.slug);   // que tome los cambios ya
     return NextResponse.json({ ok: true });
   } catch (e: any) {
     console.error("[super]", e);
