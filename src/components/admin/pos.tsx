@@ -979,8 +979,8 @@ export function SaleScreen({ onSold }: {
 
         <label style={label}>LISTA DE PRECIOS</label>
         <div style={{ display: "flex", gap: 6, marginBottom: 14 }}>
-          <button onClick={() => changePriceList("wholesale")} style={seg(priceList === "wholesale")}>Mayorista</button>
           <button onClick={() => changePriceList("retail")} style={seg(priceList === "retail")}>Minorista</button>
+          <button onClick={() => changePriceList("wholesale")} style={seg(priceList === "wholesale")}>Mayorista</button>
         </div>
 
         <label style={label}>DESCUENTO</label>

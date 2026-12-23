@@ -52,7 +52,7 @@ export const CONFIG_DEFAULTS: Config = {
   ticket_iva: "",
   ticket_iibb: "",
   ticket_inicio: "",
-  pos_price_list: "wholesale",
+  pos_price_list: "retail",       // minorista por defecto; mayorista se elige en la venta
   pos_payment: "cash",
   pos_print: false,
   pos_confirm: true,

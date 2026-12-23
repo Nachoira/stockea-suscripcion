@@ -176,7 +176,7 @@ export default function ConfiguracionPage() {
               <h2>Ventas</h2>
               <p className="cf-hint">Cómo queda la pantalla de Ventas al empezar cada venta. Se puede cambiar en el momento igual.</p>
               <Field label="Lista de precios">
-                <Seg value={f.pos_price_list} onChange={(v) => set("pos_price_list", v)} options={[["wholesale", "Mayorista"], ["retail", "Minorista"]]} />
+                <Seg value={f.pos_price_list} onChange={(v) => set("pos_price_list", v)} options={[["retail", "Minorista"], ["wholesale", "Mayorista"]]} />
               </Field>
               <Field label="Forma de pago">
                 <Seg value={f.pos_payment} onChange={(v) => set("pos_payment", v)} options={[["cash", "Efectivo"], ["transfer", "Transferencia"]]} />
