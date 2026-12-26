@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import "./tema-oscuro.css";
+import "./tema.css";
 import NoZoom from "@/components/NoZoom";
 import { MARCA } from "@/lib/marca";
 
@@ -20,7 +20,7 @@ export const viewport: Viewport = {
   minimumScale: 1,
   maximumScale: 1,
   userScalable: false,
-  themeColor: "#0b0e12",
+  themeColor: "#1d4ed8",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

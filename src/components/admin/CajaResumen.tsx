@@ -436,7 +436,7 @@ const CSS = `
 
   /* ── Resumen ── */
   .lc-hero{position:relative;overflow:hidden;border-radius:18px;padding:18px 20px;color:var(--k-ffffff);
-    background:radial-gradient(120% 140% at 100% 0%,var(--k-8b5cf6) 0%,rgba(139,92,246,0) 55%),linear-gradient(135deg,#1e1b3a 0%,#2a2560 45%,#332d73 100%);
+    background:radial-gradient(120% 140% at 100% 0%,var(--k-8b5cf6) 0%,rgba(139,92,246,0) 55%),linear-gradient(135deg,#4338ca 0%,#4f46e5 45%,#6366f1 100%);
     box-shadow:0 10px 30px -12px rgba(79,70,229,.55)}
   .lc-hero::after{content:"";position:absolute;right:-60px;bottom:-80px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.06);pointer-events:none}
   .lc-hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}

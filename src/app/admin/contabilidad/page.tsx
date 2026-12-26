@@ -136,7 +136,7 @@ const CSS = `
   .ct-backup:hover:not(:disabled){background:var(--k-dcfce7)}
   .ct-backup:disabled{opacity:.6;cursor:default}
   .ct-chip{padding:7px 12px;border-radius:9px;border:1px solid var(--k-e5e7eb);background:var(--k-ffffff);font-size:13px;font-weight:600;font-family:inherit;color:var(--k-555555);cursor:pointer}
-  .ct-chip.on{border-color:rgba(163,230,53,.5);background:rgba(163,230,53,.1);color:var(--k-0891b2)}
+  .ct-chip.on{border-color:rgba(37,99,235,.5);background:rgba(37,99,235,.1);color:var(--k-0891b2)}
   .ct-date{padding:6px 9px;border:1px solid var(--k-e5e7eb);border-radius:9px;font-family:inherit;font-size:13px;background:var(--k-ffffff)}
   .ct-card{background:var(--k-ffffff);border:1px solid var(--k-eaecf0);border-radius:15px;padding:16px 18px;min-width:0}
   .ct-card h3{font-size:15px;font-weight:700}
@@ -146,9 +146,9 @@ const CSS = `
   .ct-kpi .k{font-size:11px;font-weight:700;color:var(--k-98a2b3);text-transform:uppercase;letter-spacing:.05em}
   .ct-kpi .v{font-size:22px;font-weight:800;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .ct-kpi .s{font-size:12px;color:var(--k-667085);margin-top:2px}
-  .ct-kpi.hl{background:linear-gradient(135deg,#1f2d0c,#33490f);border-color:transparent;color:var(--k-ffffff)}
+  .ct-kpi.hl{background:linear-gradient(135deg,#1d4ed8,#2563eb);border-color:transparent;color:var(--k-ffffff)}
   .ct-kpi.hl .k,.ct-kpi.hl .s{color:rgba(255,255,255,.8)}
-  .ct-kpi.act{background:linear-gradient(135deg,#1a2230,#243044);border-color:transparent;color:var(--k-ffffff)}
+  .ct-kpi.act{background:linear-gradient(135deg,#1e3a8a,#1e40af);border-color:transparent;color:var(--k-ffffff)}
   .ct-kpi.act .k,.ct-kpi.act .s{color:rgba(255,255,255,.82)}
   .ct-kpi.act{grid-column:span 2}.ct-kpi.act .v{font-size:26px}
   @media(min-width:700px) and (max-width:1099px){ .ct-kpi.act{grid-column:1 / -1} }
@@ -167,7 +167,7 @@ const CSS = `
   .ct-empty{font-size:13px;color:var(--k-98a2b3);padding:18px 0;text-align:center}
   .ct-tip{position:absolute;transform:translateX(-50%);background:var(--k-101828);color:var(--k-ffffff);border-radius:9px;padding:7px 10px;font-size:12px;white-space:nowrap;pointer-events:none;z-index:5}
   .ct-tip span{color:var(--k-c7c9d1)}
-  .ct-cap{background:linear-gradient(135deg,#12161c,#1c2430);color:var(--k-ffffff);border-radius:16px;padding:18px 20px;display:grid;gap:14px}
+  .ct-cap{background:linear-gradient(135deg,#0f172a,#1e3a5f);color:var(--k-ffffff);border-radius:16px;padding:18px 20px;display:grid;gap:14px}
   .ct-cap .k{font-size:11px;font-weight:700;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.06em}
   .ct-cap-big{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
   .ct-cap-tot{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px;min-width:0}
@@ -175,7 +175,7 @@ const CSS = `
   .ct-cap-tot .v{font-size:clamp(20px,2.4vw,28px);font-weight:800;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
   .ct-cap-tot .s{font-size:11px;color:rgba(255,255,255,.65);margin-top:2px}
   .ct-cap-warn{font-size:12px;color:var(--k-fde68a)}
-  .ct-pat{background:linear-gradient(135deg,#1a2230,#243044);color:var(--k-ffffff);border-radius:16px;padding:18px 20px}
+  .ct-pat{background:linear-gradient(135deg,#1e3a8a,#1e40af);color:var(--k-ffffff);border-radius:16px;padding:18px 20px}
   .ct-pat .k{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:rgba(255,255,255,.8)}
   .ct-pat .s{font-size:11.5px;color:rgba(255,255,255,.7)}
   .ct-pat-tot{font-size:clamp(26px,3.4vw,38px);font-weight:800;margin:2px 0;font-variant-numeric:tabular-nums}
@@ -244,7 +244,7 @@ function DayChart({ data }: { data: Data["byDay"] }) {
           const ph = d.total > 0 ? (profit / d.total) * h : 0;
           return (
             <div key={d.day} style={{ position: "relative" }} onMouseEnter={() => setHover(i)} onClick={() => setHover(i)}>
-              <div style={{ position: "absolute", inset: "0 1px 24px", borderRadius: 6, background: hover === i ? "rgba(163,230,53,.08)" : "transparent" }} />
+              <div style={{ position: "absolute", inset: "0 1px 24px", borderRadius: 6, background: hover === i ? "rgba(37,99,235,.08)" : "transparent" }} />
               <div style={{ position: "absolute", left: "50%", transform: "translateX(-50%)", top: H - h, width: few ? "min(28px,60%)" : "70%", height: h, borderRadius: "4px 4px 0 0", background: "var(--k-a5e3f0)", overflow: "hidden" }}>
                 <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: ph, background: "var(--k-0891b2)" }} />
               </div>

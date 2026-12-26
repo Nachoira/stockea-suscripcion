@@ -20,7 +20,7 @@ const fmt = (n: number | string) => {
 const CSS = `
   .ac-top{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
   .ac-in{flex:1 1 260px;padding:11px 13px;border:1px solid var(--k-e5e7eb);border-radius:9px;font-size:15px;font-family:inherit;outline:none;background:var(--k-ffffff)}
-  .ac-in:focus{border-color:var(--k-00b4d8);box-shadow:0 0 0 3px rgba(163,230,53,.12)}
+  .ac-in:focus{border-color:var(--k-00b4d8);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
   .ac-sel{padding:10px 12px;border:1px solid var(--k-e5e7eb);border-radius:9px;font-size:14px;font-family:inherit;background:var(--k-ffffff)}
   .ac-list{background:var(--k-ffffff);border:1px solid var(--k-e5e7eb);border-radius:13px;overflow:hidden}
   .ac-row{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:5px 14px;border-bottom:1px solid var(--k-f3f4f6)}   /* compacta: entran más */
@@ -95,7 +95,7 @@ export default function ArticulosConsulta({ onEdit }: { onEdit?: () => void }) {
           <p style={{ fontSize: 13, color: "var(--k-888888)", marginTop: 2 }}>Consulta de precios y stock.{catalog != null && <> · <b style={{ color: "var(--k-344054)" }}>{catalog.toLocaleString("es-AR")} artículos</b> en total</>}</p>
         </div>
         {onEdit && (
-          <button onClick={onEdit} style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "9px 14px", borderRadius: 9, border: "1px solid rgba(163,230,53,.4)", background: "rgba(163,230,53,.08)", color: "var(--k-0891b2)", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>
+          <button onClick={onEdit} style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "9px 14px", borderRadius: 9, border: "1px solid rgba(37,99,235,.4)", background: "rgba(37,99,235,.08)", color: "var(--k-0891b2)", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 11h16v10H4z M8 11V7a4 4 0 0 1 8 0v4" /></svg>
             Modificar artículos
           </button>

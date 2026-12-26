@@ -1219,7 +1219,7 @@ function PriceAdjuster({ categories, onAdjust }: { categories:any[]; onAdjust:(t
         <div style={{display:"flex",gap:6}}>
           {[["category","Por categoría"],["supplier","Por proveedor"],["product","Por producto"]].map(([m,l])=>(
             <button key={m} onClick={()=>setMode(m as "category"|"supplier"|"product")}
-              style={{padding:"6px 12px",borderRadius:7,border:`1px solid ${mode===m?"rgba(163,230,53,.5)":"var(--k-e5e7eb)"}`,background:mode===m?"rgba(163,230,53,.12)":"var(--k-ffffff)",color:mode===m?"var(--k-00b4d8)":"var(--k-666666)",fontSize:12,fontWeight:600,cursor:"pointer",fontFamily:"inherit"}}>
+              style={{padding:"6px 12px",borderRadius:7,border:`1px solid ${mode===m?"rgba(37,99,235,.5)":"var(--k-e5e7eb)"}`,background:mode===m?"rgba(37,99,235,.12)":"var(--k-ffffff)",color:mode===m?"var(--k-00b4d8)":"var(--k-666666)",fontSize:12,fontWeight:600,cursor:"pointer",fontFamily:"inherit"}}>
               {l}
             </button>
           ))}

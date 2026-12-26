@@ -38,10 +38,10 @@ const CSS = `
   .us-btn.red{color:var(--k-dc2626);border-color:rgba(239,68,68,.3)}
   .us-btn.primary{background:var(--k-00b4d8);border-color:var(--k-00b4d8);color:var(--k-ffffff);padding:9px 16px;font-size:13px}
   .us-in{width:100%;padding:10px 12px;border:1px solid var(--k-e5e7eb);border-radius:8px;font-size:14px;font-family:inherit;outline:none}
-  .us-in:focus{border-color:var(--k-00b4d8);box-shadow:0 0 0 3px rgba(163,230,53,.12)}
+  .us-in:focus{border-color:var(--k-00b4d8);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
   .us-lbl{font-size:11px;color:var(--k-444444);display:block;margin-bottom:5px;font-weight:600}
   .us-seg{flex:1;padding:10px 8px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:1px solid var(--k-e5e7eb);background:var(--k-ffffff);color:var(--k-666666);font-family:inherit;text-align:left}
-  .us-seg.on{border-color:rgba(163,230,53,.5);background:rgba(163,230,53,.1);color:var(--k-0891b2)}
+  .us-seg.on{border-color:rgba(37,99,235,.5);background:rgba(37,99,235,.1);color:var(--k-0891b2)}
   .us-seg small{display:block;font-weight:500;color:var(--k-888888);font-size:11px;margin-top:2px}
   .us-mo{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'DM Sans',system-ui,sans-serif}
   .us-mb{background:var(--k-ffffff);border-radius:18px;padding:24px;width:100%;max-width:440px;max-height:92vh;overflow-y:auto;color:var(--k-1a1a1a)}
@@ -151,26 +151,26 @@ export default function UsuariosPage() {
       <div className="us-card">
         {mainAdmin && (
           <div className="us-row">
-            <div className="us-av" style={{ background: "rgba(163,230,53,.12)", color: "var(--k-0891b2)" }}>★</div>
+            <div className="us-av" style={{ background: "rgba(37,99,235,.12)", color: "var(--k-0891b2)" }}>★</div>
             <div className="us-main">
               <div className="us-name">Administrador principal <span style={{ fontWeight: 500, color: "var(--k-888888)" }}>· {mainAdmin}</span></div>
               <div className="us-sub">Ingreso al sistema. Se configura en Vercel (ADMIN_USERNAME / ADMIN_PASSWORD_HASH). La clave del dueño para Caja, Contabilidad y Usuarios es aparte (OWNER_USERNAME / OWNER_PASSWORD_HASH).</div>
             </div>
-            <span className="us-pill" style={{ background: "rgba(163,230,53,.12)", color: "var(--k-0891b2)" }}>Administrador</span>
+            <span className="us-pill" style={{ background: "rgba(37,99,235,.12)", color: "var(--k-0891b2)" }}>Administrador</span>
           </div>
         )}
         {users === null && !err && <div className="us-row" style={{ color: "var(--k-999999)", fontSize: 13 }}>Cargando…</div>}
         {users?.length === 0 && <div className="us-row" style={{ color: "var(--k-999999)", fontSize: 13 }}>Todavía no hay otros usuarios. Creá uno para cada vendedor.</div>}
         {users?.map((u) => (
           <div key={u.id} className="us-row" style={{ opacity: u.active ? 1 : .55 }}>
-            <div className="us-av" style={u.role === "admin" ? { background: "rgba(163,230,53,.12)", color: "var(--k-0891b2)" } : { background: "rgba(124,58,237,.1)", color: "var(--k-7c3aed)" }}>
+            <div className="us-av" style={u.role === "admin" ? { background: "rgba(37,99,235,.12)", color: "var(--k-0891b2)" } : { background: "rgba(124,58,237,.1)", color: "var(--k-7c3aed)" }}>
               {u.display_name.split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase()}
             </div>
             <div className="us-main">
               <div className="us-name">{u.display_name} <span style={{ fontWeight: 500, color: "var(--k-888888)" }}>· {u.username}</span></div>
               <div className="us-sub">{u.active ? ago(u.last_login_at) : "Desactivado"}</div>
             </div>
-            <span className="us-pill" style={u.role === "admin" ? { background: "rgba(163,230,53,.12)", color: "var(--k-0891b2)" } : { background: "rgba(124,58,237,.1)", color: "var(--k-7c3aed)" }}>
+            <span className="us-pill" style={u.role === "admin" ? { background: "rgba(37,99,235,.12)", color: "var(--k-0891b2)" } : { background: "rgba(124,58,237,.1)", color: "var(--k-7c3aed)" }}>
               {u.role === "admin" ? "Administrador" : "Vendedor"}
             </span>
             <div style={{ display: "flex", gap: 6 }}>

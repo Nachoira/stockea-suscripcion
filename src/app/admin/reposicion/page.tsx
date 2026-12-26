@@ -65,11 +65,11 @@ const CSS = `
   /* Lista de proveedores */
   .rp-list-search{padding:10px;border-bottom:1px solid var(--k-f2f4f7)}
   .rp-in{width:100%;padding:9px 11px;border:1px solid var(--k-e5e7eb);border-radius:9px;font-size:13px;font-family:inherit;outline:none;background:var(--k-ffffff)}
-  .rp-in:focus{border-color:var(--k-00b4d8);box-shadow:0 0 0 3px rgba(163,230,53,.12)}
+  .rp-in:focus{border-color:var(--k-00b4d8);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
   .rp-list{overflow-y:auto;min-height:0}
   .rp-li{display:flex;align-items:center;gap:10px;width:100%;padding:11px 14px;border:none;border-bottom:1px solid var(--k-f4f5f7);background:var(--k-ffffff);text-align:left;cursor:pointer;font-family:inherit;color:inherit}
   .rp-li:hover{background:var(--k-fafbfc)}
-  .rp-li.on{background:rgba(163,230,53,.08);box-shadow:inset 3px 0 0 var(--k-00b4d8)}
+  .rp-li.on{background:rgba(37,99,235,.08);box-shadow:inset 3px 0 0 var(--k-00b4d8)}
   .rp-li-main{flex:1;min-width:0}
   .rp-li-name{font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .rp-li-sub{font-size:12px;color:var(--k-888888);margin-top:1px}

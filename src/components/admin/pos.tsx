@@ -199,7 +199,7 @@ export const label = { fontSize: 11, color: "var(--k-444444)", display: "block",
 export const btn = (v: "cyan" | "red" | "green" | "amber" | "gray" | "primary") => {
   const base = { padding: "8px 14px", borderRadius: 8, fontSize: 13, fontWeight: 600 as const, cursor: "pointer" as const, fontFamily: "inherit" };
   if (v === "primary") return { ...base, background: "var(--k-00b4d8)", color: "var(--k-ffffff)", border: "1px solid var(--k-00b4d8)" };
-  if (v === "cyan") return { ...base, background: "rgba(163,230,53,.1)", color: "var(--k-0891b2)", border: "1px solid rgba(163,230,53,.3)" };
+  if (v === "cyan") return { ...base, background: "rgba(37,99,235,.1)", color: "var(--k-0891b2)", border: "1px solid rgba(37,99,235,.3)" };
   if (v === "red") return { ...base, background: "rgba(239,68,68,.1)", color: "var(--k-ef4444)", border: "1px solid rgba(239,68,68,.3)" };
   if (v === "green") return { ...base, background: "rgba(16,185,129,.1)", color: "var(--k-059669)", border: "1px solid rgba(16,185,129,.3)" };
   if (v === "amber") return { ...base, background: "rgba(245,158,11,.1)", color: "var(--k-d97706)", border: "1px solid rgba(245,158,11,.3)" };
@@ -207,7 +207,7 @@ export const btn = (v: "cyan" | "red" | "green" | "amber" | "gray" | "primary") 
 };
 export const seg = (active: boolean) => ({
   flex: 1, padding: "9px 8px", borderRadius: 8, fontSize: 13, fontWeight: 600 as const, cursor: "pointer" as const, fontFamily: "inherit",
-  border: `1px solid ${active ? "rgba(163,230,53,.5)" : "var(--k-e5e7eb)"}`, background: active ? "rgba(163,230,53,.12)" : "var(--k-ffffff)", color: active ? "var(--k-0891b2)" : "var(--k-666666)",
+  border: `1px solid ${active ? "rgba(37,99,235,.5)" : "var(--k-e5e7eb)"}`, background: active ? "rgba(37,99,235,.12)" : "var(--k-ffffff)", color: active ? "var(--k-0891b2)" : "var(--k-666666)",
 });
 
 export function Modal({ children, onClose }: { children: React.ReactNode; onClose: () => void }) {
@@ -398,7 +398,7 @@ function AsignarCodigo({ codigo, onClose, onDone }: { codigo: string; onClose: (
             {res.map((p, i) => (
               <button key={p.id} onClick={() => elegir(p)} disabled={busy} onMouseEnter={() => setHi(i)}
                 style={{ display: "flex", justifyContent: "space-between", gap: 10, padding: "10px 12px", borderRadius: 8, cursor: "pointer", fontFamily: "inherit", fontSize: 14, textAlign: "left",
-                  border: `1px solid ${i === hi ? "rgba(163,230,53,.45)" : "var(--k-e5e7eb)"}`, background: i === hi ? "rgba(163,230,53,.08)" : "var(--k-ffffff)", color: "inherit" }}>
+                  border: `1px solid ${i === hi ? "rgba(37,99,235,.45)" : "var(--k-e5e7eb)"}`, background: i === hi ? "rgba(37,99,235,.08)" : "var(--k-ffffff)", color: "inherit" }}>
                 <span style={{ fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.name}</span>
                 <span style={{ color: "var(--k-667085)", whiteSpace: "nowrap", fontSize: 12.5 }}>{p.sku ? `cód. ${p.sku}` : "sin código"}</span>
               </button>
@@ -1790,7 +1790,7 @@ export const POS_CSS = `
   .pos-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
   .pos-left{display:grid;gap:12px;align-content:start;min-width:0}
   .mov-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
-  .sale-total{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;padding:12px 16px;border-radius:11px;background:linear-gradient(135deg,rgba(163,230,53,.08),rgba(163,230,53,.14));border:1px solid rgba(163,230,53,.25)}
+  .sale-total{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;padding:12px 16px;border-radius:11px;background:linear-gradient(135deg,rgba(37,99,235,.08),rgba(37,99,235,.14));border:1px solid rgba(37,99,235,.25)}
   .st-info{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--k-555555)}
   .st-info b{color:var(--k-1a1a1a)}
   .st-total{display:flex;align-items:baseline;gap:10px;margin-left:auto}
@@ -1801,7 +1801,7 @@ export const POS_CSS = `
   .results{position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--k-ffffff);border:1px solid var(--k-e5e7eb);border-radius:10px;z-index:40;max-height:min(70vh,560px);overflow-y:auto;box-shadow:0 12px 28px rgba(0,0,0,.14)}
   /* Resultados: nombre completo (sin cortar), filas compactas para que entren más */
   .res-row{display:grid;grid-template-columns:30px minmax(0,1fr) auto auto;align-items:center;gap:4px 10px;padding:5px 12px;border-bottom:1px solid var(--k-f3f4f6);cursor:pointer;background:var(--k-ffffff)}
-  .res-row.on{background:rgba(163,230,53,.1)}
+  .res-row.on{background:rgba(37,99,235,.1)}
   .res-row.off{opacity:.5;cursor:not-allowed}
   .res-img{width:30px;height:30px;border-radius:6px;background:var(--k-f3f4f6);overflow:hidden}
   .res-img img{width:100%;height:100%;object-fit:cover;display:block}
@@ -1826,7 +1826,7 @@ export const POS_CSS = `
   .caja button{transition:background .15s,border-color .15s,opacity .15s}
   .caja button:hover:not(:disabled){filter:brightness(.97)}
   .caja button:disabled{cursor:not-allowed}
-  .caja input:focus{border-color:var(--k-00b4d8) !important;box-shadow:0 0 0 3px rgba(163,230,53,.12)}
+  .caja input:focus{border-color:var(--k-00b4d8) !important;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
   @media(min-width:640px){.mo{align-items:center;padding:16px}.mb{border-radius:18px}}
   @media(min-width:640px) and (max-width:1023px){ .kpi-stack{grid-template-columns:repeat(4,minmax(0,1fr))} }
   @media(min-width:768px){ .mov-grid{grid-template-columns:minmax(0,360px) minmax(0,1fr)} }
@@ -1874,7 +1874,7 @@ export const POS_CSS = `
   /* Ventas del turno */
   .sl-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:12px}
   .sl-sum > div{background:var(--k-f8fafc);border:1px solid var(--k-eef2f6);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
-  .sl-sum > div.main{background:rgba(163,230,53,.08);border-color:rgba(163,230,53,.25)}
+  .sl-sum > div.main{background:rgba(37,99,235,.08);border-color:rgba(37,99,235,.25)}
   .sl-sum > div.void{background:var(--k-fef2f2);border-color:var(--k-fecaca)}
   .sl-sum span{font-size:11px;font-weight:700;color:var(--k-667085);text-transform:uppercase;letter-spacing:.03em}
   .sl-sum b{font-size:19px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

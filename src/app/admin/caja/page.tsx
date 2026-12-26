@@ -179,7 +179,7 @@ const SIDE_CSS = `
   .cj-nav{padding:5px;display:grid;gap:2px}
   .cj-item{display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;border:0;border-radius:8px;background:none;color:var(--k-475467);font-size:13.5px;font-weight:600;text-align:left;cursor:pointer;font-family:inherit;position:relative}
   .cj-item:hover{background:var(--k-f5f7fa);color:var(--k-1a1a1a)}
-  .cj-item.on{background:rgba(163,230,53,.1);color:var(--k-0e7490)}
+  .cj-item.on{background:rgba(37,99,235,.1);color:var(--k-0e7490)}
   .cj-item.on::before{content:"";position:absolute;left:-5px;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--k-00b4d8)}
   .cj-item svg{flex-shrink:0;opacity:.85}
   .cj-item span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

@@ -473,14 +473,14 @@ const CSS = `
   .lp-check input{flex-shrink:0;width:16px;height:16px;accent-color:var(--k-00b4d8)}
   .lp-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .lp-mode{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--k-e5e7eb);border-radius:10px;cursor:pointer;background:var(--k-ffffff)}
-  .lp-mode.on{border-color:rgba(163,230,53,.55);background:rgba(163,230,53,.06)}
+  .lp-mode.on{border-color:rgba(37,99,235,.55);background:rgba(37,99,235,.06)}
   .lp-mode input{margin-top:3px;accent-color:var(--k-00b4d8)}
   .lp-mode b{display:block;font-size:13px}
   .lp-mode small{display:block;font-size:11px;color:var(--k-667085);margin-top:1px}
   .lp-bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
   .lp-rows{display:flex;flex-direction:column}
   .lp-row{display:grid;grid-template-columns:26px minmax(0,2fr) minmax(0,2fr) 170px 150px;gap:12px;align-items:start;padding:11px 6px;border-bottom:1px solid var(--k-f2f4f7);border-radius:8px}
-  .lp-row.on{background:rgba(163,230,53,.04)}
+  .lp-row.on{background:rgba(37,99,235,.04)}
   .lp-row.nomatch{grid-template-columns:26px minmax(0,2fr) minmax(0,2fr)}
   .lp-row input[type=checkbox]{width:17px;height:17px;accent-color:var(--k-00b4d8);margin-top:2px;cursor:pointer}
   .lp-head{font-size:11px;font-weight:700;color:var(--k-98a2b3);text-transform:uppercase;padding-bottom:6px;border-bottom:1px solid var(--k-eaecf0);border-radius:0}

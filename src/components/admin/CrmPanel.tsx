@@ -81,7 +81,7 @@ const label = { fontSize: 11, color: "var(--k-444444)", display: "block", margin
 const btn = (v: "primary" | "cyan" | "red" | "green" | "gray" | "wa") => {
   const base = { padding: "8px 14px", borderRadius: 8, fontSize: 13, fontWeight: 600 as const, cursor: "pointer" as const, fontFamily: "inherit", display: "inline-flex", alignItems: "center", gap: 6, justifyContent: "center", textDecoration: "none", whiteSpace: "nowrap" as const };
   if (v === "primary") return { ...base, background: "var(--k-00b4d8)", color: "var(--k-ffffff)", border: "1px solid var(--k-00b4d8)" };
-  if (v === "cyan") return { ...base, background: "rgba(163,230,53,.1)", color: "var(--k-0891b2)", border: "1px solid rgba(163,230,53,.3)" };
+  if (v === "cyan") return { ...base, background: "rgba(37,99,235,.1)", color: "var(--k-0891b2)", border: "1px solid rgba(37,99,235,.3)" };
   if (v === "red") return { ...base, background: "rgba(239,68,68,.08)", color: "var(--k-dc2626)", border: "1px solid rgba(239,68,68,.3)" };
   if (v === "green") return { ...base, background: "rgba(16,185,129,.1)", color: "var(--k-059669)", border: "1px solid rgba(16,185,129,.3)" };
   if (v === "wa") return { ...base, background: "var(--k-25d366)", color: "var(--k-ffffff)", border: "1px solid var(--k-25d366)" };
@@ -110,7 +110,7 @@ const WaIcon = () => (
 );
 
 function Avatar({ name, tone }: { name: string; tone: "cyan" | "violet" }) {
-  const c = tone === "cyan" ? { bg: "rgba(163,230,53,.12)", fg: "var(--k-0891b2)" } : { bg: "rgba(99,102,241,.12)", fg: "var(--k-4f46e5)" };
+  const c = tone === "cyan" ? { bg: "rgba(37,99,235,.12)", fg: "var(--k-0891b2)" } : { bg: "rgba(99,102,241,.12)", fg: "var(--k-4f46e5)" };
   return (
     <div style={{ width: 38, height: 38, borderRadius: 10, background: c.bg, color: c.fg, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13, fontWeight: 700, flexShrink: 0 }}>
       {initials(name)}
@@ -920,19 +920,19 @@ const CRM_CSS = `
   .tab{padding:9px 14px;border:none;background:none;font-size:14px;font-weight:600;color:var(--k-6b7280);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;display:flex;align-items:center;gap:7px}
   .tab.on{color:var(--k-0891b2);border-bottom-color:var(--k-00b4d8)}
   .tab-n{font-size:11px;font-weight:700;background:var(--k-f3f4f6);color:var(--k-6b7280);border-radius:10px;padding:1px 7px}
-  .tab.on .tab-n{background:rgba(163,230,53,.12);color:var(--k-0891b2)}
+  .tab.on .tab-n{background:rgba(37,99,235,.12);color:var(--k-0891b2)}
   .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
   .chips{display:flex;gap:4px}
   .chip{padding:7px 11px;border-radius:8px;border:1px solid var(--k-e5e7eb);background:var(--k-ffffff);font-size:12px;font-weight:600;color:var(--k-666666);cursor:pointer;white-space:nowrap}
-  .chip.on{border-color:rgba(163,230,53,.5);background:rgba(163,230,53,.1);color:var(--k-0891b2)}
+  .chip.on{border-color:rgba(37,99,235,.5);background:rgba(37,99,235,.1);color:var(--k-0891b2)}
   .seg{flex:1;padding:9px 8px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:1px solid var(--k-e5e7eb);background:var(--k-ffffff);color:var(--k-666666)}
-  .seg.on{border-color:rgba(163,230,53,.5);background:rgba(163,230,53,.12);color:var(--k-0891b2)}
+  .seg.on{border-color:rgba(37,99,235,.5);background:rgba(37,99,235,.12);color:var(--k-0891b2)}
 
   .crm-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
   .row{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;border:none;border-bottom:1px solid var(--k-f3f4f6);background:var(--k-ffffff);text-align:left;cursor:pointer;color:inherit}
   .row:last-child{border-bottom:none}
   .row:hover{background:var(--k-fafbfc)}
-  .row.sel{background:rgba(163,230,53,.07);box-shadow:inset 3px 0 0 var(--k-00b4d8)}
+  .row.sel{background:rgba(37,99,235,.07);box-shadow:inset 3px 0 0 var(--k-00b4d8)}
   .row-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
   .row-name{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .row-sub{font-size:12px;color:var(--k-888888);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1003,7 +1003,7 @@ const CRM_CSS = `
   .mb.mb-panel{padding:0;max-width:560px}
   .crm button{transition:background .15s,border-color .15s,opacity .15s}
   .crm button:disabled{cursor:not-allowed}
-  .crm input:focus,.crm textarea:focus,.crm select:focus{border-color:var(--k-00b4d8) !important;box-shadow:0 0 0 3px rgba(163,230,53,.12)}
+  .crm input:focus,.crm textarea:focus,.crm select:focus{border-color:var(--k-00b4d8) !important;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
 
   @media(min-width:520px){ .form-2{grid-template-columns:repeat(2,minmax(0,1fr))} }
   @media(min-width:640px){ .mo{align-items:center;padding:16px} .mb{border-radius:18px} }

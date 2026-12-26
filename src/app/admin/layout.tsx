@@ -3,7 +3,7 @@
 // LAYOUT DEL PANEL
 // • Inicio (/admin): solo los botones de las secciones, nada más.
 // • Menú lateral fijo (en el celular se abre con ☰): marca · secciones · usuario, Ayuda y Salir.
-// • Tema oscuro: los colores salen de src/app/tema-oscuro.css (variables --k-…).
+// • Tema azul y blanco: los colores salen de src/app/tema.css (variables --k-…).
 // • Caja, Contabilidad, Tienda web, Compras y Usuarios piden usuario y contraseña
 //   de un ADMINISTRADOR para entrar (aunque la compu ya tenga sesión). Al salir de
 //   esas secciones se vuelve a bloquear solo. Lo controla también el servidor.
@@ -39,67 +39,68 @@ const BASE_CSS = `
   @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
   *{box-sizing:border-box;margin:0;padding:0}
   /* globals.css pone overflow-x:hidden en html/body y eso rompe la barra fija; clip corta igual sin romperla */
-  html,body{overflow-x:clip !important;background:#0b0e12}
-  :root{--side:240px;--bg:#0b0e12;--panel:#0f1318;--line:#232831;--txt:#e6e9ee;--mut:#8b93a1;--lime:#a3e635;--lime-2:#bef264}
+  html,body{overflow-x:clip !important;background:#f1f5fb}
+  :root{--side:240px;--bg:#f1f5fb;--panel:#ffffff;--line:#e2e8f0;--txt:#0f172a;--mut:#64748b;--lime:#2563eb;--lime-2:#1d4ed8}
   ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:transparent}
-  ::-webkit-scrollbar-thumb{background:#2a3038;border-radius:8px;border:2px solid #0b0e12}::-webkit-scrollbar-thumb:hover{background:#3a414c}
-  ::selection{background:rgba(163,230,53,.3)}
+  ::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:8px;border:2px solid #f1f5fb}::-webkit-scrollbar-thumb:hover{background:#94a3b8}
+  ::selection{background:rgba(37,99,235,.3)}
   .adm{min-height:100vh;background:var(--bg);color:var(--txt);font-family:'DM Sans',system-ui,sans-serif;font-variant-numeric:tabular-nums}
   .adm a{color:inherit}
-  .adm input,.adm select,.adm textarea{color-scheme:dark}
+  .adm input,.adm select,.adm textarea{color-scheme:light}
   .adm input:not([style*="color"]),.adm select:not([style*="color"]),.adm textarea:not([style*="color"]){color:inherit}
   .adm h1,.adm h2{font-family:'Space Grotesk','DM Sans',system-ui,sans-serif;letter-spacing:-.01em}
+  .adm-side{box-shadow:1px 0 0 rgba(15,23,42,.02)}
   .adm-wrap{max-width:1400px;margin:0 auto;padding:0 16px}
 
   /* ── Menú lateral ── */
   .adm-side{position:fixed;inset:0 auto 0 0;width:var(--side);background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:80}
   .adm-brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit;padding:18px 18px 16px;min-width:0}
-  .adm-logo{width:36px;height:36px;border-radius:11px;background:var(--lime);color:#0b0e12;display:flex;align-items:center;justify-content:center;font:700 18px 'Space Grotesk',sans-serif;flex-shrink:0;box-shadow:0 6px 18px -6px rgba(163,230,53,.55)}
+  .adm-logo{width:36px;height:36px;border-radius:11px;background:var(--lime);color:#fff;display:flex;align-items:center;justify-content:center;font:700 18px 'Space Grotesk',sans-serif;flex-shrink:0;box-shadow:0 6px 16px -6px rgba(37,99,235,.55)}
   .adm-brand-txt{min-width:0}
-  .adm-brand-name{font:700 17px 'Space Grotesk',sans-serif;line-height:1.1;color:#fff}
+  .adm-brand-name{font:700 17px 'Space Grotesk',sans-serif;line-height:1.1;color:#0f172a}
   .adm-brand-name span{color:var(--lime)}
   .adm-sub{font-size:12px;color:var(--mut);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
   .adm-menu{flex:1;overflow-y:auto;padding:6px 10px 10px;display:flex;flex-direction:column;gap:2px}
-  .adm-menu-t{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#5d6573;padding:12px 10px 6px}
-  .adm-tab{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:10px;color:#b3bac5;font-size:14px;font-weight:500;text-decoration:none;position:relative;transition:background .12s,color .12s}
-  .adm-tab .ico{color:#6f7886;display:flex;transition:color .12s}
-  .adm-tab:hover{background:#171c22;color:#fff}
-  .adm-tab:hover .ico{color:#c4cad3}
-  .adm-tab.active{background:rgba(163,230,53,.1);color:#fff;font-weight:700}
+  .adm-menu-t{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#94a3b8;padding:12px 10px 6px}
+  .adm-tab{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:10px;color:#475569;font-size:14px;font-weight:500;text-decoration:none;position:relative;transition:background .12s,color .12s}
+  .adm-tab .ico{color:#94a3b8;display:flex;transition:color .12s}
+  .adm-tab:hover{background:#f1f5fb;color:#0f172a}
+  .adm-tab:hover .ico{color:#475569}
+  .adm-tab.active{background:#eff6ff;color:#1d4ed8;font-weight:700}
   .adm-tab.active .ico{color:var(--lime)}
   .adm-tab.active::before{content:"";position:absolute;left:-10px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--lime)}
   .adm-tab .lbl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .adm-tab.soon{color:#5d6573}
-  .adm-lock{display:flex;color:#4b525e}
-  .adm-badge{border-radius:20px;padding:1px 7px;font-size:10.5px;font-weight:800;line-height:16px;background:#f59e0b;color:#0b0e12}
-  .adm-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px rgba(163,230,53,.18)}
+  .adm-tab.soon{color:#94a3b8}
+  .adm-lock{display:flex;color:#cbd5e1}
+  .adm-badge{border-radius:20px;padding:1px 7px;font-size:10.5px;font-weight:800;line-height:16px;background:#f59e0b;color:#1f2937}
+  .adm-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px rgba(37,99,235,.18)}
 
   .adm-foot{border-top:1px solid var(--line);padding:12px;display:grid;gap:8px}
-  .adm-mode{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 11px;border-radius:10px;background:rgba(163,230,53,.08);border:1px solid rgba(163,230,53,.28);color:var(--lime-2);font-size:12px;font-weight:700}
+  .adm-mode{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 11px;border-radius:10px;background:rgba(37,99,235,.08);border:1px solid rgba(37,99,235,.28);color:var(--lime-2);font-size:12px;font-weight:700}
   .adm-mode .txt{flex:1}
-  .adm-mode button{border:none;background:var(--lime);color:#0b0e12;border-radius:7px;padding:4px 10px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit}
+  .adm-mode button{border:none;background:var(--lime);color:#fff;border-radius:7px;padding:4px 10px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit}
   .adm-me{display:flex;align-items:center;gap:10px;padding:6px 4px}
-  .adm-av{width:34px;height:34px;border-radius:50%;background:#1f252d;border:1px solid #2c333d;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:var(--lime-2);flex-shrink:0}
+  .adm-av{width:34px;height:34px;border-radius:50%;background:#eff6ff;border:1px solid #dbeafe;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:var(--lime-2);flex-shrink:0}
   .adm-who{display:flex;flex-direction:column;min-width:0;line-height:1.2}
-  .adm-who b{font-size:13.5px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .adm-who b{font-size:13.5px;font-weight:700;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .adm-role{font-size:11.5px;font-weight:600;color:var(--mut)}
   .adm-acts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-  .adm-help,.adm-out{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:#141920;color:#c4cad3;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;font-family:inherit}
-  .adm-help:hover,.adm-help.on,.adm-out:hover{background:#1b2129;color:#fff;border-color:#323945}
+  .adm-help,.adm-out{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:#fff;color:#334155;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;font-family:inherit}
+  .adm-help:hover,.adm-help.on,.adm-out:hover{background:#f1f5fb;color:#0f172a;border-color:#cbd5e1}
 
-  .adm-xmas{border:0;background:none;color:#7d8696;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;padding:2px;text-align:center}
-  .adm-xmas:hover{color:#e6e9ee}
+  .adm-xmas{border:0;background:none;color:#94a3b8;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;padding:2px;text-align:center}
+  .adm-xmas:hover{color:#0f172a}
   .adm.compact .adm-xmas .txt{display:none}
 
   /* ── Contenido ── */
   .adm-body{margin-left:var(--side);min-width:0;position:relative}  /* sin z-index: así las ventanas (modales) quedan arriba del menú */
   .adm-top{position:sticky;top:0;z-index:60}
   .adm-mbar{display:none}
-  .adm-subnav{background:rgba(11,14,18,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .adm-subnav{background:rgba(241,245,251,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   .adm-subnav .adm-wrap{display:flex;gap:6px;padding-top:9px;padding-bottom:9px;overflow-x:auto}
   .adm-sub-tab{padding:7px 13px;border-radius:9px;font-size:13px;font-weight:600;color:var(--mut);text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:6px;border:1px solid transparent}
-  .adm-sub-tab:hover{background:#151a20;color:#fff}
-  .adm-sub-tab.active{background:rgba(163,230,53,.1);border-color:rgba(163,230,53,.3);color:var(--lime-2)}
+  .adm-sub-tab:hover{background:#e2e8f0;color:#0f172a}
+  .adm-sub-tab.active{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
   .adm-main{padding-top:22px;padding-bottom:60px}
   .adm-main .admin-inner,.adm-main .caja{max-width:none}
   .adm-scrim{display:none}
@@ -123,14 +124,15 @@ const BASE_CSS = `
 
   /* ── Celular / pantallas angostas: menú que se abre desde la izquierda ── */
   @media(max-width:899px){
-    .adm-side{transform:translateX(-102%);transition:transform .22s ease;width:min(84vw,290px);box-shadow:20px 0 60px rgba(0,0,0,.5)}
+    .adm-side{transform:translateX(-102%);transition:transform .22s ease;width:min(84vw,290px);box-shadow:none}
+    .adm.menu-on .adm-side{box-shadow:20px 0 50px rgba(15,23,42,.18)}
     .adm.menu-on .adm-side{transform:none}
-    .adm.menu-on .adm-scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:70}
+    .adm.menu-on .adm-scrim{display:block;position:fixed;inset:0;background:rgba(15,23,42,.4);z-index:70}
     .adm-body{margin-left:0}
-    .adm-mbar{display:flex;align-items:center;gap:10px;height:56px;padding:0 12px;background:rgba(15,19,24,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-    .adm-burger{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:#141920;color:#e6e9ee;display:flex;align-items:center;justify-content:center;cursor:pointer}
+    .adm-mbar{display:flex;align-items:center;gap:10px;height:56px;padding:0 12px;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    .adm-burger{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:#fff;color:#0f172a;display:flex;align-items:center;justify-content:center;cursor:pointer}
     .adm-mbar .adm-logo{width:30px;height:30px;font-size:15px;border-radius:9px}
-    .adm-mbar .ttl{font:700 16px 'Space Grotesk',sans-serif;color:#fff;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .adm-mbar .ttl{font:700 16px 'Space Grotesk',sans-serif;color:#0f172a;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .adm-mbar .ttl small{display:block;font:500 11.5px 'DM Sans',sans-serif;color:var(--mut)}
     .adm-main{padding-top:16px}
   }
@@ -142,9 +144,9 @@ const BASE_CSS = `
   .adm.zebra .pos-cart .cart-row:nth-child(odd):not(.cart-th),
   .adm.zebra .sl-item:nth-child(even) .sl-row,
   .adm.zebra .sp-rows .sp-row:nth-child(even),
-  .adm.zebra .row:nth-child(even){background:#1a1f26}
-  .adm .res-row.on,.adm .tp-prow:hover,.adm .row:hover{background:rgba(163,230,53,.07)}
-  .adm .pos-cart .cart-row.flash{background:rgba(163,230,53,.16)}
+  .adm.zebra .row:nth-child(even){background:#f3f7fd}
+  .adm .res-row.on,.adm .tp-prow:hover,.adm .row:hover{background:rgba(37,99,235,.07)}
+  .adm .pos-cart .cart-row.flash{background:rgba(37,99,235,.16)}
 `;
 
 function Login({ onLogin, comercio }: { onLogin: (u: AdminUser) => void; comercio?: string }) {
@@ -176,7 +178,7 @@ function Login({ onLogin, comercio }: { onLogin: (u: AdminUser) => void; comerci
     <div style={{ minHeight: "100vh", background: "var(--k-f2f4f7)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'DM Sans',system-ui,sans-serif", padding: 20 }}>
       <div style={{ width: "100%", maxWidth: 380 }}>
         <div style={{ textAlign: "center", marginBottom: 28 }}>
-          <div style={{ width: 54, height: 54, background: "rgba(163,230,53,.1)", border: "1px solid rgba(163,230,53,.3)", borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 12px", fontSize: 22, fontWeight: 800, color: "var(--k-00b4d8)" }}>{MARCA_SIGLA}</div>
+          <div style={{ width: 54, height: 54, background: "rgba(37,99,235,.1)", border: "1px solid rgba(37,99,235,.3)", borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 12px", fontSize: 22, fontWeight: 800, color: "var(--k-00b4d8)" }}>{MARCA_SIGLA}</div>
           <h1 style={{ fontSize: 22, fontWeight: 800, color: "var(--k-1a1a1a)" }}><span style={{ color: "var(--k-00b4d8)" }}>{MARCA_A}</span>{MARCA_B}</h1>
           <p style={{ color: "var(--k-666666)", fontSize: 13, marginTop: 4 }}>{comercio ? <><b>{comercio}</b> · Ingresá con tu usuario.</> : "Sistema de gestión. Ingresá con tu usuario."}</p>
         </div>
@@ -411,7 +413,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                   const v = t.badge?.(badges);
                   return (
                     <Link key={t.href} href={t.href} className={`adm-sub-tab ${pathname?.startsWith(t.href) ? "active" : ""}`}>
-                      {t.label}{v ? <span className="adm-badge" style={{ background: "#2a3038", color: "#e6e9ee" }}>{v}</span> : null}
+                      {t.label}{v ? <span className="adm-badge" style={{ background: "#e2e8f0", color: "#334155" }}>{v}</span> : null}
                     </Link>
                   );
                 })}

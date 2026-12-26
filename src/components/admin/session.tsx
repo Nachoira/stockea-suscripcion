@@ -72,7 +72,7 @@ export function AdminUnlock({ section, onCancel, ownerOnly }: { section: string;
 
   return (
     <div style={{ maxWidth: 380, margin: "36px auto", background: "var(--k-ffffff)", border: "1px solid var(--k-e5e7eb)", borderRadius: 18, padding: 26, boxShadow: "0 6px 24px -12px rgba(0,0,0,.15)" }}>
-      <div style={{ width: 48, height: 48, borderRadius: 14, background: "rgba(163,230,53,.1)", color: "var(--k-0891b2)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 12px" }}>
+      <div style={{ width: 48, height: 48, borderRadius: 14, background: "rgba(37,99,235,.1)", color: "var(--k-0891b2)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 12px" }}>
         <SectionIcon name="lock" size={22} />
       </div>
       <h2 style={{ fontSize: 18, fontWeight: 800, textAlign: "center" }}>{ownerOnly ? "Acceso del dueño" : "Acceso de administrador"}</h2>

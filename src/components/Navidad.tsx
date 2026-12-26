@@ -58,7 +58,7 @@ export function Nieve() {
         c.y += c.v * dt; c.f += dt * 0.8; c.x += Math.sin(c.f) * 12 * dt;
         if (c.y > h + 4) { c.y = -4; c.x = Math.random() * w; }
         ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(230,240,255,${c.a})`; ctx.fill();
+        ctx.fillStyle = `rgba(96,165,250,${c.a * 0.75})`; ctx.fill();
       }
       raf = requestAnimationFrame(paso);
     };
@@ -71,7 +71,7 @@ export function Nieve() {
   return <canvas ref={ref} aria-hidden style={{ position: "fixed", inset: 0, width: "100vw", height: "100vh", pointerEvents: "none", zIndex: 0 }} />;
 }
 
-const COLORES = ["#ef4444", "#facc15", "#a3e635", "#38bdf8", "#f472b6"];
+const COLORES = ["#ef4444", "#facc15", "#60a5fa", "#38bdf8", "#f472b6"];
 export function Guirnalda({ n = 14 }: { n?: number }) {
   return (
     <div className="stk-guirnalda" aria-hidden>

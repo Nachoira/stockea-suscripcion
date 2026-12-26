@@ -76,8 +76,8 @@ export default function CustomerPicker({ value, onChange }: { value: PickedCusto
   // ── Cliente elegido ──
   if (value) {
     return (
-      <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 10px", borderRadius: 8, border: "1px solid rgba(163,230,53,.35)", background: "rgba(163,230,53,.06)" }}>
-        <div style={{ width: 28, height: 28, borderRadius: 7, background: "rgba(163,230,53,.15)", color: "var(--k-0891b2)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, fontWeight: 700, flexShrink: 0 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 10px", borderRadius: 8, border: "1px solid rgba(37,99,235,.35)", background: "rgba(37,99,235,.06)" }}>
+        <div style={{ width: 28, height: 28, borderRadius: 7, background: "rgba(37,99,235,.15)", color: "var(--k-0891b2)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, fontWeight: 700, flexShrink: 0 }}>
           {value.name.split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase()}
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
@@ -127,7 +127,7 @@ export default function CustomerPicker({ value, onChange }: { value: PickedCusto
         <div style={{ position: "absolute", left: 0, right: 0, top: "calc(100% + 4px)", background: "var(--k-ffffff)", border: "1px solid var(--k-e5e7eb)", borderRadius: 9, boxShadow: "0 10px 24px rgba(0,0,0,.1)", zIndex: 50, overflow: "hidden" }}>
           {res.map((c, i) => (
             <button key={c.id} onMouseDown={(e) => e.preventDefault()} onClick={() => pick(c)} onMouseEnter={() => setHi(i)}
-              style={{ display: "flex", justifyContent: "space-between", gap: 8, width: "100%", padding: "8px 11px", border: "none", borderBottom: "1px solid var(--k-f3f4f6)", background: hi === i ? "rgba(163,230,53,.08)" : "var(--k-ffffff)", textAlign: "left", cursor: "pointer", fontFamily: "inherit", fontSize: 13, color: "var(--k-1a1a1a)" }}>
+              style={{ display: "flex", justifyContent: "space-between", gap: 8, width: "100%", padding: "8px 11px", border: "none", borderBottom: "1px solid var(--k-f3f4f6)", background: hi === i ? "rgba(37,99,235,.08)" : "var(--k-ffffff)", textAlign: "left", cursor: "pointer", fontFamily: "inherit", fontSize: 13, color: "var(--k-1a1a1a)" }}>
               <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontWeight: 600 }}>
                 {c.name}{c.customer_type === "wholesale" && <span style={{ color: "var(--k-4f46e5)", fontWeight: 600, fontSize: 11 }}> · mayorista</span>}
               </span>
@@ -135,7 +135,7 @@ export default function CustomerPicker({ value, onChange }: { value: PickedCusto
             </button>
           ))}
           <button onMouseDown={(e) => e.preventDefault()} onClick={startCreate} onMouseEnter={() => setHi(res.length)}
-            style={{ display: "block", width: "100%", padding: "9px 11px", border: "none", background: hi === res.length ? "rgba(163,230,53,.08)" : "var(--k-ffffff)", textAlign: "left", cursor: "pointer", fontFamily: "inherit", fontSize: 13, color: "var(--k-0891b2)", fontWeight: 600 }}>
+            style={{ display: "block", width: "100%", padding: "9px 11px", border: "none", background: hi === res.length ? "rgba(37,99,235,.08)" : "var(--k-ffffff)", textAlign: "left", cursor: "pointer", fontFamily: "inherit", fontSize: 13, color: "var(--k-0891b2)", fontWeight: 600 }}>
             + Nuevo cliente “{q.trim()}”
           </button>
         </div>

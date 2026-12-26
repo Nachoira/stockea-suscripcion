@@ -57,7 +57,7 @@ export default function Instalacion({ onListo }: { onListo: () => void }) {
     <div style={{ minHeight: "100vh", background: "var(--k-f2f4f7)", color: "var(--k-1a1a1a)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'DM Sans',system-ui,sans-serif", padding: 20 }}>
       <div style={{ width: "100%", maxWidth: 560 }}>
         <div style={{ textAlign: "center", marginBottom: 20 }}>
-          <div style={{ width: 54, height: 54, background: "rgba(163,230,53,.1)", border: "1px solid rgba(163,230,53,.3)", borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 12px", fontSize: 22, fontWeight: 800, color: "var(--k-00b4d8)" }}>{MARCA_SIGLA}</div>
+          <div style={{ width: 54, height: 54, background: "rgba(37,99,235,.1)", border: "1px solid rgba(37,99,235,.3)", borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 12px", fontSize: 22, fontWeight: 800, color: "var(--k-00b4d8)" }}>{MARCA_SIGLA}</div>
           <h1 style={{ fontSize: 22, fontWeight: 800 }}><span style={{ color: "var(--k-00b4d8)" }}>{MARCA_A}</span>{MARCA_B} · Instalación</h1>
           <p style={{ color: "var(--k-666666)", fontSize: 13, marginTop: 4 }}>Se hace una sola vez. Después se entra con estos usuarios.</p>
         </div>
