@@ -8,6 +8,7 @@
 //   de un ADMINISTRADOR para entrar (aunque la compu ya tenga sesión). Al salir de
 //   esas secciones se vuelve a bloquear solo. Lo controla también el servidor.
 // ═══════════════════════════════════════════════════════════════════
+import { ControlBrillo } from "@/components/Brillo";
 import { useState, useEffect, useCallback, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -39,10 +40,10 @@ const BASE_CSS = `
   @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
   *{box-sizing:border-box;margin:0;padding:0}
   /* globals.css pone overflow-x:hidden en html/body y eso rompe la barra fija; clip corta igual sin romperla */
-  html,body{overflow-x:clip !important;background:#f1f5fb}
-  :root{--side:240px;--bg:#f1f5fb;--panel:#ffffff;--line:#e2e8f0;--txt:#0f172a;--mut:#64748b;--lime:#2563eb;--lime-2:#1d4ed8}
+  html,body{overflow-x:clip !important;background:#f3efe7}
+  :root{--side:240px;--bg:#f3efe7;--panel:#fbf8f2;--line:#e6dfd3;--txt:#0f172a;--mut:#64748b;--lime:#2563eb;--lime-2:#1d4ed8}
   ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:transparent}
-  ::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:8px;border:2px solid #f1f5fb}::-webkit-scrollbar-thumb:hover{background:#94a3b8}
+  ::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:8px;border:2px solid #f3efe7}::-webkit-scrollbar-thumb:hover{background:#94a3b8}
   ::selection{background:rgba(37,99,235,.3)}
   .adm{min-height:100vh;background:var(--bg);color:var(--txt);font-family:'DM Sans',system-ui,sans-serif;font-variant-numeric:tabular-nums}
   .adm a{color:inherit}
@@ -64,7 +65,7 @@ const BASE_CSS = `
   .adm-menu-t{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#94a3b8;padding:12px 10px 6px}
   .adm-tab{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:10px;color:#475569;font-size:14px;font-weight:500;text-decoration:none;position:relative;transition:background .12s,color .12s}
   .adm-tab .ico{color:#94a3b8;display:flex;transition:color .12s}
-  .adm-tab:hover{background:#f1f5fb;color:#0f172a}
+  .adm-tab:hover{background:#f3efe7;color:#0f172a}
   .adm-tab:hover .ico{color:#475569}
   .adm-tab.active{background:#eff6ff;color:#1d4ed8;font-weight:700}
   .adm-tab.active .ico{color:var(--lime)}
@@ -85,21 +86,26 @@ const BASE_CSS = `
   .adm-who b{font-size:13.5px;font-weight:700;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .adm-role{font-size:11.5px;font-weight:600;color:var(--mut)}
   .adm-acts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-  .adm-help,.adm-out{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:#fff;color:#334155;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;font-family:inherit}
-  .adm-help:hover,.adm-help.on,.adm-out:hover{background:#f1f5fb;color:#0f172a;border-color:#cbd5e1}
+  .adm-help,.adm-out{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:#fbf8f2;color:#334155;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;font-family:inherit}
+  .adm-help:hover,.adm-help.on,.adm-out:hover{background:#f3efe7;color:#0f172a;border-color:#cbd5e1}
 
   .adm-xmas{border:0;background:none;color:#94a3b8;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;padding:2px;text-align:center}
   .adm-xmas:hover{color:#0f172a}
   .adm.compact .adm-xmas .txt{display:none}
+  .adm-extra{display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .adm-brillo{border:1px solid var(--line);background:var(--panel);color:#475569;border-radius:9px;padding:5px 10px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
+  .adm-brillo:hover{background:var(--bg);color:#0f172a}
+  .adm.compact .adm-brillo .txt{display:none}
+  .adm.compact .adm-extra{flex-direction:column}
 
   /* ── Contenido ── */
   .adm-body{margin-left:var(--side);min-width:0;position:relative}  /* sin z-index: así las ventanas (modales) quedan arriba del menú */
   .adm-top{position:sticky;top:0;z-index:60}
   .adm-mbar{display:none}
-  .adm-subnav{background:rgba(241,245,251,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .adm-subnav{background:rgba(243,239,231,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   .adm-subnav .adm-wrap{display:flex;gap:6px;padding-top:9px;padding-bottom:9px;overflow-x:auto}
   .adm-sub-tab{padding:7px 13px;border-radius:9px;font-size:13px;font-weight:600;color:var(--mut);text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:6px;border:1px solid transparent}
-  .adm-sub-tab:hover{background:#e2e8f0;color:#0f172a}
+  .adm-sub-tab:hover{background:#e9e3d8;color:#0f172a}
   .adm-sub-tab.active{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
   .adm-main{padding-top:22px;padding-bottom:60px}
   .adm-main .admin-inner,.adm-main .caja{max-width:none}
@@ -129,8 +135,8 @@ const BASE_CSS = `
     .adm.menu-on .adm-side{transform:none}
     .adm.menu-on .adm-scrim{display:block;position:fixed;inset:0;background:rgba(15,23,42,.4);z-index:70}
     .adm-body{margin-left:0}
-    .adm-mbar{display:flex;align-items:center;gap:10px;height:56px;padding:0 12px;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-    .adm-burger{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:#fff;color:#0f172a;display:flex;align-items:center;justify-content:center;cursor:pointer}
+    .adm-mbar{display:flex;align-items:center;gap:10px;height:56px;padding:0 12px;background:rgba(251,248,242,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    .adm-burger{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:#fbf8f2;color:#0f172a;display:flex;align-items:center;justify-content:center;cursor:pointer}
     .adm-mbar .adm-logo{width:30px;height:30px;font-size:15px;border-radius:9px}
     .adm-mbar .ttl{font:700 16px 'Space Grotesk',sans-serif;color:#0f172a;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .adm-mbar .ttl small{display:block;font:500 11.5px 'DM Sans',sans-serif;color:var(--mut)}
@@ -144,7 +150,7 @@ const BASE_CSS = `
   .adm.zebra .pos-cart .cart-row:nth-child(odd):not(.cart-th),
   .adm.zebra .sl-item:nth-child(even) .sl-row,
   .adm.zebra .sp-rows .sp-row:nth-child(even),
-  .adm.zebra .row:nth-child(even){background:#f3f7fd}
+  .adm.zebra .row:nth-child(even){background:#f7f2e9}
   .adm .res-row.on,.adm .tp-prow:hover,.adm .row:hover{background:rgba(37,99,235,.07)}
   .adm .pos-cart .cart-row.flash{background:rgba(37,99,235,.16)}
 `;
@@ -384,11 +390,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               </Link>
               <button onClick={logout} className="adm-out">Salir</button>
             </div>
+            <div className="adm-extra">
+            <ControlBrillo />
             {esTemporada() && (
               <button onClick={toggleNavidad} className="adm-xmas" title={navidad ? "Apagar la nieve" : "Prender la nieve"}>
-                ❄ <span className="txt">{navidad ? "Felices fiestas · apagar" : "Prender ambiente navideño"}</span>
+                ❄ <span className="txt">{navidad ? "Nieve: apagar" : "Prender nieve"}</span>
               </button>
             )}
+            </div>
           </div>
         </aside>
         <div className="adm-scrim" onClick={() => setMenu(false)} />

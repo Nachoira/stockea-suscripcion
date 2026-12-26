@@ -1,3 +1,4 @@
+import { CapaBrillo } from "@/components/Brillo";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./tema.css";
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <NoZoom />
         {children}
+        <CapaBrillo />
       </body>
     </html>
   );
