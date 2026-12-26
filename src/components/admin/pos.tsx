@@ -341,6 +341,81 @@ function ConfirmCharge(p: {
 
 /** Ventana para mandar el ticket al WhatsApp del cliente.
  *  Recuerda los números: los de esta compu y los clientes guardados (con nombre). */
+// ─── Código de barras nuevo: asignarlo a un artículo desde Ventas ────
+/** ¿Lo que se escaneó/escribió parece un código de barras? (solo números, o letras+números sin espacios) */
+const esCodigo = (t: string) => /^\d{6,}$/.test(t) || (/^[A-Za-z0-9-]{8,}$/.test(t) && /\d/.test(t));
+
+function AsignarCodigo({ codigo, onClose, onDone }: { codigo: string; onClose: () => void; onDone: (p: Product) => void }) {
+  const [q, setQ] = useState("");
+  const [res, setRes] = useState<Product[]>([]);
+  const [hi, setHi] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  const [reemplazo, setReemplazo] = useState<{ p: Product; actual: string } | null>(null);
+  useEffect(() => {
+    const t = q.trim();
+    if (t.length < 2) { setRes([]); return; }
+    let vivo = true;
+    const h = setTimeout(() => searchProducts(t).then((d) => { if (vivo) { setRes(d.slice(0, 8)); setHi(0); } }).catch(() => {}), 220);
+    return () => { vivo = false; clearTimeout(h); };
+  }, [q]);
+  const elegir = async (p: Product, reemplazar = false) => {
+    setBusy(true); setErr("");
+    try {
+      const r = await fetch(`/api/pos/products/${p.id}/codigo`, { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ codigo, reemplazar }) });
+      const d = await r.json().catch(() => ({}));
+      if (r.status === 409 && d.code === "YA_TIENE") { setReemplazo({ p, actual: d.actual }); return; }
+      if (!r.ok) throw new Error(d.error || "No se pudo guardar el código");
+      onDone({ ...p, sku: codigo });
+    } catch (e: any) { setErr(e.message); }
+    finally { setBusy(false); }
+  };
+  return (
+    <Modal onClose={onClose}>
+      <p style={{ fontSize: 12, fontWeight: 800, color: "var(--k-667085)", letterSpacing: ".04em" }}>CÓDIGO NUEVO</p>
+      <h3 style={{ fontSize: 18, fontWeight: 800, marginTop: 4 }}>¿A qué artículo le asignás este código?</h3>
+      <p style={{ fontFamily: "Consolas, monospace", fontSize: 17, fontWeight: 700, marginTop: 8, padding: "8px 12px", borderRadius: 8, background: "var(--k-f2f4f7)", border: "1px solid var(--k-e5e7eb)", letterSpacing: ".06em" }}>{codigo}</p>
+      {reemplazo ? (
+        <>
+          <p style={{ fontSize: 14, marginTop: 14, lineHeight: 1.5 }}>
+            <b>{reemplazo.p.name}</b> ya tiene el código <b>{reemplazo.actual}</b>. ¿Lo reemplazás por el nuevo?
+          </p>
+          <div style={{ display: "flex", gap: 8, marginTop: 14, justifyContent: "flex-end" }}>
+            <button onClick={() => setReemplazo(null)} style={btn("gray")}>Elegir otro</button>
+            <button onClick={() => elegir(reemplazo.p, true)} disabled={busy} style={btn("primary")}>Reemplazar y agregar</button>
+          </div>
+        </>
+      ) : (
+        <>
+          <label style={{ ...label, marginTop: 14 }}>BUSCÁ EL ARTÍCULO POR NOMBRE</label>
+          <input autoFocus style={inp} value={q} placeholder="Ej: coca 2,25" onChange={(e) => setQ(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "ArrowDown") { e.preventDefault(); setHi((h) => Math.min(h + 1, res.length - 1)); }
+              else if (e.key === "ArrowUp") { e.preventDefault(); setHi((h) => Math.max(h - 1, 0)); }
+              else if (e.key === "Enter" && res[hi]) { e.preventDefault(); elegir(res[hi]); }
+            }} />
+          <div style={{ marginTop: 8, display: "grid", gap: 4, maxHeight: 300, overflowY: "auto" }}>
+            {res.map((p, i) => (
+              <button key={p.id} onClick={() => elegir(p)} disabled={busy} onMouseEnter={() => setHi(i)}
+                style={{ display: "flex", justifyContent: "space-between", gap: 10, padding: "10px 12px", borderRadius: 8, cursor: "pointer", fontFamily: "inherit", fontSize: 14, textAlign: "left",
+                  border: `1px solid ${i === hi ? "rgba(163,230,53,.45)" : "var(--k-e5e7eb)"}`, background: i === hi ? "rgba(163,230,53,.08)" : "var(--k-ffffff)", color: "inherit" }}>
+                <span style={{ fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.name}</span>
+                <span style={{ color: "var(--k-667085)", whiteSpace: "nowrap", fontSize: 12.5 }}>{p.sku ? `cód. ${p.sku}` : "sin código"}</span>
+              </button>
+            ))}
+            {q.trim().length >= 2 && !res.length && <p style={{ fontSize: 13, color: "var(--k-667085)", padding: "6px 2px" }}>No hay artículos con ese nombre. Cargalo primero en Artículos.</p>}
+          </div>
+          <div style={{ display: "flex", gap: 8, marginTop: 14, justifyContent: "flex-end" }}>
+            <button onClick={onClose} style={btn("gray")}>No asignar</button>
+          </div>
+          <p style={{ fontSize: 12, color: "var(--k-667085)", marginTop: 8 }}>Queda guardado en el artículo y se agrega a la venta. La próxima vez, al escanearlo, entra solo.</p>
+        </>
+      )}
+      {err && <p style={{ color: "var(--k-ef4444)", fontSize: 13, marginTop: 10, fontWeight: 600 }}>{err}</p>}
+    </Modal>
+  );
+}
+
 export function ShareTicket({ saleId, onClose, afterSale = false, onSent }: { saleId: number; onClose: () => void; afterSale?: boolean; onSent?: (saleId: number) => void }) {
   const waMode = useConfig().config.wa_mode;   // Configuración → Ventas → WhatsApp en la compu
   const [data, setData] = useState<TicketData | null>(null);
@@ -623,6 +698,7 @@ export function SaleScreen({ onSold }: {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string; saleId?: number } | null>(null);
   const [shareId, setShareId] = useState<number | null>(null);
+  const [asignar, setAsignar] = useState<string | null>(null);   // código escaneado que no está cargado
   const [sentIds, setSentIds] = useState<Set<number>>(new Set());   // tickets ya mandados por WhatsApp
   // Al cobrar SIEMPRE se imprime el ticket (pedido del cliente: un solo botón, sin "Imprimir: Sí/No")
   const autoTicket = true;
@@ -834,6 +910,8 @@ export function SaleScreen({ onSold }: {
       const pick = exact || (data.length === 1 ? data[0] : null);
       setResults(data); setHi(0);
       if (pick) add(pick);
+      // Parece un código de barras que todavía no está cargado → preguntar a qué artículo asignarlo
+      else if (!data.length && esCodigo(term)) { setQ(""); setResults([]); setAsignar(term); }
       else if (!data.length) setMsg({ ok: false, text: `No encontramos "${term}"` });
     } catch { if (my === reqId.current) { setResults([]); setSearchErr(true); } }
     finally { if (my === reqId.current) setSearching(false); }
@@ -861,6 +939,10 @@ export function SaleScreen({ onSold }: {
 
   return (
     <div className="pos-grid">
+      {/* Código escaneado que no está cargado: elegir a qué artículo asignarlo */}
+      {asignar && <AsignarCodigo codigo={asignar}
+          onClose={() => { setAsignar(null); searchRef.current?.focus(); }}
+          onDone={(p) => { setAsignar(null); add(p); setMsg({ ok: true, text: `Código guardado en «${p.name}». La próxima vez se agrega solo al escanear.` }); searchRef.current?.focus(); }} />}
       {/* ── IZQUIERDA: buscador + carrito ── */}
       <div className="pos-left">
         <div style={card} className="pos-top">

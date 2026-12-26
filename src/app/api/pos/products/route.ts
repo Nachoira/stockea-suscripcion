@@ -21,7 +21,8 @@ export async function GET(req: NextRequest) {
     });
 
     let where = conds.join(" AND ");
-    if (/^\d+$/.test(q)) {
+    // ID exacto solo si entra en un número de artículo (los códigos de barras de 13 dígitos rompían la búsqueda)
+    if (/^\d{1,9}$/.test(q)) {
       params.push(Number(q));
       where = `(${where}) OR p.id = $${params.length}`;
     }

@@ -49,6 +49,12 @@ const GUIA: Seccion[] = [
         "Tocá \"Enviar por WhatsApp\": se abre WhatsApp con el ticket listo. Con \"PDF\" mandás el comprobante como archivo, y con \"Imprimir\" también sale en papel.",
         "Si no lo quiere por WhatsApp, usá el botón \"Cobrar\" (o F2, o Ctrl + Enter): cobra e imprime el ticket.",
       ], nota: "Los números que usás quedan guardados para la próxima vez." },
+      { q: "Vender con lector de código de barras", pasos: [
+        "Con la pantalla de Ventas abierta, escaneá el producto: se agrega solo. Si lo escaneás de nuevo, suma otra unidad.",
+        "Si el código todavía no está cargado, se abre la ventana \"¿A qué artículo le asignás este código?\".",
+        "Escribí el nombre del artículo (por ejemplo \"coca 2,25\"), elegilo y listo: queda guardado y se agrega a la venta.",
+        "La próxima vez que lo escanees, entra solo.",
+      ], nota: "Sirve cualquier lector USB o Bluetooth que funcione como teclado. El código también se puede cargar en Artículos → Código / SKU." },
       { q: "Asignar un cliente a la venta", pasos: [
         "En \"Cliente\" buscá por nombre, DNI o teléfono.",
         "Si no existe, tocá \"Crear\" y cargá nombre, teléfono y dirección sin salir de la venta.",
